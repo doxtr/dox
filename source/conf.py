@@ -27,9 +27,10 @@ extensions = [
     'sphinxcontrib.openapi',
     'sphinxcontrib.icon',
     'doxtr_d2',
-    'sphinxcontrib.xlink',
+    'doxtr_xlink',
     'doxtr_roadmap',
     'doxtr_doto',
+    'doxtr_hugo',
     'sphinx_needs',
 ]
 
