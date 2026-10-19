@@ -8,6 +8,7 @@ PlantUML :xlink:`v1.2026.7 or newer <plantuml-home>` is required.  The extension
 
 .. toctree::
    :maxdepth: 2
+   :hidden:
 
    getting-started
    csv-files
