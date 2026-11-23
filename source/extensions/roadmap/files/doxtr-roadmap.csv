@@ -83,7 +83,9 @@ doxtr-music,v0.1.1,2026-09-27,2026-09-27,,,doxtr-music current
 Sphinx-Extensions,doxtr-doto,2026-09-30,@now() + 1 months,,,doxtr-doto repo
 doxtr-doto,Initial Release,2026-09-30,2026-09-30,,,doxtr-doto initial
 doxtr-doto,v0.2.0,2026-10-11,2026-10-11,,,doxtr-doto
-doxtr-doto,v0.3.0,2026-10-19,2026-10-19,,,doxtr-doto current
+doxtr-doto,v0.3.0,2026-10-19,2026-10-19,,,doxtr-doto
+doxtr-doto,v0.3.1,2026-11-03,2026-11-03,,,doxtr-doto
+doxtr-doto,v0.4.0,2026-11-23,2026-11-23,,,doxtr-doto current
 
 Sphinx-Extensions,sphinxcontrib-xlink,2026-02-28,2026-10-16,,,sphinxcontrib-xlink repo
 sphinxcontrib-xlink,Initial Release,2026-02-28,2026-02-28,,,sphinxcontrib-xlink initial
