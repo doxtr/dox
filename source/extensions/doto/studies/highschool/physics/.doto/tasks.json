@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updated": "2026-05-18T09:00:00",
+  "updated": "2026-10-07T23:00:30.056687",
   "tasks": {
     "PHYS-001": {
       "title": "Lab report: projectile motion",
@@ -118,7 +118,7 @@
       "title": "Set up oscilloscope for AC experiment",
       "assignee": "jordan",
       "priority": "high",
-      "status": "blocked",
+      "status": "done",
       "due": "2026-05-25",
       "tags": [
         "electromagnetism",
@@ -138,7 +138,7 @@
         ]
       },
       "created": "2026-05-09T09:00:00",
-      "updated": "2026-05-10T09:00:00",
+      "updated": "2026-10-07T23:00:30.056661",
       "archived": false,
       "archived_on": null,
       "worklogs": [

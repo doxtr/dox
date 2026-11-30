@@ -2,16 +2,22 @@
 Extensions
 ##########
 
-This Part contains examples of how to use the different extensions that are included in this documentation. It is not meant to be read, but to be used as a template for your own documentation.
+This Part documents every extension in the Doxtr ecosystem alongside
+interactive configuration examples and live directives.
 
 .. toctree::
-   :maxdepth: 5
+   :maxdepth: 4
 
    xlink/xlink
    roadmap/roadmap
    doto/doto
    pdf-theming/pdf-theming
    diagrams/diagrams
+   music/music
+   hugo/hugo
+   rag/rag
+   asciidoc/asciidoc
+   dynacsv/dynacsv
    needs/needs
    apidocs/apidocs
    icons/icons

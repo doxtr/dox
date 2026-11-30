@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updated": "2026-10-07T22:15:05.969915",
+  "version": 6,
+  "updated": "2026-11-30T07:47:25.790386",
   "tasks": {
     "TASK-LOW": {
       "id": "TASK-LOW",
@@ -35,18 +35,28 @@
         }
       },
       "created": "2026-10-07T22:13:23.746684",
-      "updated": "2026-10-07T22:13:23.746684",
+      "updated": "2026-10-08T22:27:04.019769",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [
+        {
+          "started_at": "2026-10-07T22:48:40.820558+02:00",
+          "stopped_at": "2026-10-07T22:48:41.527109+02:00"
+        },
+        {
+          "started_at": "2026-10-08T22:27:02.327667+02:00",
+          "stopped_at": "2026-10-08T22:27:04.019747+02:00"
+        }
+      ],
+      "estimate": null
     },
     "STATUS-BLOCKED": {
       "id": "STATUS-BLOCKED",
       "title": "A blocked task",
       "assignee": null,
       "priority": "medium",
-      "status": "blocked",
-      "due": null,
+      "status": "in-progress",
+      "due": "2026-12-23T13:30",
       "tags": [],
       "depends_on": [
         "TASK-CRIT"
@@ -65,8 +75,8 @@
           "title": "A blocked task",
           "assignee": null,
           "priority": "medium",
-          "status": "blocked",
-          "due": null,
+          "status": "in-progress",
+          "due": "2026-12-23T13:30",
           "tags": [],
           "depends_on": [
             "TASK-CRIT"
@@ -77,10 +87,11 @@
         }
       },
       "created": "2026-10-07T22:13:23.746860",
-      "updated": "2026-10-07T22:13:23.746860",
+      "updated": "2026-10-08T21:57:18.208225",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [],
+      "estimate": null
     },
     "AUTH-001": {
       "id": "AUTH-001",
@@ -125,10 +136,16 @@
         }
       },
       "created": "2026-10-07T22:13:23.746895",
-      "updated": "2026-10-07T22:13:23.746895",
+      "updated": "2026-10-07T23:16:14.399220",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [
+        {
+          "started_at": "2026-10-07T23:00:06.116478+02:00",
+          "stopped_at": "2026-10-07T23:16:14.399186+02:00"
+        }
+      ],
+      "estimate": null
     },
     "STATUS-OPEN": {
       "id": "STATUS-OPEN",
@@ -163,10 +180,20 @@
         }
       },
       "created": "2026-10-07T22:13:23.746946",
-      "updated": "2026-10-07T22:13:23.746946",
+      "updated": "2026-10-08T22:26:59.914629",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [
+        {
+          "started_at": "2026-10-08T22:26:50.930770+02:00",
+          "stopped_at": "2026-10-08T22:26:52.951600+02:00"
+        },
+        {
+          "started_at": "2026-10-08T22:26:57.620709+02:00",
+          "stopped_at": "2026-10-08T22:26:59.914578+02:00"
+        }
+      ],
+      "estimate": null
     },
     "TASK-CRIT": {
       "id": "TASK-CRIT",
@@ -201,10 +228,16 @@
         }
       },
       "created": "2026-10-07T22:13:23.746964",
-      "updated": "2026-10-07T22:13:23.746964",
+      "updated": "2026-10-07T22:58:32.777798",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [
+        {
+          "started_at": "2026-10-07T22:48:49.175142+02:00",
+          "stopped_at": "2026-10-07T22:50:07.195730+02:00"
+        }
+      ],
+      "estimate": null
     },
     "TASK-MED": {
       "id": "TASK-MED",
@@ -239,10 +272,20 @@
         }
       },
       "created": "2026-10-07T22:13:23.746985",
-      "updated": "2026-10-07T22:13:23.746985",
+      "updated": "2026-10-08T22:27:02.326027",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [
+        {
+          "started_at": "2026-10-07T22:48:43.826161+02:00",
+          "stopped_at": "2026-10-07T22:48:44.631558+02:00"
+        },
+        {
+          "started_at": "2026-10-08T22:26:59.918330+02:00",
+          "stopped_at": "2026-10-08T22:27:02.325992+02:00"
+        }
+      ],
+      "estimate": null
     },
     "STATUS-INPROGRESS": {
       "id": "STATUS-INPROGRESS",
@@ -277,10 +320,24 @@
         }
       },
       "created": "2026-10-07T22:13:23.747002",
-      "updated": "2026-10-07T22:13:23.747002",
+      "updated": "2026-10-08T22:26:46.981262",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [
+        {
+          "started_at": "2026-10-08T22:26:42.106130+02:00",
+          "stopped_at": "2026-10-08T22:26:45.105303+02:00"
+        },
+        {
+          "started_at": "2026-10-08T22:26:45.301164+02:00",
+          "stopped_at": "2026-10-08T22:26:45.497081+02:00"
+        },
+        {
+          "started_at": "2026-10-08T22:26:46.197263+02:00",
+          "stopped_at": "2026-10-08T22:26:46.981191+02:00"
+        }
+      ],
+      "estimate": null
     },
     "STATUS-DONE": {
       "id": "STATUS-DONE",
@@ -329,7 +386,8 @@
       "updated": "2026-10-07T22:13:23.758783",
       "archived": true,
       "archived_on": "2026-10-07T22:13:23.748823",
-      "worklogs": []
+      "worklogs": [],
+      "estimate": null
     },
     "extensions-doto-getting-started-L55": {
       "id": "extensions-doto-getting-started-L55",
@@ -367,7 +425,8 @@
       "updated": "2026-10-07T22:13:23.747035",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [],
+      "estimate": null
     },
     "TASK-HIGH": {
       "id": "TASK-HIGH",
@@ -402,10 +461,11 @@
         }
       },
       "created": "2026-10-07T22:13:23.747054",
-      "updated": "2026-10-07T22:13:23.747054",
+      "updated": "2026-10-07T23:00:00.352783",
       "archived": false,
       "archived_on": null,
-      "worklogs": []
+      "worklogs": [],
+      "estimate": null
     }
   },
   "series": {}

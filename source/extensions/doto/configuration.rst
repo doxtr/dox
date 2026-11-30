@@ -153,3 +153,17 @@ Options
    * - ``doto_latex_column_specs``
      - ``{}``
      - Per-column LaTeX table column specs
+
+Confluence Builder Support
+==========================
+
+``doxtr_doto`` includes a ``DotoConfluenceTransform`` that converts all five
+task elements (``.. doto::``, ``.. doto-list::``, ``.. doto-summary::``,
+charts, and ``:doto:`` inline roles) cleanly into native Confluence Storage
+panels, tables, task lists, and links when building with
+``sphinxcontrib.confluencebuilder`` (``confluence`` / ``singleconfluence``):
+
+.. code-block:: console
+
+   $ sphinx-build -b confluence source build/confluence
+

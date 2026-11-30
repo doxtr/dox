@@ -1,0 +1,96 @@
+name: Build Doxtr Documentation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: false
+          swap-storage: true
+
+      - uses: actions/checkout@v4
+
+      - name: Pull container image
+        run: docker pull doxtr/reactor:0.1.10
+
+      - name: Build HTML, light/dark PDF, and EPUB inside doxtr/reactor:0.1.10
+        run: |
+          docker run --rm \
+            -e HOST_UID=$(id -u) \
+            -e HOST_GID=$(id -g) \
+            -v ${{ github.workspace }}:/workspaces/docs \
+            -w /workspaces/docs \
+            doxtr/reactor:0.1.10 \
+            bash -c '
+              set -euo pipefail
+              trap '\''chown -R "${HOST_UID}:${HOST_GID}" /workspaces/docs/build 2>/dev/null || true'\'' EXIT
+
+              doxtr --version
+              python -c "
+import doxtr_theme_core
+import doxtr_theme_aubergine
+import doxtr_html_theme_core
+import doxtr_html_theme_aubergine
+import doxtr_pdf_theme_core
+import doxtr_pdf_theme_aubergine
+import doxtr_epub_theme_core
+import doxtr_epub_theme_aubergine
+import doxtr_cli
+import doxtr_asciidoc
+import sphinxcontrib.drawio
+import doxtr_d2
+import doxtr_doto
+import doxtr_music
+import doxtr_roadmap
+import doxtr_hugo
+import doxtr_rag
+import doxtr_xlink
+print(\"All Doxtr packages importable inside reactor 0.1.10!\")
+"
+              make clean
+              make html
+              make latexpdf
+              make epub
+
+              test -s build/html/index.html
+              test -s build/latex/doxtr-light.pdf
+              test -s build/latex/doxtr-dark.pdf
+              for epub in build/epub/doxtr.epub build/epub/doxtr-light.epub build/epub/doxtr-dark.epub; do
+                test -s "$epub"
+                python -c "
+import sys, zipfile, xml.etree.ElementTree as ET
+with zipfile.ZipFile(sys.argv[1]) as zf:
+    names = zf.namelist()
+    assert \"_static/doxtr-epub-aubergine.css\" in names
+    assert \"_static/doxtr-epub-tokens.css\" in names
+    for n in names:
+        if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\")):
+            ET.fromstring(zf.read(n))
+print(\"Verified EPUB:\", sys.argv[1])
+" "$epub"
+              done
+            '
+
+      - name: Upload built documentation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dox-build
+          path: |
+            build/html/
+            build/latex/*.pdf
+            build/epub/*.epub

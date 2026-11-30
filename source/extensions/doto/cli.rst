@@ -191,3 +191,39 @@ The CLI also provides ``show``, ``update``, ``done``, ``reopen``, ``delete``,
 ``archive``, ``search``, ``next``, ``tree``, ``deps``, ``series``, ``export``,
 ``git``, and ``config``.  Run ``doto <command> --help`` for the full option list of
 any command.
+
+Work-Time Tracking, Leave Credit, and Overtime Compensation
+===========================================================
+
+``doto`` tracks daily logged sessions alongside holidays and sick days:
+
+- **Automatic leave crediting**: Recorded holiday/vacation and sick leave days
+  credit the configured daily work length (``day_length_minutes``, derived from
+  ``week_length_minutes`` when set) to your worked total so leave never drains
+  overtime.
+- **Initial overtime compensation**: If you adopt ``doto`` mid-year with an
+  existing overtime balance (for example ``+93.8h`` or ``-4h``), set your
+  starting offset via CLI or inside the TUI **Breaks & Worktime** dialog
+  (``b``):
+
+.. code-block:: console
+
+   $ doto config --set-overtime-compensation +93.8h
+   $ doto report
+
+Fast Filter & Sort Shortcuts (TUI)
+==================================
+
+Inside ``doto tui``, press ``f`` followed by a quick suffix to toggle common
+views without opening menus:
+
+- ``f t``: Toggle ``Due Today`` filter on/off (ideal for morning triage and clear-to-plan)
+- ``f w``: Toggle ``Due This Week`` filter
+- ``f c``: Toggle ``Hide Completed``
+- ``f d``: Toggle recent-done completion window
+- ``f x``: Toggle sync conflicts filter
+- ``f p`` / ``f s``: Cycle priority filter / cycle sort field
+- ``f r``: Flip sort direction (ascending/descending)
+- ``f 0``: Reset all filters and sort settings
+- ``f f`` / ``f /``: Open full Filter & Sort modal (``ctrl+s`` applies, ``ctrl+r`` resets) / text filter modal
+

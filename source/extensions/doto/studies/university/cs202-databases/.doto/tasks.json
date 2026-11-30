@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updated": "2026-05-18T09:00:00",
+  "updated": "2026-10-08T22:09:49.285392",
   "tasks": {
     "DB-001": {
       "title": "Design ER diagram for library system",
@@ -9,8 +9,7 @@
       "status": "done",
       "due": "2026-05-11",
       "tags": [
-        "coursework",
-        "modelling"
+        "coursework"
       ],
       "depends_on": [],
       "body": null,
@@ -24,7 +23,7 @@
         ]
       },
       "created": "2026-04-29T09:00:00",
-      "updated": "2026-04-30T09:00:00",
+      "updated": "2026-10-08T22:09:49.285383",
       "archived": false,
       "archived_on": null,
       "worklogs": [

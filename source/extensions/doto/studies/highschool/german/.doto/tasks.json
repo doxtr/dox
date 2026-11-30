@@ -1,13 +1,13 @@
 {
   "version": 5,
-  "updated": "2026-05-18T09:00:00",
+  "updated": "2026-10-08T21:53:18.362641",
   "tasks": {
     "GER-001": {
       "title": "Lernen: Dativ und Akkusativ Präpositionen",
       "assignee": "sam",
       "priority": "medium",
       "status": "in-progress",
-      "due": "2026-05-20",
+      "due": "2026-05-20T14:30",
       "tags": [
         "grammar",
         "vocab"
@@ -24,7 +24,7 @@
         ]
       },
       "created": "2026-05-04T09:00:00",
-      "updated": "2026-05-05T09:00:00",
+      "updated": "2026-10-08T21:53:18.362631",
       "archived": false,
       "archived_on": null,
       "worklogs": [

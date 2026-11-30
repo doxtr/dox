@@ -1,6 +1,8 @@
 .DS_Store
 build
+_build
 __pycache__
+*.whl
 .vscode/xlink-files.json.code-snippets
 .vscode/xlink-needs.json.code-snippets
 .vscode/xlink-refs.json.code-snippets

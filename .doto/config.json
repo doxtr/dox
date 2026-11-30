@@ -73,7 +73,12 @@
   "favorites": [],
   "active_session": null,
   "work_clock": {
-    "worklogs": []
+    "worklogs": [
+      {
+        "started_at": "2026-10-07T22:48:40.818225+02:00",
+        "stopped_at": null
+      }
+    ]
   },
   "breaks": [],
   "workweek_days": [
@@ -83,6 +88,17 @@
     3,
     4
   ],
-  "last_prompt_date": "2026-10-07",
-  "tui_layout": "time"
+  "last_prompt_date": "2026-10-10",
+  "tui_layout": "kanban",
+  "tui_hide_completed": false,
+  "tui_due_filter": "all",
+  "tui_tag_filter": null,
+  "tui_priority_filter": null,
+  "tui_sort_key": "due",
+  "tui_sort_order": "desc",
+  "tui_repo_filter": [
+    "physics",
+    "german",
+    "cs103-calculus"
+  ]
 }

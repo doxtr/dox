@@ -6,17 +6,18 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'Doxamples'
+project = 'Doxtr Documentation'
 copyright = '2026, Doxtr Doc'
 author = 'Doxtr Doc'
 
-version = '0.0.3'
-release = '0.0.3'
+version = '0.1.0'
+release = '0.1.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
 extensions = [
+    'doxtr_theme_aubergine',
     'sphinx.ext.intersphinx',
     'sphinx.ext.todo',
     'sphinxcontrib.bibtex',
@@ -31,6 +32,7 @@ extensions = [
     'doxtr_roadmap',
     'doxtr_doto',
     'doxtr_hugo',
+    'doxtr_music',
     'sphinx_needs',
 ]
 
@@ -44,7 +46,7 @@ numfig = True  # Enable numbered figures
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = 'alabaster'
+html_theme = 'doxtr_aubergine'
 html_static_path = ['_static']
 
 # -- Options for intersphinx extension ---------------------------------------
@@ -81,6 +83,9 @@ xlink_generate_bib = 'references.bib'
 
 # -- Latex elements configuration
 latex_toplevel_sectioning = "part"
+latex_documents = [
+    ('index', 'doxtr.tex', 'Doxtr Documentation', 'Doxtr Doc', 'manual'),
+]
 
 # -- Options for bibtex extension
 bibtex_bibfiles = ['references.bib']

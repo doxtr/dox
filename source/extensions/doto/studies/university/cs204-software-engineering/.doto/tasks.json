@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updated": "2026-05-18T09:00:00",
+  "updated": "2026-10-10T10:50:05.551905",
   "tasks": {
     "SE-001": {
       "title": "Group project: write the requirements document",
@@ -23,13 +23,17 @@
         ]
       },
       "created": "2026-04-29T09:00:00",
-      "updated": "2026-04-30T09:00:00",
+      "updated": "2026-10-10T10:50:05.551901",
       "archived": false,
       "archived_on": null,
       "worklogs": [
         {
           "started_at": "2026-05-15T15:00:00",
           "stopped_at": "2026-05-15T16:30:00"
+        },
+        {
+          "started_at": "2026-10-10T10:45:05.383317+02:00",
+          "stopped_at": "2026-10-10T10:50:05.551867+02:00"
         }
       ],
       "_sync": {

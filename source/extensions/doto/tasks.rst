@@ -173,6 +173,8 @@ Which will render like this:
 
 .. doto:: A blocked task
    :id: STATUS-BLOCKED
-   :status: blocked
+   :status: in-progress
    :depends-on: TASK-CRIT
+   :priority: medium
+   :due: 2026-12-23T13:30
 
