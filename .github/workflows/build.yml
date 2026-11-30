@@ -35,32 +35,12 @@ jobs:
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
             doxtr/reactor:0.1.10 \
-            bash -c '
-              set -euo pipefail
-              trap '\''chown -R "${HOST_UID}:${HOST_GID}" /workspaces/docs/build 2>/dev/null || true'\'' EXIT
+            bash -euo pipefail -c '
+              trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
               doxtr --version
-              python -c "
-import doxtr_theme_core
-import doxtr_theme_aubergine
-import doxtr_html_theme_core
-import doxtr_html_theme_aubergine
-import doxtr_pdf_theme_core
-import doxtr_pdf_theme_aubergine
-import doxtr_epub_theme_core
-import doxtr_epub_theme_aubergine
-import doxtr_cli
-import doxtr_asciidoc
-import sphinxcontrib.drawio
-import doxtr_d2
-import doxtr_doto
-import doxtr_music
-import doxtr_roadmap
-import doxtr_hugo
-import doxtr_rag
-import doxtr_xlink
-print(\"All Doxtr packages importable inside reactor 0.1.10!\")
-"
+              python -c "import doxtr_theme_core, doxtr_theme_aubergine, doxtr_html_theme_core, doxtr_html_theme_aubergine, doxtr_pdf_theme_core, doxtr_pdf_theme_aubergine, doxtr_epub_theme_core, doxtr_epub_theme_aubergine, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_doto, doxtr_music, doxtr_roadmap, doxtr_hugo, doxtr_rag, doxtr_xlink; print(\"All 18 Doxtr packages importable inside reactor 0.1.10!\")"
+
               make clean
               make html
               make latexpdf
@@ -71,17 +51,7 @@ print(\"All Doxtr packages importable inside reactor 0.1.10!\")
               test -s build/latex/doxtr-dark.pdf
               for epub in build/epub/doxtr.epub build/epub/doxtr-light.epub build/epub/doxtr-dark.epub; do
                 test -s "$epub"
-                python -c "
-import sys, zipfile, xml.etree.ElementTree as ET
-with zipfile.ZipFile(sys.argv[1]) as zf:
-    names = zf.namelist()
-    assert \"_static/doxtr-epub-aubergine.css\" in names
-    assert \"_static/doxtr-epub-tokens.css\" in names
-    for n in names:
-        if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\")):
-            ET.fromstring(zf.read(n))
-print(\"Verified EPUB:\", sys.argv[1])
-" "$epub"
+                python -c "import sys, zipfile, xml.etree.ElementTree as ET; zf = zipfile.ZipFile(sys.argv[1]); names = zf.namelist(); assert \"_static/doxtr-epub-aubergine.css\" in names; assert \"_static/doxtr-epub-tokens.css\" in names; assert \"_static/doxtr-core.js\" not in names; [ET.fromstring(zf.read(n)) for n in names if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\", \".ncx\"))]; print(\"Verified EPUB:\", sys.argv[1], \"entries:\", len(names))" "$epub"
               done
             '
 
