@@ -1,0 +1,4 @@
+Deliverable	Owner	Status	Tags	Start	End	Hours	Rate	Link
+Auth Gateway	Alice	Done	platform, security	2026-11-02	2026-12-15	24	120	sphinx-home
+Search Index	Bob	Open	platform, search	2026-11-20	@start() + 30 days	32	110	rstPrimer
+Legacy Sync	Carol	Blocked	platform, deprecated	2026-12-01	2027-01-15	40	100	docutils-tables

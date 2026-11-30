@@ -1,0 +1,6 @@
+Deliverable,Owner,Status,Tags,Start,End,Hours,Rate,Link
+Auth Gateway,Alice,Done,"platform, security",2026-11-02,2026-12-15,24,120,sphinx-home
+Search Index,Bob,Open,"platform, search",2026-11-20,@start() + 30 days,32,110,rstPrimer
+Legacy Sync,Carol,Blocked,"platform, deprecated",2026-12-01,2027-01-15,40,100,docutils-tables
+Telemetry UI,Dave,Done,"frontend, observability",2026-12-10,2027-01-20,18,115,plantuml-home
+PDF Pipeline,Alice,Open,"docs, pdf",2027-01-10,2027-02-28,28,120,python-docs

@@ -9,7 +9,9 @@ interactive configuration examples and live directives.
    :maxdepth: 4
 
    xlink/xlink
+   data-core/data-core
    roadmap/roadmap
+   smart-table/smart-table
    doto/doto
    pdf-theming/pdf-theming
    diagrams/diagrams

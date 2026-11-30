@@ -75,7 +75,7 @@ The following table summarises every option accepted by the ``.. roadmap::`` dir
 Configuration reference
 =======================
 
-The following table lists all ``doxtr_roadmap_*`` config values with their defaults.  Set any of them in :file:`conf.py`.
+The following table summarises the ``doxtr_roadmap_*`` config values alongside shared ``doxtr_*`` defaults inherited from :doc:`../data-core/data-core` (``doxtr_period_calendars``, ``doxtr_period_calendars_options``, ``doxtr_period_resolver_hooks``, and ``doxtr_business_days`` — supporting CSV, TSV, XLSX, ODS, FODS, and RST calendars).  Set any of them in :file:`conf.py`.
 
 .. list-table::
    :header-rows: 1

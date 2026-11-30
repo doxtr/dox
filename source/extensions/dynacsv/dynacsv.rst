@@ -6,6 +6,14 @@ doxtr-dynacsv
 ``.. csv-table-with-total::`` to compute dynamic column sums and formula
 expressions directly in rendered documentation tables.
 
+.. note::
+
+   ``doxtr-dynacsv`` is superseded by :doc:`../smart-table/smart-table`, which
+   adds support for grid, simple, list, CSV/TSV, XLSX, ODS, and FODS tables,
+   row filtering, period windows, computed columns, xlinks, theme-core tones,
+   interactive HTML sorting/filtering, and downloadable exports — while
+   providing a drop-in ``.. csv-table-with-total::`` compatibility alias.
+
 Usage
 =====
 

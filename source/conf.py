@@ -29,7 +29,9 @@ extensions = [
     'sphinxcontrib.icon',
     'doxtr_d2',
     'doxtr_xlink',
+    'doxtr_data_core',
     'doxtr_roadmap',
+    'doxtr_smart_table',
     'doxtr_doto',
     'doxtr_hugo',
     'doxtr_music',
@@ -157,3 +159,24 @@ drawio_default_transparency = True
 
 doxtr_roadmap_figure = True
 # --- END doxtr-roadmap CONFIGURATION ---
+
+########################################
+#   doxtr-data-core & smart-table      #
+########################################
+
+doxtr_period_calendars = {
+    "current-pi": {
+        "file": "extensions/smart-table/files/deliverables.xlsx",
+        "sheet": "PI Calendar",
+        "section": "PI",
+        "on_miss": "future",
+    },
+    "freeze-window": "extensions/smart-table/files/pi-calendar.rsti",
+}
+doxtr_business_days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+doxtr_query_functions = {
+    "ceil": "math.ceil",
+}
+doxtr_smart_table_interactive = True
+doxtr_smart_table_dynacsv_compat = True
+# --- END doxtr-data-core & smart-table CONFIGURATION ---
