@@ -23,6 +23,8 @@ jobs:
           swap-storage: true
 
       - uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Pull container image
         run: docker pull doxtr/reactor:0.1.10
