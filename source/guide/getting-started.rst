@@ -14,7 +14,9 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
 1. **Universal Theming & Brand Orchestration** (``doxtr-theme-core``,
    ``doxtr-theme-aubergine``): Define light/dark semantic palettes, typography,
    ``.. stylebox::`` callouts, and AI authoring guidance in one place and emit
-   HTML, LuaLaTeX PDF, and future EPUB or Swift outputs automatically.
+   HTML, LuaLaTeX PDF, and EPUB (plus future Swift outputs) cleanly. For
+   HTML-only builds, setting ``html_theme = "doxtr_aubergine"`` auto-loads the
+   theme without any ``extensions`` entry (see :doc:`theming`).
 2. **Rich Domain Extensions**: Embed D2 and Draw.io diagrams, PlantUML Gantt
    roadmaps (``doxtr-roadmap``), cross-referenced bookmarks (``doxtr-xlink``),
    synced task management (``doxtr-doto``), sheet music (``doxtr-music``), and
