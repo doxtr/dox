@@ -1,0 +1,232 @@
+**********************************
+Creating an HTML Layout Theme Core
+**********************************
+
+An **HTML layout theme core** (such as ``doxtr-html-theme-aubergine`` or a
+custom ``doxtr-html-theme-user``) defines **structure, DOM chrome, navigation,
+interactivity, and responsive layout**, while consuming all colors, fonts,
+logos, and Pygments palettes dynamically from ``doxtr-theme-core`` and
+``doxtr-html-theme-core``.
+
+Because layout and visual identity are strictly decoupled, any brand theme
+(``doxtr_theme_core``, ``doxtr_theme_aubergine``, ``doxtr_theme_solarized``,
+or a user ``ThemeSpec``) automatically themes your custom HTML layout without
+editing a single line of your templates or CSS.
+
+Package Layout
+==============
+
+.. code-block:: text
+
+   doxtr-html-theme-ocean/
+   ├── pyproject.toml
+   └── doxtr_html_theme_ocean/
+       ├── __init__.py
+       ├── theme.conf
+       ├── layout.html
+       ├── partials/
+       │   ├── header.html
+       │   └── sidebar_left.html
+       └── static/
+           ├── doxtr-ocean.css
+           └── doxtr-ocean.js
+
+Step 1: ``theme.conf`` & Sphinx Entry Points
+============================================
+
+Inherit from ``doxtr_core`` so your theme automatically inherits the zero-FOUC
+theme switcher script, ``doxtr-tokens.css``, accessible focus/skip links, image
+dark-mode swapping, and Pygments WCAG enforcement.
+
+.. code-block:: ini
+   :caption: doxtr_html_theme_ocean/theme.conf
+
+   [theme]
+   inherit = doxtr_core
+   stylesheet = doxtr-ocean.css
+   pygments_style = friendly
+   pygments_dark_style = monokai
+
+   [options]
+   show_prev_next = true
+   show_toc = true
+   show_nav = true
+   navigation_depth = 4
+   color_scheme_toggle = true
+   show_full_width_toggle = true
+   show_sidebar_toggles = true
+   # MUST remain empty by default (owned by user conf.py and doxtr test):
+   short_name =
+   brand_name =
+   announcement_banner =
+
+Register the Sphinx theme name(s) in :file:`pyproject.toml` so users can set
+``html_theme = "doxtr_ocean"`` without even adding your extension to
+``extensions``:
+
+.. code-block:: toml
+   :caption: pyproject.toml
+
+   [project.entry-points."sphinx.html_themes"]
+   doxtr_ocean = "doxtr_html_theme_ocean"
+   doxtr_html_theme_ocean = "doxtr_html_theme_ocean"
+
+   [tool.setuptools]
+   include-package-data = true
+
+   [tool.setuptools.package-data]
+   doxtr_html_theme_ocean = ["theme.conf", "*.html", "partials/*.html", "static/*"]
+
+Step 2: Extension ``setup(app)`` & Builder Isolation
+====================================================
+
+Your ``__init__.py`` must obey four essential rules:
+
+1. **Depend on ``doxtr_html_theme_core``**: Call
+   ``app.setup_extension("doxtr_html_theme_core")``.
+2. **Respect foreign brands**: Only activate your companion brand palette if the
+   active brand is still ``"core"`` and the user did not supply
+   ``doxtr_theme_brand`` / ``doxtr_theme_spec``
+   (``if active.name == "core" and not has_explicit_brand_config(app.config): ...``).
+   Otherwise ``doxtr_theme_solarized`` or a custom ``ThemeSpec`` would be
+   clobbered when ``html_theme`` loads.
+3. **Guard all hooks with ``_is_html_builder(app)``**: Check both that the
+   builder is an HTML builder (not EPUB) and that ``THEME_DIR`` is in
+   ``builder.theme.get_theme_dirs()`` so your JS/CSS never leaks into
+   ``doxtr_core`` or third-party HTML themes.
+4. **Integrate optional extensions conditionally**: E.g., inject custom
+   ``sphinx-needs`` CSS only when ``_has_sphinx_needs(app)`` is true.
+
+.. code-block:: python
+   :caption: doxtr_html_theme_ocean/__init__.py
+
+   from pathlib import Path
+   from typing import Any
+
+   from doxtr_theme_core import (
+       activate_brand_theme,
+       get_active_theme,
+       has_explicit_brand_config,
+       register_renderer,
+   )
+
+   __version__ = "0.1.0"
+   THEME_DIR = Path(__file__).resolve().parent
+   HTML_BUILDERS = frozenset({"html", "dirhtml", "singlehtml", "readthedocs"})
+
+   # Optional: bind to a companion brand if desired
+   register_renderer("html", "ocean", "doxtr_html_theme_ocean", html_theme_name="doxtr_ocean")
+
+
+   def _is_html_builder(app: Any) -> bool:
+       builder = getattr(app, "builder", None)
+       if builder is None:
+           return False
+       name = str(getattr(builder, "name", "") or "").lower()
+       if name.startswith("epub"):
+           return False
+       if getattr(builder, "format", None) != "html" and name not in HTML_BUILDERS:
+           return False
+       theme = getattr(builder, "theme", None)
+       if theme is not None and hasattr(theme, "get_theme_dirs"):
+           dirs = {Path(str(d)).resolve() for d in theme.get_theme_dirs()}
+           return THEME_DIR.resolve() in dirs
+       return True
+
+
+   def _on_builder_inited(app: Any) -> None:
+       if not _is_html_builder(app):
+           return
+       app.add_js_file("doxtr-ocean.js", priority=650)
+
+
+   def setup(app: Any) -> dict[str, Any]:
+       app.setup_extension("doxtr_html_theme_core")
+
+       # Preserve any brand already chosen by the user (e.g. Solarized, Aubergine, custom)
+       active = get_active_theme(app.config)
+       if active.name == "core" and not has_explicit_brand_config(app.config):
+           # Optional: activate_brand_theme(app, "ocean") if you ship a companion brand
+           pass
+
+       app.add_html_theme("doxtr_ocean", str(THEME_DIR))
+       app.add_html_theme("doxtr_html_theme_ocean", str(THEME_DIR))
+       app.connect("builder-inited", _on_builder_inited)
+       return {"version": __version__, "parallel_read_safe": True, "parallel_write_safe": True}
+
+Mandatory HTML Theme Author Contracts
+=====================================
+
+``doxtr-html-theme-core`` publishes explicit author contracts (accessible at
+runtime via ``doxtr_html_theme_core.get_html_theme_author_guidance()``):
+
+1. **Header Title Ownership**: Your top-left brand link and mobile drawer
+   heading MUST render the user project's title via
+   ``{{ (doxtr_header_title or theme_brand_name or shorttitle)|e }}``. Never
+   hardcode your theme's name in templates and never set ``short_name`` or
+   ``brand_name`` in ``theme.conf`` or ``ThemeSpec.html_options``.
+2. **Announcement Banner (``announcement_banner``)**: Every Doxtr HTML theme
+   must support ``announcement_banner`` and leave it **empty by default** (used
+   by end-user ``conf.py`` notices or ``doxtr test`` staging builds). Inheriting
+   ``doxtr_core`` provides ``{% block announcement %}`` in ``layout.html``. If
+   you override ``{% block header %}``, preserve ``{{ self.announcement() }}``
+   above ``.doxtr-skip-link``.
+3. **Logos & Light/Dark Toggle**: Use ``doxtr_logo_light_url``,
+   ``doxtr_logo_dark_url``, and ``doxtr_logo_auto_invert`` on your header
+   ``<img>`` tag, and attach ``data-doxtr-theme-toggle`` to your theme toggle
+   button so ``doxtr-core.js`` updates ``color-scheme``, Pygments stylesheets,
+   and ``_dark`` images automatically.
+
+Writing Brand-Agnostic ``@layer theme`` CSS
+===========================================
+
+``doxtr-core.css`` declares CSS cascade layers in the order
+``@layer reset, base, theme, components, utilities;``. Put your layout chrome
+inside ``@layer theme`` and reference **only** ``--dd-*`` custom properties
+(with ``color-mix(in oklab, ...)`` rather than raw hex colors):
+
+.. code-block:: css
+   :caption: doxtr_html_theme_ocean/static/doxtr-ocean.css
+
+   @layer theme, components, utilities;
+
+   @layer theme {
+     :root {
+       --doxtr-header-h: 4rem;
+       --doxtr-measure: 78ch;
+     }
+
+     .doxtr-announcement {
+       background-color: var(--dd-primary);
+       color: var(--dd-on-primary, var(--dd-bg));
+     }
+
+     .doxtr-header {
+       border-bottom: 2px solid color-mix(in oklab, var(--dd-primary) 30%, var(--dd-border));
+       background-color: color-mix(in oklab, var(--dd-bg) 92%, var(--dd-surface));
+     }
+
+     .doxtr-sidebar-left {
+       background-color: var(--dd-surface);
+       border-right: 1px solid var(--dd-border);
+     }
+
+     .doxtr-nav a[aria-current="page"] {
+       color: var(--dd-primary);
+       background-color: color-mix(in oklab, var(--dd-primary) 12%, var(--dd-surface));
+       border-left: 3px solid var(--dd-accent);
+     }
+   }
+
+Drop-In ``doxtr_html_theme_user`` Overrides
+===========================================
+
+When you name your extension ``doxtr_html_theme_user`` (or set
+``doxtr_html_renderer = "my_custom_html"`` in :file:`conf.py`),
+``doxtr-theme-core`` prioritizes it over the brand's default HTML renderer
+while still supplying Aubergine, Solarized, or custom brand tokens:
+
+.. code-block:: python
+
+   extensions = ["doxtr_theme_solarized", "doxtr_html_theme_user"]
+   html_theme = "doxtr_user"

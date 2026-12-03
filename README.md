@@ -1,0 +1,42 @@
+# Doxtr Documentation (`dox`)
+
+**Live Documentation Site (HTML + Downloads):** https://doxtr.github.io/dox/
+
+End-user documentation for the **Doxtr** ecosystem, styled with the **Aubergine** theme suite (`doxtr-theme-aubergine`) and built continuously on every push to `main` via GitHub Actions inside `doxtr/reactor:0.1.12`.
+
+## Direct Artifact Downloads
+
+All offline editions are built alongside the HTML site and deployed to GitHub Pages:
+
+- **HTML Documentation:** https://doxtr.github.io/dox/
+- **PDF (Light Edition):** https://doxtr.github.io/dox/_static/downloads/doxtr-light.pdf
+- **PDF (Dark Edition):** https://doxtr.github.io/dox/_static/downloads/doxtr-dark.pdf
+- **EPUB3 (Adaptive Auto):** https://doxtr.github.io/dox/_static/downloads/doxtr.epub
+- **EPUB3 (Light Edition):** https://doxtr.github.io/dox/_static/downloads/doxtr-light.epub
+- **EPUB3 (Dark Edition):** https://doxtr.github.io/dox/_static/downloads/doxtr-dark.epub
+- **Artifacts Checksums Manifest:** https://doxtr.github.io/dox/_static/downloads/artifacts.json
+
+## Documentation Structure
+
+1. **Part I — Doxtr Guide**: Introduction, container setup (`doxtr/reactor:0.1.12`), building HTML/PDF/EPUB, Aubergine smart search, theme configuration, and extension hooks.
+2. **Part II — Basic Elements**: reStructuredText fundamentals (typography, sectioning, tables, lists, admonitions, containers, images, todos, code blocks).
+3. **Part III — Extensions**: Complete reference and live examples for `doxtr-cli`, `doxtr-xlink`, `doxtr-data-core`, `doxtr-roadmap`, `doxtr-smart-table`, `doxtr-doto`, PDF theming, diagrams (`doxtr-d2`, `doxtr-drawio`, PlantUML, `sphinx-diagrams`), `doxtr-music`, `doxtr-hugo`, `doxtr-rag`, `doxtr-asciidoc`, `sphinx-needs`, HTTP/OpenAPI, and icons.
+4. **Part IV — Mastery**: Complete guide to custom theming — separating color/font/brand `ThemeSpec` packages from HTML, LuaLaTeX PDF, and EPUB3 layout theme cores.
+
+## Building Locally
+
+Run builds inside `doxtr/reactor:0.1.12`:
+
+```bash
+make clean
+make html         # -> build/html/
+make latexpdf     # -> build/latex/doxtr-light.pdf & doxtr-dark.pdf
+make epub         # -> build/epub/doxtr*.epub
+make site         # Builds HTML, PDFs, EPUBs, and bundles downloads into build/html/_static/downloads/
+```
+
+Serve the built documentation locally with `doxtr-cli`:
+
+```bash
+doxtr serve --project-dir . --watch
+```

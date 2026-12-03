@@ -3,63 +3,94 @@
 Draw.io
 =======
 
-To use draw.io diagrams in your documentation, the draw.io extension is required. This extension allows you to include draw.io diagrams directly in your reStructuredText files.
+``doxtr-drawio`` is the Doxtr-maintained ``sphinxcontrib-drawio`` package,
+providing the ``.. drawio-image::`` and ``.. drawio-figure::`` directives to
+embed :file:`.drawio` diagrams directly in reStructuredText files across HTML,
+EPUB3, and LaTeX/PDF builders.
 
-.. important:: If you want to use the draw.io extension with your documentation, you need to make sure, that you have the following settings in your :file:`conf.py` file, as the build may get stuck if you don't have the right settings:
+Install with:
+
+.. code-block:: bash
+
+   pip install doxtr-drawio
+
+.. important::
+
+   When running inside headless containers (such as ``doxtr/reactor``), configure
+   headless Xvfb and GPU flags in :file:`conf.py` so Draw.io's Electron runtime
+   does not hang:
 
 .. code-block:: python
 
     extensions = [
-        ...
+        # ...
         "sphinxcontrib.drawio",
-        ...
     ]
-
-    # conf.py
 
     #################################
     #     Draw.io configuration     #
     #################################
 
-    # See https://pypi.org/project/sphinxcontrib-drawio/
-    # Force the extension to strictly run its own background Xvfb setup
     drawio_headless = True
     drawio_no_sandbox = True
+    drawio_disable_gpu = True
     drawio_builder_export_format = {
         "html": "svg",
-        "latexpdf": "png",
-        "docx": "png"
+        "epub": "svg",
+        "latex": "pdf",
+        "latexpdf": "pdf",
+        "docx": "png",
     }
     drawio_default_export_scale = 100
     drawio_default_transparency = True
     # --- END Draw.io CONFIGURATION ---
 
-To get some privacy, you can start a local draw.io container with the following :command:`podman` command:
+Dark Mode Variant Pairing
+-------------------------
+
+When ``doxtr-theme-core`` is active, authoring a companion
+``example_dark.drawio`` alongside ``example.drawio`` automatically swaps in the
+dark diagram during dark PDF builds and live HTML/EPUB light/dark switching.
+
+Local Privacy-Friendly Container
+--------------------------------
+
+To edit diagrams locally without uploading files to external servers, start a
+local draw.io container with :command:`podman`:
 
 .. code-block:: shell
 
-    #> podman run -it --rm --name="draw" -p 8080:8080 -p 8443:8443 docker.io/jgraph/drawio
+    podman run -it --rm --name="draw" -p 8080:8080 -p 8443:8443 docker.io/jgraph/drawio
 
-After running the above command, you can access the draw.io interface by navigating to http://localhost:8080 in your web browser. You can create and edit your diagrams there, and once you're done, you can save them to your local machine. Make sure to save the file using the :menuselection:`Where --> Download` location to store the file, and store it in the .drawio format, as this is required for the next steps.
+Open http://localhost:8080 in your browser, design your diagram, and choose
+:menuselection:`Where --> Download` in ``.drawio`` format.
 
 .. image:: img/save-drawio.png
    :alt: Save draw.io diagram
 
-.. note:: Make sure it's not running inside the VScode container, as this will not work.
+.. note:: Run the editor container on the host rather than inside a devcontainer.
 
-Save the draw.io file by downloading and copying it into the documentation tree, under say :download:`example.drawio <img/example.drawio>`. Once that's done, the file can be included with the following command:
+Embedding Diagrams
+------------------
 
-.. code-block:: reStructuredText
+Save the file into your documentation tree (for example
+:download:`example.drawio <img/example.drawio>`) and embed it with
+``.. drawio-image::``:
+
+.. code-block:: rst
 
     .. drawio-image:: example.drawio
+       :page-index: 0
+       :export-scale: 150
 
-Which will render the image like this:
+Which renders as:
 
 .. drawio-image:: img/example.drawio
 
-There is also a directive for including the draw.io file as a figure, which allows you to add a caption and reference the figure in your documentation:
+Use ``.. drawio-figure::`` to attach a figure caption and cross-reference
+target:
 
-.. code-block:: reStructuredText
+.. code-block:: rst
 
     .. drawio-figure:: example.drawio
        :alt: Example draw.io diagram with figure directive
@@ -67,10 +98,22 @@ There is also a directive for including the draw.io file as a figure, which allo
 
        This is an example draw.io diagram with figure directive.
 
-Which will render the image like this:
+Which renders as:
 
 .. drawio-figure:: img/example.drawio
    :alt: Example draw.io diagram with figure directive
    :name: example-diagram
 
    This is an example draw.io diagram with figure directive.
+
+Multi-Page & Layer Selection Options
+------------------------------------
+
+``.. drawio-image::`` and ``.. drawio-figure::`` also support targeting specific
+pages and layers inside multi-tab :file:`.drawio` files:
+
+- ``:page-index:`` — 0-based page index (default ``0``)
+- ``:page-name:`` — select tab by name (mutually exclusive with ``:page-index:``)
+- ``:layer-selection:`` — comma-separated 0-based layer indices to export
+- ``:format:`` — per-directive override (``svg``, ``png``, ``jpg``, or ``pdf``)
+- ``:export-scale:`` / ``:export-width:`` / ``:export-height:`` / ``:transparency:``

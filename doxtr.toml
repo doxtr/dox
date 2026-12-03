@@ -1,0 +1,42 @@
+[project]
+name = "dox"
+version = "0.2.0"
+source_dir = "source"
+build_dir = "build"
+latex_name = "doxtr"
+
+[html]
+theme = "doxtr_aubergine"
+downloads_subdir = "_static/downloads"
+
+[pdf]
+light = true
+dark = true
+light_filename = "doxtr-light.pdf"
+dark_filename = "doxtr-dark.pdf"
+copy_to_html_downloads = true
+
+[epub]
+enabled = true
+theme = "doxtr_epub_aubergine"
+filename = "doxtr.epub"
+validate_xml = true
+
+[preview]
+page = "index"
+pdf_markers = [
+  "Doxtr Documentation",
+  "Doxtr Guide",
+  "Mastery",
+]
+html_viewport_width = 1440
+html_viewport_height = 1800
+epub_viewport_width = 820
+epub_viewport_height = 1180
+device_scale_factor = 2.0
+
+[serve]
+default_backend = "auto"
+port = 8008
+host = "0.0.0.0"
+versions_dir = "build/versions"

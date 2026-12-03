@@ -10,8 +10,8 @@ project = 'Doxtr Documentation'
 copyright = '2026, Doxtr Doc'
 author = 'Doxtr Doc'
 
-version = '0.1.0'
-release = '0.1.0'
+version = '0.2.0'
+release = '0.2.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -50,6 +50,21 @@ numfig = True  # Enable numbered figures
 
 html_theme = 'doxtr_aubergine'
 html_static_path = ['_static']
+html_css_files = ['dox-downloads.css']
+html_theme_options = {
+    'repo_url': 'https://github.com/doxtr/dox',
+    'navigation_depth': 4,
+}
+
+# -- Options for EPUB output -------------------------------------------------
+
+epub_theme = 'doxtr_epub_aubergine'
+epub_basename = 'doxtr'
+epub_title = 'Doxtr Documentation'
+epub_author = author
+doxtr_epub_cover_style = {
+    'subtitle': 'User Guide, Extensions, and Theme Mastery',
+}
 
 # -- Options for intersphinx extension ---------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html#configuration
@@ -65,8 +80,8 @@ todo_include_todos = True
 
 # Configure allowed tags and their display names for xlink directives
 xlink_allowed_tags = {
-   'rst': ('reStructuredText', 'These are links to reStructuredText documentation.'),
-   'diagramming': ('Diagramming', 'These are links to diagramming documentation.'),
+    'rst': ('reStructuredText', 'These are links to reStructuredText documentation.'),
+    'diagramming': ('Diagramming', 'These are links to diagramming documentation.'),
 }
 
 # Dynamic Tag Patterns (regex-based validation)
@@ -83,11 +98,42 @@ xlink_allowed_tag_patterns = {
 # but the annotations can be added to any xlink entry in any file.
 xlink_generate_bib = 'references.bib'
 
-# -- Latex elements configuration
+# -- Latex elements, Title Page, and Part Backgrounds ------------------------
 latex_toplevel_sectioning = "part"
 latex_documents = [
     ('index', 'doxtr.tex', 'Doxtr Documentation', 'Doxtr Doc', 'manual'),
 ]
+
+doxtr_title_page = {
+    'light': {
+        'background_image': 'assets/title_bg.png',
+        'page_color': 'dd:dark_aubergine',
+        'color_opacity': '0.20',
+        'subtitle': 'User Guide, Extensions, and Theme Mastery',
+    },
+    'dark': {
+        'background_image': 'assets/title_bg_dark.png',
+        'page_color': 'dd:dark_aubergine',
+        'color_opacity': '0.18',
+        'subtitle': 'User Guide, Extensions, and Theme Mastery',
+    },
+}
+
+doxtr_parts = {
+    'light': {
+        1: {'image': 'assets/parts/part1_panda_guide.png'},
+        2: {'image': 'assets/parts/part2_panda_basics.png'},
+        3: {'image': 'assets/parts/part3_panda_extensions.png'},
+        4: {'image': 'assets/parts/part4_panda_mastery.png'},
+    },
+    'dark': {
+        1: {'image': 'assets/parts/part1_panda_guide_dark.png'},
+        2: {'image': 'assets/parts/part2_panda_basics_dark.png'},
+        3: {'image': 'assets/parts/part3_panda_extensions_dark.png'},
+        4: {'image': 'assets/parts/part4_panda_mastery_dark.png'},
+    },
+}
+doxtr_image_exclude_patterns = ['title_bg*.png']
 
 # -- Options for bibtex extension
 bibtex_bibfiles = ['references.bib']
@@ -102,8 +148,8 @@ needs_types = [
         "directive": "dr",
         "title": "Decision Record",
         "prefix": "_DR",  # prefix for auto-generated IDs
-        "style": "rectangle", # style for the type in diagrams
-        "color": "#BFD8D2", # color for the type in diagrams
+        "style": "rectangle",  # style for the type in diagrams
+        "color": "#BFD8D2",  # color for the type in diagrams
     }
 ]
 needs_id_regex = r'^[a-zA-Z0-9_-]+$'  # IDs can only contain letters, numbers, underscores, and hyphens
@@ -134,7 +180,7 @@ needs_fields = {
 }
 
 # This is a custom setting that integrates with the xlink extension, and allows you to specify which xlink fields should be processed by the xlink extension. This is necessary because the xlink extension needs to know which fields contain xlink references, so it can process them correctly.
-xlink_needs_string_link_options = [ 'xlink', 'documentation']
+xlink_needs_string_link_options = ['xlink', 'documentation']
 
 #################################
 #     Draw.io configuration     #
@@ -144,10 +190,13 @@ xlink_needs_string_link_options = [ 'xlink', 'documentation']
 # Force the extension to strictly run its own background Xvfb setup
 drawio_headless = True
 drawio_no_sandbox = True
+drawio_disable_gpu = True
 drawio_builder_export_format = {
-     "html": "svg",
-     "latexpdf": "pdf",
-     "docx": "png"
+    "html": "svg",
+    "epub": "svg",
+    "latex": "pdf",
+    "latexpdf": "pdf",
+    "docx": "png",
 }
 drawio_default_export_scale = 100
 drawio_default_transparency = True
@@ -159,6 +208,16 @@ drawio_default_transparency = True
 
 doxtr_roadmap_figure = True
 # --- END doxtr-roadmap CONFIGURATION ---
+
+#######################################
+#       doxtr-doto configuration      #
+#######################################
+
+doto_auto_archive = False
+doto_sync_on_build = False
+doto_auto_create_json = False
+doto_json_file = ".doto/tasks.json"
+# --- END doxtr-doto CONFIGURATION ---
 
 ########################################
 #   doxtr-data-core & smart-table      #

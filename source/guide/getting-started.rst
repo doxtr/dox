@@ -3,8 +3,8 @@ Getting Started
 ***************
 
 This guide explains what Doxtr is, how the **Doxtr Reactor** container runtime
-is structured, and how to build HTML, dual light/dark PDFs, and query the built-in
-smart full-text search engine.
+is structured, and how to build HTML, dual light/dark PDFs, EPUB3 books, and
+query the built-in smart full-text search engine.
 
 What is Doxtr?
 ==============
@@ -12,49 +12,68 @@ What is Doxtr?
 Doxtr layers four capabilities cleanly over standard Sphinx:
 
 1. **Universal Theming & Brand Orchestration** (``doxtr-theme-core``,
-   ``doxtr-theme-aubergine``): Define light/dark semantic palettes, typography,
-   ``.. stylebox::`` callouts, and AI authoring guidance in one place and emit
-   HTML, LuaLaTeX PDF, and EPUB (plus future Swift outputs) cleanly. For
-   HTML-only builds, setting ``html_theme = "doxtr_aubergine"`` auto-loads the
-   theme without any ``extensions`` entry (see :doc:`theming`).
-2. **Rich Domain Extensions**: Embed D2 and Draw.io diagrams, PlantUML Gantt
-   roadmaps (``doxtr-roadmap``), cross-referenced bookmarks (``doxtr-xlink``),
-   synced task management (``doxtr-doto``), sheet music (``doxtr-music``), and
-   computed CSV tables (``doxtr-dynacsv``).
-3. **Additional Exporters & AI Tooling**: Export documentation trees to Hugo
-   (``doxtr-hugo``), AsciiDoc (``doxtr-asciidoc``), Confluence
+   ``doxtr-theme-aubergine``, ``doxtr-theme-solarized``): Define light/dark
+   semantic palettes, typography, ``.. stylebox::`` callouts, and AI authoring
+   guidance in one central ``ThemeSpec`` and render HTML, LuaLaTeX PDF, and
+   EPUB3 consistently. Setting ``html_theme = "doxtr_aubergine"`` auto-loads
+   the HTML theme without any ``extensions`` entry (see :doc:`theming`), while
+   Part IV (:doc:`../mastery/mastery`) explains how to build custom color themes
+   and custom layout theme cores.
+2. **Rich Domain Extensions**:
+
+   - **Data & Planning**: ``doxtr-data-core`` (shared CSV/TSV/XLSX/XLSM/ODS/FODS/RST
+     readers, period calendars, restricted AST queries), ``doxtr-smart-table``
+     (computed formulas, interactive sorting/filtering, conditional light/dark
+     tones, CSV/XLSX/ODS exports), ``doxtr-roadmap`` (PlantUML Gantt charts from
+     CSV and spreadsheets), and ``doxtr-doto`` (synced RST/JSON task boards,
+     RACI matrices, work-time/leave tracking, TUI, and Confluence output).
+   - **Diagrams & Linking**: ``doxtr-d2`` (interactive HTML/SVG multi-board
+     drill-down and static PDF/EPUB level-by-level expansion), ``doxtr-drawio``
+     (multi-page/layer Draw.io export), ``sphinxcontrib.plantuml``,
+     ``sphinx-diagrams``, and ``doxtr-xlink`` (cross-referenced link vaults,
+     regex tag patterns, BibTeX generation, and VS Code snippet export).
+   - **Publishing**: ``doxtr-music`` (ChordPro, MusicXML, ABC notation, and
+     transposition across HTML/PDF/EPUB).
+3. **Exporters, CLI & AI Tooling**: Export documentation trees to Hugo
+   (``doxtr-hugo``), AsciiDoc/Antora (``doxtr-asciidoc``), Confluence
    (``sphinxcontrib-confluencebuilder``), or fail-closed dual-store ChromaDB RAG
-   indices (``doxtr-rag``).
-4. **Doxtr Reactor Container**: Pre-packages Python 3.14, Sphinx 9, full TeX
-   Live with LuaLaTeX, Ubuntu/Lato fonts, PlantUML, D2, Draw.io + Xvfb, and
-   Node.js in a single reproducible image.
+   indices (``doxtr-rag``), and orchestrate release/test/preview/serve pipelines
+   with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
+4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.12``): Pre-packages Python,
+   Sphinx 9, full TeX Live with LuaLaTeX, Ubuntu/Lato/Spectral/IBM Plex fonts,
+   PlantUML, D2, Draw.io + Xvfb, Hugo, Pandoc, Chromium, and Node.js in a single
+   reproducible image.
 
 Installation & Container Workflow
 =================================
 
-Run builds directly inside the ``doxtr/reactor`` devcontainer or locally using a
-virtual environment with the editable ``-dev`` packages:
+Run builds directly inside the ``doxtr/reactor:0.1.12`` container or locally in
+a Python virtual environment:
 
 .. code-block:: bash
 
-   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor'
-   pip install doxtr-theme-aubergine doxtr-html-theme-aubergine doxtr-pdf-theme-aubergine
+   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.12'
+   pip install doxtr-theme-aubergine doxtr-html-theme-aubergine \
+       doxtr-pdf-theme-aubergine doxtr-epub-theme-aubergine doxtr-cli
 
-Project Layout
---------------
+Repository Conventions
+----------------------
 
-Doxtr repositories use a twin-directory layout:
+Doxtr extension repositories use a twin-directory layout:
 
 - ``<project>-dev/``: Active private development repository containing tests,
   tooling, and local scripts.
 - ``<project>-dev/master-repo/``: Git-ignored clean checkout of the public
   package without internal AI agent configuration artifacts.
 
-Building HTML and Dual Light/Dark PDFs
-======================================
+End-user documentation projects such as ``dox`` live directly in a standard
+single Sphinx repository.
 
-In a Doxtr project configured with ``doxtr_theme_aubergine`` and
-``html_theme = 'doxtr_aubergine'``:
+Building HTML, Dual Light/Dark PDFs, and EPUB3
+==============================================
+
+In a Doxtr project configured with ``doxtr_theme_aubergine``,
+``html_theme = 'doxtr_aubergine'``, and ``epub_theme = 'doxtr_epub_aubergine'``:
 
 .. code-block:: bash
 
@@ -64,12 +83,25 @@ In a Doxtr project configured with ``doxtr_theme_aubergine`` and
    # Build BOTH light and dark PDFs -> build/latex/doxtr-light.pdf & doxtr-dark.pdf
    make latexpdf
 
-You can also target a single mode during iteration:
+   # Build adaptive, light, and dark EPUB3 -> build/epub/*.epub
+   make epub
+
+   # Build everything and bundle downloadable PDFs/EPUBs + artifacts.json into HTML
+   make site
+
+   # Or orchestrate via doxtr-cli (doxtr.toml)
+   doxtr release --dry-run
+   doxtr serve --project-dir . --watch
+
+You can also target a single PDF or EPUB variant during fast iteration:
 
 .. code-block:: bash
 
    make latexpdf-light
    make latexpdf-dark
+   make epub-auto
+   make epub-light
+   make epub-dark
 
 .. stylebox:: tip
    :title: Visual Verification Tip
@@ -83,9 +115,9 @@ Smart Search Engine (Aubergine)
 ===============================
 
 ``doxtr-html-theme-aubergine`` compiles a build-time positional inverted index
-(``_static/doxtr-search-index.json``) and ships a zero-dependency client engine
-that supports German/diacritic orthography folding and DevonTHINK-inspired
-operators.
+(``_static/doxtr-search-index.json`` and ``_static/doxtr-search-index.js``) and
+ships a zero-dependency client engine that supports German/diacritic orthography
+folding and DevonTHINK-inspired operators.
 
 Diacritic & Orthography Folding
 -------------------------------

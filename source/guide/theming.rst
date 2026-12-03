@@ -2,16 +2,23 @@
 Theming
 *******
 
-Doxtr separates visual identity (palettes, typography, guidance) from output
-format renderers so one central configuration drives HTML, LuaLaTeX PDF, and
-EPUB (plus future builders like Swift) consistently.
+Doxtr separates visual identity (color palettes, typography, branding, AI style
+guidance) from output format layout renderers so one central configuration
+drives **HTML**, **LuaLaTeX PDF**, and **EPUB3** (plus future builders such as
+Swift) consistently.
+
+.. seealso::
+
+   This chapter covers **using and configuring** built-in themes in ``conf.py``.
+   To build your own reusable color theme or create an entirely new structural
+   layout theme core, read Part IV: :doc:`../mastery/mastery`.
 
 Architecture Overview
 =====================
 
 .. code-block:: text
 
-   Brand Spec (e.g. doxtr-theme-aubergine / user ThemeSpec)
+   Brand ThemeSpec (e.g. doxtr-theme-aubergine, doxtr-theme-solarized, user ThemeSpec)
         │
         ▼
    doxtr-theme-core  ──► dd: color DSL, WCAG AA contrast, light/dark tokens,
@@ -21,22 +28,61 @@ Architecture Overview
         ├──► EPUB Renderer:  doxtr-epub-theme-aubergine  (fallback: doxtr-epub-theme-core)
         └──► Custom Override: doxtr-*-theme-user
 
-When ``doxtr_theme_aubergine`` is listed in ``extensions``, it registers the
-Aubergine specification and automatically loads available HTML, PDF, and EPUB
-Aubergine renderers. Setting ``doxtr_autoload_renderers = False`` falls back to
-the ``-core`` renderers while retaining Aubergine colors and Ubuntu fonts.
+When a brand orchestrator such as ``doxtr_theme_aubergine`` or
+``doxtr_theme_solarized`` is listed in ``extensions``, it registers its
+``ThemeSpec`` and automatically loads its registered HTML, PDF, and EPUB
+renderers. Setting ``doxtr_autoload_renderers = False`` falls back to the
+``-core`` renderers while retaining the active brand's colors and fonts.
+
+Built-In Themes
+===============
+
+Aubergine (Default Suite)
+-------------------------
+
+``doxtr-theme-aubergine`` balances deep black ink (``#111318``), cobalt blue
+links (``#1D4ED8``), warm orange highlights (``#C2410C`` / ``#EA580C``), and
+rich aubergine violet (``#5B21B6`` / ``#772953``) across light (``#FFFFFF``) and
+dark (``#111015``) surfaces, paired with the Ubuntu / Ubuntu Sans / Ubuntu Mono
+font family.
+
+Solarized (Color & Typography Showcase)
+---------------------------------------
+
+``doxtr-theme-solarized`` implements Ethan Schoonover's exact 16-color
+Solarized palette (`base3` ``#FDF6E3`` / `base2` ``#EEE8D5`` in light mode and
+`base03` ``#002B36`` / `base02` ``#073642`` in dark mode, paired with the eight
+shared accent tones) and bundles IBM Plex Serif, IBM Plex Sans Condensed, and
+IBM Plex Mono. Crucially, ``doxtr-theme-solarized`` defines **zero layout CSS or
+LaTeX box geometry** — it renders on top of the Aubergine HTML, PDF, and EPUB
+layout renderers purely via ``ThemeSpec`` tokens and ``pdf_defaults``:
+
+.. code-block:: python
+
+   extensions = ["doxtr_theme_solarized"]
+   # Automatically applies Solarized Light/Dark + IBM Plex across Aubergine HTML, PDF & EPUB
+
+Core (Minimal Structural Base)
+------------------------------
+
+``doxtr_core`` (``doxtr-html-theme-core``), ``doxtr_pdf_theme_core``, and
+``doxtr_epub_core`` (``doxtr-epub-theme-core``) provide clean, WCAG-verified,
+accessible defaults using Spectral, Montserrat, and FiraCode Nerd Font.
 
 Central Theme Core (``doxtr-theme-core``)
 =========================================
 
-``doxtr-theme-core`` provides the shared foundation:
+``doxtr-theme-core`` provides the shared foundation consumed by all themes and
+extensions:
 
 - **Semantic Palettes (Light & Dark)**: ``primary``, ``secondary``, ``accent``,
   ``info``, ``success``, ``warning``, ``danger``, ``page``, ``text``,
-  ``text_muted``, ``surface``, ``surface_alt``, and ``border``.
+  ``text_muted``, ``surface``, ``surface_alt``, ``border``, plus WCAG-checked
+  ``on_<token>`` foregrounds and ``tint_<semantic>`` backgrounds.
 - **``dd:`` Color DSL**: Expressions such as ``dd:primary``,
-  ``dd:primary:lighten:20``, ``dd:secondary:darken:15``, and WCAG-guaranteed
-  ``dd:primary:contrast:fg:page`` resolve dynamically for the active scheme.
+  ``dd:primary:lighten:20``, ``dd:secondary:darken:15``,
+  ``dd:info:tint:15``, and WCAG-guaranteed ``dd:primary:contrast:fg:page``
+  resolve dynamically for the active scheme.
 - **CSS Custom Properties**: Emits ``--dd-*`` variables with modern
   ``light-dark()``, OS preference fallback, and persistent toggle selectors.
 - **Shared Fonts & Dark File Swap**: Discovers and embeds font families, and
@@ -45,8 +91,8 @@ Central Theme Core (``doxtr-theme-core``)
 Universal Callout Boxes (``.. stylebox::``)
 -------------------------------------------
 
-Use ``.. stylebox::`` for portable callout boxes across HTML, LaTeX/PDF, and
-Confluence:
+Use ``.. stylebox::`` for portable callout boxes across HTML, LaTeX/PDF, EPUB,
+and Confluence:
 
 .. code-block:: rst
 
@@ -54,23 +100,15 @@ Confluence:
       :title: Cross-Builder Portability
       :tone: success
 
-      Styleboxes automatically receive semantic Aubergine colors in HTML, PDF,
-      and Confluence outputs.
+      Styleboxes automatically receive semantic palette colors in HTML, PDF,
+      EPUB, and Confluence outputs.
 
 .. stylebox:: architecture-note
    :title: Cross-Builder Portability
    :tone: success
 
-   Styleboxes automatically receive semantic Aubergine colors in HTML, PDF,
-   and Confluence outputs.
-
-Aubergine Default Theme Suite
-=============================
-
-The official default suite balances deep black ink, cobalt blue links, warm
-orange highlights, and rich aubergine violet across light (``#FFFFFF``) and dark
-(``#111015``) surfaces, paired with the Ubuntu / Ubuntu Sans / Ubuntu Mono font
-family.
+   Styleboxes automatically receive semantic palette colors in HTML, PDF,
+   EPUB, and Confluence outputs.
 
 Loading Themes
 ==============
@@ -108,11 +146,11 @@ output formats you build:
 
    .. code-block:: python
 
-      extensions = ["doxtr_theme_aubergine"]
+      extensions = ["doxtr_theme_aubergine"]  # or ["doxtr_theme_solarized"]
 
-   ``doxtr_theme_aubergine`` registers the Aubergine brand spec and autoloads the
-   installed HTML, PDF, and EPUB Aubergine renderers (setting ``html_theme`` and
-   ``epub_theme`` automatically when you leave them at Sphinx defaults).
+   The brand extension registers its ``ThemeSpec`` and autoloads installed HTML,
+   PDF, and EPUB renderers (setting ``html_theme`` and ``epub_theme`` when left
+   at Sphinx defaults).
 
 3. **Standalone PDF Loading**
 
@@ -137,10 +175,6 @@ format in the same ``conf.py``:
      extensions = ["doxtr_pdf_theme_aubergine"]
      html_theme = "pydata_sphinx_theme"
 
-  HTML output renders cleanly with PyData without importing any Doxtr HTML
-  stylesheets or scripts, while ``make latexpdf`` renders with Aubergine PDF
-  styling.
-
 - **Aubergine HTML + Minimal Core PDF (or Core EPUB)**
 
   .. code-block:: python
@@ -149,7 +183,7 @@ format in the same ``conf.py``:
      html_theme = "doxtr_aubergine"
      epub_theme = "doxtr_epub_core"
 
-- **Per-Format Overrides on Top of ``doxtr_theme_aubergine``**
+- **Per-Format Overrides on Top of a Brand Orchestrator**
 
   Use ``html_theme``, ``epub_theme``, or the ``doxtr_*_renderer`` settings (set a
   format to ``"none"`` to skip Doxtr for that target, or disable all autoloading
@@ -166,26 +200,18 @@ Sharing One Color Theme Across Different Layout Themes
 ======================================================
 
 Because color palettes, dark-mode resolution, WCAG contrast checks, and fonts
-live in ``doxtr-theme-core``, two completely different layout themes (such as
-``doxtr_core`` HTML and ``doxtr_pdf_theme_aubergine`` PDF) can share the exact
-same color theme:
+live in ``doxtr-theme-core``, different layout themes (such as ``doxtr_core``
+HTML and ``doxtr_pdf_theme_aubergine`` PDF) share one color specification:
 
-- **Shared Aubergine Palette Across Mixed Layouts**
+- **Shared Brand Palette Across Mixed Layouts**
 
   .. code-block:: python
 
-     # Uses Aubergine light/dark colors across every format, but renders HTML with
-     # the clean Core HTML chrome and PDF with the full Aubergine LaTeX layout:
-     extensions = ["doxtr_theme_aubergine"]
+     # Uses Solarized light/dark colors & IBM Plex across every format,
+     # rendered with minimal Core HTML/EPUB chrome and Aubergine PDF geometry:
+     extensions = ["doxtr_theme_solarized"]
      html_theme = "doxtr_core"
      epub_theme = "doxtr_epub_core"
-
-  Or keep Aubergine HTML chrome while switching PDF to the Core LaTeX layout in
-  Aubergine colors:
-
-  .. code-block:: python
-
-     extensions = ["doxtr_theme_aubergine", "doxtr_pdf_theme_core"]
 
 - **Shared Inline Custom Palette Across Mixed Layouts**
 
@@ -210,44 +236,84 @@ same color theme:
          },
      }
 
-  ``doxtr-core`` (HTML), ``doxtr_epub_core`` (EPUB), and
-  ``doxtr_pdf_theme_aubergine`` (LuaLaTeX PDF) all resolve their headings, links,
-  admonitions, syntax highlighting, and covers from the same `#0F4C81` /
-  `#93C5FD` palette.
+Key Theme Configuration Options
+===============================
 
-- **Shared Custom ``ThemeSpec`` Brand Extension**
+HTML Options (``html_theme_options``)
+-------------------------------------
 
-  For reusable company branding across repositories, register a ``ThemeSpec``
-  extension once and pair it with any combination of layout renderers (see
-  :doc:`extending`):
+All Doxtr HTML themes inherit ``doxtr_core`` options in ``conf.py``:
 
-  .. code-block:: python
+.. list-table:: Common HTML Theme Options
+   :header-rows: 1
+   :widths: 28 18 54
 
-     extensions = ["my_acme_brand", "doxtr_html_theme_aubergine", "doxtr_pdf_theme_core"]
+   * - Option
+     - Default
+     - Purpose
+   * - ``announcement_banner``
+     - ``""``
+     - Optional HTML banner rendered above the header (used by user ``conf.py`` or ``doxtr test`` staging builds).
+   * - ``navigation_expand``
+     - ``"current"``
+     - Aubergine sidebar expansion: ``"current"``, ``"current_subtree"``, or ``"all"`` (also ``doxtr_navigation_expand``).
+   * - ``header_links``
+     - ``[]``
+     - Extra links injected into the Aubergine top header bar.
+   * - ``repo_url``
+     - ``""``
+     - Source repository link displayed in the top header.
+   * - ``show_full_width_toggle``
+     - ``True``
+     - Show the content full-width toggle button in the header.
+   * - ``show_sidebar_toggles``
+     - ``True``
+     - Allow folding the left navigation and right on-this-page sidebars.
+   * - ``logo_light`` / ``logo_dark``
+     - ``""``
+     - Explicit light/dark brand logos (takes precedence over ``html_logo``).
+   * - ``color_scheme_toggle``
+     - ``True``
+     - Enable the live light/dark switcher (``◐``) with zero-FOUC persistence.
+   * - ``show_search_button`` / ``search_shortcut``
+     - ``True`` / ``"/"``
+     - Enable the Aubergine smart search modal trigger and keyboard shortcut.
 
-HTML Theme (``doxtr-html-theme-aubergine``)
--------------------------------------------
+``doxtr-html-theme-aubergine`` also adds image lightbox zoom
+(``doxtr-lightbox.js``), automatic WCAG-checked ``sphinx-needs`` card styling
+(``doxtr-aubergine-needs.css``), and light/dark ``doxtr-doto`` synchronization.
 
-Inheriting ``doxtr_core`` (``doxtr-html-theme-core``), ``doxtr_aubergine`` adds
-a PyData-inspired three-column reading layout, top navigation bar, persistent
-light/dark toggle (zero FOUC), accessible copy-code controls, CSS scrollspy TOC,
-and the DevonTHINK-capable smart search modal.
+PDF Options (``conf.py``)
+-------------------------
 
-PDF Theme (``doxtr-pdf-theme-aubergine``)
------------------------------------------
+- **Title Page (``doxtr_title_page``)**: Customize ``background_image``,
+  ``background_image_mode``, ``page_color``, ``color_opacity``, ``top_line``,
+  ``subtitle``, and per-element fonts/sizes/colors across ``"light"`` and
+  ``"dark"`` keys.
+- **Part Dividers (``doxtr_parts``)**: Map 1-based part numbers inside
+  ``"light"`` and ``"dark"`` dicts to full-page background ``image`` paths,
+  ``background_color``, and typography overrides (requires
+  ``latex_toplevel_sectioning = "part"``).
+- **Draft Watermark (``doxtr_draft``)**: Add a vertical margin stamp with
+  ``{date}``, ``{project_version}``, and ``{ext_version}`` placeholders.
+- **Image Adaptation Exclusions (``doxtr_image_exclude_patterns``)**: Glob
+  patterns (e.g. ``["title_bg*.png"]``) skipped by dark-mode pixel inversion and
+  page background adaptation.
 
-Built on ``doxtr-pdf-theme-core`` and ``doxtr-theme-aubergine``, every chapter
-header, admonition, code block, table, sidebar, and container resolves against
-``dd:`` expressions so both ``doxtr_color_scheme = 'light'`` and
-``doxtr_color_scheme = 'dark'`` compile cleanly through LuaLaTeX.
+EPUB3 Options (``conf.py``)
+---------------------------
 
-EPUB Theme (``doxtr-epub-theme-aubergine``)
--------------------------------------------
-
-Inheriting ``doxtr_epub_core`` (``doxtr-epub-theme-core``),
-``doxtr_epub_aubergine`` generates EPUB3-compatible hex CSS variables,
-WCAG-checked Pygments rules, light/dark image pairs, and branded SVG covers
-across ``light``, ``dark``, and ``auto`` color schemes.
+- **Color Scheme (``doxtr_color_scheme``)**: Set to ``"auto"`` (prefers-color-scheme
+  + reader theme selectors including Apple Books), ``"light"``, or ``"dark"``.
+- **Embedded Fonts (``doxtr_epub_embed_fonts``)**: Copy theme ``.ttf``/``.otf``/``.woff``
+  files and emit ``@font-face`` rules inside the EPUB archive.
+- **Cover Generation (``doxtr_epub_auto_cover``, ``doxtr_epub_cover_style``)**:
+  Generates a WCAG AA verified 600×900 SVG cover with brand icon/logo when
+  ``epub_cover`` is unset.
+- **Reader Hygiene**: Sets ``epub_show_urls = "no"`` by default to suppress
+  inline bracketed URL suffixes, emits Apple Books
+  ``ibooks-dark-theme-use-custom-text-color`` support, and swaps ``_dark``
+  sibling diagrams cleanly without bundling JavaScript.
 
 Using Custom ``-user`` Renderers
 ================================
@@ -257,4 +323,5 @@ If you supply your own Sphinx extension named ``doxtr_html_theme_user``,
 ``doxtr_html_renderer`` / ``doxtr_pdf_renderer`` / ``doxtr_epub_renderer`` in
 ``conf.py``), ``doxtr-theme-core`` keeps your custom layout/container renderer
 active while automatically injecting the active brand's light/dark palettes,
-``--dd-*`` CSS tokens, and fonts.
+``--dd-*`` CSS tokens, and fonts. See :doc:`../mastery/mastery` for complete
+templates and implementation guides.

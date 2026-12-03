@@ -1,4 +1,4 @@
-name: Build Doxtr Documentation
+name: Build and Deploy Doxtr Documentation
 
 on:
   push:
@@ -6,6 +6,15 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -27,31 +36,44 @@ jobs:
           lfs: true
 
       - name: Pull container image
-        run: docker pull doxtr/reactor:0.1.11
+        run: docker pull doxtr/reactor:0.1.12
 
-      - name: Build HTML, light/dark PDF, and EPUB inside doxtr/reactor:0.1.11
+      - name: Build HTML, light/dark PDF, EPUB3, and downloadable bundle inside doxtr/reactor:0.1.12
         run: |
-          docker run --rm \
+          docker run --rm --init --ipc=host \
             -e HOST_UID=$(id -u) \
             -e HOST_GID=$(id -g) \
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
-            doxtr/reactor:0.1.11 \
+            doxtr/reactor:0.1.12 \
             bash -euo pipefail -c '
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
               doxtr --version
-              pip install --upgrade "doxtr-d2>=0.5.0"
-              python -c "import doxtr_theme_core, doxtr_theme_aubergine, doxtr_html_theme_core, doxtr_html_theme_aubergine, doxtr_pdf_theme_core, doxtr_pdf_theme_aubergine, doxtr_epub_theme_core, doxtr_epub_theme_aubergine, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_doto, doxtr_music, doxtr_roadmap, doxtr_hugo, doxtr_rag, doxtr_xlink; print(\"All 18 Doxtr packages importable inside reactor 0.1.11!\")"
+              pip install --upgrade "doxtr-html-theme-core>=0.5.0" "doxtr-theme-solarized>=0.1.3"
+              python -c "import doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_html_theme_core, doxtr_html_theme_aubergine, doxtr_pdf_theme_core, doxtr_pdf_theme_aubergine, doxtr_epub_theme_core, doxtr_epub_theme_aubergine, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_music, doxtr_roadmap, doxtr_hugo, doxtr_rag, doxtr_xlink; print(\"All 21 Doxtr packages importable inside reactor 0.1.12!\")"
 
               make clean
-              make html
-              make latexpdf
-              make epub
+              make site
 
               test -s build/html/index.html
+              test -s build/html/mastery/mastery.html
+              test -s build/html/extensions/cli/cli.html
+              test -e build/html/.nojekyll
               test -s build/latex/doxtr-light.pdf
               test -s build/latex/doxtr-dark.pdf
+
+              for artifact in \
+                build/html/_static/downloads/doxtr-light.pdf \
+                build/html/_static/downloads/doxtr-dark.pdf \
+                build/html/_static/downloads/doxtr.epub \
+                build/html/_static/downloads/doxtr-light.epub \
+                build/html/_static/downloads/doxtr-dark.epub \
+                build/html/_static/downloads/artifacts.json
+              do
+                test -s "$artifact"
+              done
+
               for epub in build/epub/doxtr.epub build/epub/doxtr-light.epub build/epub/doxtr-dark.epub; do
                 test -s "$epub"
                 python -c "import sys, zipfile, xml.etree.ElementTree as ET; zf = zipfile.ZipFile(sys.argv[1]); names = zf.namelist(); assert \"_static/doxtr-epub-aubergine.css\" in names; assert \"_static/doxtr-epub-tokens.css\" in names; assert \"_static/doxtr-core.js\" not in names; [ET.fromstring(zf.read(n)) for n in names if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\", \".ncx\"))]; print(\"Verified EPUB:\", sys.argv[1], \"entries:\", len(names))" "$epub"
@@ -67,3 +89,28 @@ jobs:
             build/html/
             build/latex/*.pdf
             build/epub/*.epub
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/html
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

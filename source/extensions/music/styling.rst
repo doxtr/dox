@@ -107,3 +107,19 @@ The singer color wins over the typography chord/lyric **color**; font and size
 still apply.  Singer colors accept the same value forms as any other color — a
 static hex, an xcolor name, or a ``dd:`` expression — and are dark-mode adapted
 like everything else.
+
+WCAG Contrast Across Light & Dark Themes
+----------------------------------------
+
+To keep chords and Roman numerals legible against both light and dark page
+backgrounds across HTML, PDF, and EPUB, bind colors to contrast-verified
+``dd:`` tokens (such as ``dd:secondary:contrast:fg:page``):
+
+.. code-block:: python
+
+   doxtr_music_typography = {
+       "chord":         {"color": "dd:secondary:contrast:fg:page"},
+       "title":         {"color": "dd:primary"},
+       "section-title": {"color": "dd:primary"},
+       "roman":         {"color": "dd:secondary:contrast:fg:page"},
+   }

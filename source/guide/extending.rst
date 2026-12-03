@@ -2,12 +2,18 @@
 Extending
 *********
 
-Doxtr is designed so teams can customize brand identity, override individual
-output renderers, extend the ``dd:`` color engine, or add entirely new Sphinx
-extensions without modifying core packages.
+Doxtr is designed so teams can add custom Sphinx extensions, extend the ``dd:``
+color DSL, register dark-mode asset swaps for custom directives, or build custom
+brand themes and layout theme cores without modifying core packages.
 
-Defining a Custom Brand Theme
-=============================
+.. seealso::
+
+   For complete step-by-step guides on building **custom color themes** and
+   **custom HTML/PDF/EPUB layout theme cores**, see Part IV:
+   :doc:`../mastery/mastery`.
+
+Defining a Custom Brand Theme (Quick Overview)
+==============================================
 
 Wrap a :class:`doxtr_theme_core.ThemeSpec` inside a lightweight Sphinx
 extension and register it with ``setup_brand_theme``:
@@ -42,6 +48,9 @@ extension and register it with ``setup_brand_theme``:
        setup_brand_theme(app, "acme")
        return {"version": "0.1.0", "parallel_read_safe": True}
 
+See :doc:`../mastery/color-themes` for bundling fonts, logos, Pygments styles,
+and PDF/EPUB defaults.
+
 Registering Custom ``-user`` Renderers
 ======================================
 
@@ -57,10 +66,14 @@ brand's colors and fonts:
    extensions = ["doxtr_theme_aubergine", "doxtr_html_theme_user"]
    html_theme = "doxtr_user"
 
+Detailed HTML, PDF, and EPUB theme core contracts live in
+:doc:`../mastery/layout-themes-html`, :doc:`../mastery/layout-themes-pdf`, and
+:doc:`../mastery/layout-themes-epub`.
+
 Adding Custom Render Formats (e.g. ``epub`` or ``swift``)
 =========================================================
 
-Future target renderers integrate via ``doxtr_theme_core.register_renderer``:
+Target renderers integrate via ``doxtr_theme_core.register_renderer``:
 
 .. code-block:: python
 
@@ -82,6 +95,20 @@ Extensions can register custom transformations at runtime via
    from doxtr_theme_core import register_color_operation
 
    register_color_operation("upper", lambda hex_color, arg: hex_color.upper())
+
+Registering Dark-File-Swap Directives
+=====================================
+
+If you write a Sphinx directive that references external diagram or asset files
+(such as ``.. mydiagram:: arch.mysrc`` or ``:file: arch.mysrc``), register it
+with ``register_dark_swap_directive`` so ``doxtr-theme-core`` swaps in
+``arch_dark.mysrc`` automatically during dark LaTeX/PDF builds:
+
+.. code-block:: python
+
+   from doxtr_theme_core import register_dark_swap_directive
+
+   register_dark_swap_directive("mydiagram", file_options=["file"])
 
 Development Workflow (``-dev`` and ``master-repo``)
 ===================================================

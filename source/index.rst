@@ -6,25 +6,74 @@ Doxtr Documentation
 
 Welcome to **Doxtr** — an integrated documentation framework built on top of
 `Sphinx <https://www.sphinx-doc.org/>`_.  Doxtr combines a unified multi-target
-theming engine, visual diagram pipelines, task tracking, cross-linking,
-sheet-music engraving, Hugo and AsciiDoc exporters, and containerised builds so
-teams can author once in reStructuredText and publish crisp light/dark HTML,
-PDF, EPUB, and Confluence output.
+theming engine (with built-in **Aubergine**, **Solarized**, and **Core**
+themes), visual diagram pipelines (D2 multi-board, Draw.io, PlantUML), structured
+tables and roadmaps (``doxtr-data-core``, ``doxtr-smart-table``,
+``doxtr-roadmap``), synced task management (``doxtr-doto``), cross-linking
+(``doxtr-xlink``), sheet-music engraving (``doxtr-music``), Hugo, AsciiDoc, and
+Confluence exporters, fail-closed RAG indexing, a project orchestration CLI
+(``doxtr-cli``), and containerised builds in ``doxtr/reactor``.
+
+.. only:: html and not epub
+
+   .. rubric:: Offline & Printable Editions
+
+   Every build deploys the complete documentation in HTML, light/dark LuaLaTeX
+   PDF, and adaptive/themed EPUB3 formats.
+
+   .. raw:: html
+
+      <div class="dox-download-grid" role="region" aria-label="Downloadable documentation formats">
+        <a class="dox-download-card" href="_static/downloads/doxtr-light.pdf" download>
+          <span class="dox-download-badge">PDF</span>
+          <strong>Light Edition</strong>
+          <span class="dox-download-meta">Aubergine print &amp; daylight reading (LuaLaTeX)</span>
+        </a>
+        <a class="dox-download-card" href="_static/downloads/doxtr-dark.pdf" download>
+          <span class="dox-download-badge">PDF</span>
+          <strong>Dark Edition</strong>
+          <span class="dox-download-meta">Obsidian-aubergine low-glare reading (LuaLaTeX)</span>
+        </a>
+        <a class="dox-download-card" href="_static/downloads/doxtr.epub" download>
+          <span class="dox-download-badge">EPUB3</span>
+          <strong>Adaptive Edition</strong>
+          <span class="dox-download-meta">Auto light/dark e-reader package (EPUB3)</span>
+        </a>
+        <a class="dox-download-card" href="_static/downloads/doxtr-light.epub" download>
+          <span class="dox-download-badge">EPUB3</span>
+          <strong>Light Edition</strong>
+          <span class="dox-download-meta">Explicit light EPUB3 palette &amp; artwork</span>
+        </a>
+        <a class="dox-download-card" href="_static/downloads/doxtr-dark.epub" download>
+          <span class="dox-download-badge">EPUB3</span>
+          <strong>Dark Edition</strong>
+          <span class="dox-download-meta">Explicit dark EPUB3 palette &amp; artwork</span>
+        </a>
+        <a class="dox-download-card dox-download-card-meta" href="_static/downloads/artifacts.json" download>
+          <span class="dox-download-badge">JSON</span>
+          <strong>Checksums Manifest</strong>
+          <span class="dox-download-meta">SHA-256 digests, build commit, and file sizes</span>
+        </a>
+      </div>
 
 .. rubric:: Quick Start
 
-Inside the ``doxtr/reactor`` container, build the HTML site and both light and
-dark PDF themes from any Doxtr project:
+Inside the ``doxtr/reactor:0.1.12`` container, build the HTML site, dual light/dark
+PDFs, EPUB3 editions, or the full downloadable site bundle from any Doxtr
+project:
 
 .. code-block:: bash
 
    make clean && make html
    make latexpdf
+   make epub
+   make site         # HTML + light/dark PDFs + auto/light/dark EPUBs + downloads bundle
+   doxtr serve       # Serve locally via nginx or multi-version Python server
 
-See :doc:`guide/getting-started` for container setup, build targets, and the Aubergine
-smart search language, :doc:`guide/theming` for the universal palette and renderer
-architecture, and :doc:`guide/extending` to write custom brand themes or Sphinx
-extensions.
+See :doc:`guide/getting-started` for container setup, build targets, and the
+Aubergine smart search language, :doc:`guide/theming` for configuring built-in
+themes, :doc:`extensions/extensions` for the complete extension catalog, and
+:doc:`mastery/mastery` to build custom color themes or custom layout theme cores.
 
 .. toctree::
    :maxdepth: 5
@@ -32,3 +81,4 @@ extensions.
    guide/guide
    basics/basics
    extensions/extensions
+   mastery/mastery

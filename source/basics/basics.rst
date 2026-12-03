@@ -4,7 +4,17 @@
 Basic Elements
 ##############
 
-The ``basics`` folder contains the most basic elements of a documentation. It contains the most basic elements of a documentation, such as headings, paragraphs, lists, code blocks, etc.
+.. only:: html or epub
+
+   .. image:: ../assets/parts/part2_panda_basics.png
+      :alt: Giant panda arranging parchment sheets, typesetting blocks, and a fountain pen
+      :align: center
+      :width: 360px
+      :class: dox-part-hero
+
+The ``basics`` folder contains the fundamental building blocks of Sphinx and
+reStructuredText documentation — headings, text formatting, lists, tables,
+admonitions, body elements, images, to-do notes, and code blocks.
 
 The 'part' heading is created with::
 

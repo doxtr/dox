@@ -15,7 +15,46 @@ The following table summarises every option accepted by the ``.. roadmap::`` dir
      - Description
    * - ``:file:``
      - path(s) / glob(s)
-     - One or more CSV paths and/or glob patterns, space- or comma-separated.  All matched files are combined into a single roadmap: sections merge by name and subtasks / ``row_group`` references work across files.  Glob metacharacters (``*``, ``?``, ``[…]``) are expanded; within each glob the matches are sorted lexicographically.  A single path with no separators behaves as before.  Paths are resolved relative to the document directory first, then ``srcdir``.  Adding a new file matching a glob may require a clean rebuild (see :ref:`roadmap-multiple-files-and-globs`).
+     - One or more tabular file paths and/or glob patterns (``.csv``, ``.tsv``, ``.xlsx``, ``.xlsm``, ``.ods``, ``.fods``, ``.rst``, ``.rsti``), space- or comma-separated outside ``[...]`` brackets.  Per-file ``[...]`` brackets support ``;``-separated ``sheet=``, ``cell-range=`` / ``range=``, ``format=``, ``delim=``, ``header-rows=``, ``encoding=``, ``evaluate-formulas=``, ``unmerge-fill=``, ``ignore=``, and ``norender``.  All matched sources are combined into a single roadmap: sections merge by name and subtasks / ``row_group`` references work across files and workbook sheets (see :ref:`roadmap-multiple-files-and-globs`).
+   * - ``:url:``
+     - HTTP(S) URL
+     - Remote CSV or TSV data source URL (mutually exclusive with ``:file:``).
+   * - ``:format:``
+     - ``auto`` | ``csv`` | ``tsv`` | ``xlsx`` | ``xlsm`` | ``ods`` | ``fods`` | ``rst`` | ``grid`` | ``simple`` | ``list``
+     - Explicit input format override.  By default (``auto``), file formats are inferred from extension and inline bodies auto-detect CSV vs RST grid/simple/list tables.
+   * - ``:sheet:``
+     - name or 0-based index
+     - Worksheet selector for ``.xlsx``, ``.xlsm``, ``.ods``, and ``.fods`` workbooks (default: active/first sheet).
+   * - ``:cell-range:``
+     - A1 range (e.g. ``A1:H25``)
+     - Optional bounded cell slice for spreadsheet sources.
+   * - ``:evaluate-formulas:``
+     - ``true`` | ``false``; bare flag = ``true``
+     - Read cached formula values (``true``, default) vs raw formula expressions (``false``) from ``.xlsx`` / ``.xlsm`` workbooks.
+   * - ``:header-rows:``
+     - non-negative integer
+     - Number of leading header rows in the input table (default ``1`` for CSV/TSV/spreadsheets; native header detection for RST tables).
+   * - ``:header:``
+     - comma/delimited column names
+     - Explicit header column names to apply (automatically sets ``:header-rows: 0`` when ``:header-rows:`` is not specified).
+   * - ``:delim:``
+     - character or ``tab`` / ``space`` / ``\t`` / ``U+XXXX``
+     - Field delimiter for CSV/TSV files and inline bodies.
+   * - ``:quote:``
+     - single character
+     - Quote character for CSV/TSV parsing (default ``"``).
+   * - ``:escape:``
+     - single character
+     - Escape character for CSV/TSV parsing.
+   * - ``:keepspace:``
+     - flag (no value)
+     - Preserve whitespace inside CSV/TSV cells during CSV decoding.
+   * - ``:encoding:``
+     - codec name
+     - Character encoding for text-based files and URLs (default ``utf-8-sig``).
+   * - ``:unmerge-fill:``
+     - ``repeat`` | ``empty``
+     - How merged spreadsheet/RST cells are expanded into tabular rows: ``repeat`` (default, copies merged values down/across) or ``empty``.
    * - ``:title:``
      - text
      - Override the diagram title.  Falls back to ``doxtr_roadmap_default_title`` (``"Roadmap"`` by default).

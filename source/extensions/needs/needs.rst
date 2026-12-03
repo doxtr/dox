@@ -7,20 +7,19 @@ Sphinx-needs is an extension for Sphinx that allows you to model requirements, s
 Configuration
 =============
 
-To use the :code:`sphinx-needs` extension, you need to add it to the list of extensions in your :file:`conf.py` file:
+To use the :code:`sphinx-needs` extension, add ``"sphinx_needs"`` to the list
+of extensions in your :file:`conf.py` file:
 
 .. code-block:: python
    :caption: conf.py options for sphinx-needs
 
     extensions = [
-        ...
-        "sphinxcontrib.needs",
-        ...
+        # ...
+        "sphinx_needs",
     ]
 
-You can also configure the extension by adding some settings to your :file:`conf.py` file. For example, you can configure the default type of need that is created when you use the :code:`.. need::` directive:
-
-Here is a basic configuration that you can use as a starting point:
+You can also configure the extension by adding settings to your :file:`conf.py`
+file. Here is a basic configuration used in this project:
 
 .. code-block:: python
    :caption: conf.py options for sphinx-needs
@@ -66,8 +65,25 @@ Here is a basic configuration that you can use as a starting point:
       }
    }
 
-   # This is a custom setting that integrates with the xlink extension, and allows you to specify which xlink fields should be processed by the xlink extension. This is necessary because the xlink extension needs to know which fields contain xlink references, so it can process them correctly.
-   xlink_needs_string_link_options = [ 'xlink', 'documentation']
+   # Integrates sphinx-needs fields with doxtr-xlink
+   xlink_needs_string_link_options = ['xlink', 'documentation']
+
+WCAG Light & Dark Theme Integration
+===================================
+
+All Doxtr theme packages automatically theme ``sphinx-needs`` cards,
+``.. needtable::`` tables, and metadata badges in both light and dark modes
+using ``doxtr_theme_core.resolve_container_colors``:
+
+- **HTML**: ``doxtr-html-theme-core`` (``doxtr-needs.css``) and
+  ``doxtr-html-theme-aubergine`` (``doxtr-aubergine-needs.css``) skin need
+  headers, surface cells, and badges with WCAG-checked ``--dd-*`` tokens.
+- **EPUB3**: ``doxtr-epub-theme-core`` emits ``doxtr-epub-needs.css`` with
+  explicit light, dark, and Apple Books night selectors.
+- **PDF (LuaLaTeX)**: ``doxtr-pdf-theme-core`` and
+  ``doxtr-pdf-theme-aubergine`` resolve ``needs`` dictionaries via ``dd:``
+  expressions (including ``dd:primary:contrast:fg:page``) for crisp light and
+  dark need boxes.
 
 Usage
 =====
@@ -103,4 +119,3 @@ If you try to use a field that is not configured as a xlink field, you will get 
    .. note:: This must fail, as 'python-docs' is not configured as a xlink field.
 
    :xlink:`python-docs`
-
