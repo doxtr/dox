@@ -41,6 +41,7 @@ jobs:
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
               doxtr --version
+              pip install --upgrade "doxtr-d2>=0.5.0"
               python -c "import doxtr_theme_core, doxtr_theme_aubergine, doxtr_html_theme_core, doxtr_html_theme_aubergine, doxtr_pdf_theme_core, doxtr_pdf_theme_aubergine, doxtr_epub_theme_core, doxtr_epub_theme_aubergine, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_doto, doxtr_music, doxtr_roadmap, doxtr_hugo, doxtr_rag, doxtr_xlink; print(\"All 18 Doxtr packages importable inside reactor 0.1.11!\")"
 
               make clean

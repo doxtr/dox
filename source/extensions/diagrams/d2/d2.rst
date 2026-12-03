@@ -35,11 +35,11 @@ the ``d2`` binary is on ``PATH`` (or point ``d2_binary`` at it):
 
 Requirements:
 
-- Python ≥ 3.8, Sphinx ≥ 5.0.
+- Python ≥ 3.10, Sphinx ≥ 5.0.
 - The external ``d2`` binary (verified against **d2 v0.9.0**).
 - For PDF output: **LuaLaTeX** (the theme core forces ``lualatex``).
-- Optional: ``doxtr-pdf-theme-core`` for dark-palette PDF integration, and
-  ``sphinxcontrib-xlink`` for ``:xlink:`` links inside diagrams.
+- Optional: ``doxtr-theme-core`` / ``doxtr-pdf-theme-core`` for dark-palette
+  integration, and ``doxtr-xlink`` for ``:xlink:`` links inside diagrams.
 
 Basic usage
 -----------
@@ -297,52 +297,61 @@ elsewhere — see :ref:`doxtr-d2-login-flow` for the diagram defined here:
    label is kept but the relative-file URI is dropped, because a relative-file
    URI is meaningless inside a single PDF.
 
-Multi-board diagrams (``:target:``, ``:animate_interval:``)
------------------------------------------------------------
+Multi-board diagrams (``:multiboard:``, ``:target:``, ``:animate_interval:``)
+-----------------------------------------------------------------------------
 
 d2 compositions (``layers`` / ``scenarios`` / ``steps``) declare multiple
-boards, but the output must always be a **single file**. ``pipeline.d2`` below
-defines a root board plus a ``detail`` layer.
+boards, including nested drill-down hierarchies. Rather than funneling HTML
+viewers through a PDF, ``doxtr_d2`` renders a native HTML/SVG interactive
+experience by default and preserves every detail view in static formats:
 
-Select a specific board with ``:target:`` (a board selector such as
-``layers.detail``); this always takes precedence:
+- **HTML (`d2_multiboard_svg = "interactive"`, default):** Click any linked
+  shape in the diagram (such as **doxtr shop** or **login** below) or use the
+  toolbar **Layers** pills, **Scenarios** tabs, **Steps** ``Prev``/``Next``
+  controls (or ``ArrowLeft``/``ArrowRight``), **Back**, **Up**, and
+  **Breadcrumbs** to drill down and back out in-place. Light/dark theme toggles
+  preserve your active board.
+- **Static & non-interactive formats (`d2_multiboard_static = "expand"`, default):**
+  In LaTeX PDF, EPUB, Confluence, and raster builds, every board is expanded
+  **level-by-level (breadth-first)** after the overview (Overview → Level 1
+  details → Level 2 nested details → …) as separate captioned figures so no
+  information is lost.
+
+.. d2:: shop_architecture.d2
+   :caption: Interactive drill-down architecture (``layers``, ``scenarios``, and ``steps``)
+   :width: 90%
+
+Select a single specific board across every builder with ``:target:`` (a board
+selector such as ``layers.detail``); this always takes precedence:
 
 .. d2:: pipeline.d2
    :target: layers.detail
    :caption: ``:target: layers.detail`` selects one board
    :width: 60%
 
-Without a ``:target:``, an SVG build follows ``d2_multiboard_svg`` (default
-``animate`` → an animated SVG). ``:animate_interval:`` sets the frame interval
-in ms for the animated multi-board SVG/GIF. In HTML/EPUB the diagram below
-renders as an animated multi-board SVG; in a PDF build the ``--animate-interval``
-flag is meaningless for the static ``.pdf`` format, so it is silently dropped and
-the diagram renders as a static multipage PDF (``\includegraphics`` embeds the
+To force an animated single-file SVG in HTML instead of the interactive
+drill-down viewer, set ``:animate_interval:`` (in ms) or
+``d2_multiboard_svg = "animate"``. In a PDF build ``--animate-interval`` is
+dropped because ``d2`` rejects it for static ``.pdf`` output, and boards still
+expand level-by-level under ``d2_multiboard_static = "expand"`` (or set
+``d2_multiboard_static = "root"`` / ``:multiboard: root`` to render only the
 first board):
 
 .. d2:: pipeline.d2
    :animate_interval: 1200
-   :caption: Animated multi-board SVG in HTML (``:animate_interval: 1200`` ms); static first board in PDF
+   :caption: Animated multi-board SVG in HTML (``:animate_interval: 1200`` ms); expanded boards in PDF
    :width: 60%
-
-.. warning::
-
-   ``:animate_interval:`` produces an **animated SVG or GIF** — an HTML/EPUB
-   feature with no direct PDF equivalent. In a PDF build the
-   ``--animate-interval`` flag is dropped (d2 rejects it for static ``.pdf``
-   output), and the diagram renders as a static multipage PDF whose first board
-   is embedded. The build no longer fails on the PDF path. For explicit control
-   over which board a PDF shows, set ``:target:`` to pick a single board (shown
-   above) — that renders cleanly and predictably in every builder.
 
 .. note::
 
-   **Per-format multi-board behaviour.** SVG becomes an animated SVG (or the
-   board chosen by ``d2_multiboard_svg`` / ``:target:``). PDF renders a
-   multipage PDF (one board per page) but ``\includegraphics`` embeds page 1
-   only, so set ``:target:`` to pick a board; without it the extension warns and
-   shows the first board. An animated GIF is the natural single-file multi-board
-   form.
+   **Per-format multi-board behaviour.** In HTML SVG, ``d2_multiboard_svg``
+   supports ``interactive`` (default), ``animate``, ``expand``, ``root``, and
+   ``error``; per-directive ``:multiboard:`` overrides the config default. In
+   PDF, ``d2`` emits a multipage PDF and ``doxtr_d2`` embeds every mapped page
+   in breadth-first order via ``\sphinxincludegraphics[page=k,...]``. EPUB
+   emits static level-by-level ``<img>`` figures with paired native ``-dark``
+   SVGs and zero JavaScript. An animated GIF is the natural single-file
+   multi-board form.
 
 .. _doxtr-d2-config:
 
@@ -403,8 +412,11 @@ changed.
      - ``{}``
      - ``{role: ttf-path}`` (``regular`` / ``italic`` / ``bold`` / ``mono`` / …).
    * - ``d2_multiboard_svg``
-     - ``"animate"``
-     - SVG multi-board policy: ``animate`` / ``root`` / ``error``.
+     - ``"interactive"``
+     - SVG multi-board policy in HTML: ``interactive`` / ``animate`` / ``expand`` / ``root`` / ``error``.
+   * - ``d2_multiboard_static``
+     - ``"expand"``
+     - Static-format multi-board policy (PDF, EPUB, Confluence, PNG): ``expand`` (level-by-level) / ``root``.
    * - ``d2_builder_formats``
      - ``{}``
      - Per-builder format overrides (merged over the defaults).
@@ -645,9 +657,9 @@ the PDF too:
      link: mailto:docs@example.com
    }
 
-If ``sphinxcontrib-xlink`` is installed, ``link: :xlink:`link-id``` resolves to
-an external URL via the ``xlink`` config map; it degrades gracefully (warn +
-drop) when xlink is not installed.
+If ``doxtr-xlink`` is installed, ``link: :xlink:`link-id``` resolves to
+an external URL via ``.xlink`` files under ``xlink_directory``; it degrades
+gracefully (warn + drop) when xlink is not installed.
 
 .. note::
 

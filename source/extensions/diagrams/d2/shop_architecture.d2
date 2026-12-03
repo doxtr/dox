@@ -1,0 +1,58 @@
+direction: right
+
+doxtr_shop: "doxtr shop" {
+  link: layers.doxtr_shop
+}
+login: "login" {
+  link: layers.login
+}
+doxtr_shop -> login: "authenticates"
+
+layers: {
+  doxtr_shop: "doxtr shop" {
+    direction: right
+    frontend: "shop frontend service"
+    backend: "shop backend service" {
+      link: layers.backend_internals
+    }
+    db: "shop database" {
+      shape: cylinder
+    }
+    frontend -> backend -> db
+
+    layers: {
+      backend_internals: "backend internals" {
+        direction: right
+        api: "API gateway"
+        queue: "Event queue" { shape: queue }
+        worker: "Order worker"
+        api -> queue -> worker
+      }
+    }
+  }
+
+  login: "login" {
+    direction: right
+    keycloak: "keycloak"
+    db: "database" {
+      shape: cylinder
+    }
+    keycloak -> db
+  }
+}
+
+scenarios: {
+  outage: "Identity Outage" {
+    login.style.stroke: "#C0392B"
+    doxtr_shop -> login: "503 fallback"
+  }
+}
+
+steps: {
+  1: {
+    doxtr_shop -> login: "1. Redirect to SSO"
+  }
+  2: {
+    login -> doxtr_shop: "2. Issue JWT"
+  }
+}
