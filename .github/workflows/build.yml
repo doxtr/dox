@@ -43,11 +43,13 @@ jobs:
           docker run --rm --init --ipc=host \
             -e HOST_UID=$(id -u) \
             -e HOST_GID=$(id -g) \
+            -e GITHUB_SHA=${{ github.sha }} \
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
             doxtr/reactor:0.1.12 \
             bash -euo pipefail -c '
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
+              git config --global --add safe.directory /workspaces/docs
 
               doxtr --version
               pip install --upgrade "doxtr-html-theme-core>=0.5.0" "doxtr-theme-solarized>=0.1.3"

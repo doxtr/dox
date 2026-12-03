@@ -47,7 +47,7 @@ epub: epub-auto epub-light epub-dark
 
 bundle-downloads:
 	@python3 -c "$$(printf '%s\n' \
-		'import datetime, hashlib, json, pathlib, shutil, subprocess' \
+		'import datetime, hashlib, json, os, pathlib, shutil, subprocess' \
 		'b = pathlib.Path("$(BUILDDIR)")' \
 		'dl = b / "html" / "_static" / "downloads"' \
 		'dl.mkdir(parents=True, exist_ok=True)' \
@@ -71,7 +71,13 @@ bundle-downloads:
 		'        "size_bytes": dst.stat().st_size,' \
 		'        "sha256": hashlib.sha256(dst.read_bytes()).hexdigest(),' \
 		'    })' \
-		'sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() if pathlib.Path(".git").exists() else "unknown"' \
+		'sha = os.environ.get("GITHUB_SHA", "").strip()' \
+		'if not sha and pathlib.Path(".git").exists():' \
+		'    try:' \
+		'        sha = subprocess.check_output(["git", "-c", "safe.directory=*", "rev-parse", "HEAD"], text=True).strip()' \
+		'    except Exception:' \
+		'        sha = "unknown"' \
+		'sha = sha or "unknown"' \
 		'manifest = {' \
 		'    "project": "dox",' \
 		'    "version": "0.2.0",' \
