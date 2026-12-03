@@ -24,9 +24,13 @@ stricter rules than web browsers:
   ``ibooks-dark-theme-use-custom-text-color`` on ``<html>``).
 - **Clean links**: Sets ``epub_show_urls = "no"`` by default so e-readers do not
   append long inline bracketed URLs after links.
-- **Self-contained fonts & SVG cover**: ``doxtr_epub_embed_fonts = True``
-  bundles ``.ttf`` / ``.otf`` / ``.woff`` fonts into ``_static/fonts/``, and
-  ``doxtr_epub_auto_cover = True`` creates a WCAG AA verified 600×900 SVG cover.
+- **Self-contained fonts & SVG cover**: ``doxtr_epub_theme_core``
+  automatically enables ``doxtr_epub_embed_fonts = True`` whenever the active
+  theme bundles fonts (copying ``.ttf`` / ``.otf`` / ``.woff`` files into
+  :file:`_static/fonts/`, emitting EPUB-safe ``@font-face`` rules, and
+  omitting unsupported formats such as ``.woff2`` unless explicitly opted out),
+  and ``doxtr_epub_auto_cover = True`` creates a WCAG AA verified 600×900 SVG
+  cover.
 
 Package Structure & Entry Points
 ================================

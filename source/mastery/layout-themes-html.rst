@@ -176,6 +176,12 @@ runtime via ``doxtr_html_theme_core.get_html_theme_author_guidance()``):
    ``<img>`` tag, and attach ``data-doxtr-theme-toggle`` to your theme toggle
    button so ``doxtr-core.js`` updates ``color-scheme``, Pygments stylesheets,
    and ``_dark`` images automatically.
+4. **Bundled Web Fonts**: Never assume browsers have ``doxtr/reactor`` fonts
+   installed locally. Consume ``--dd-font-sans``, ``--dd-font-heading``, and
+   ``--dd-font-mono`` from ``doxtr-tokens.css``, and ensure any companion brand
+   or custom CSS font family bundles its font files in ``package-data`` +
+   ``FontSpec.registered_families`` so ``doxtr-html-theme-core`` copies them
+   into :file:`_static/fonts/` with matching ``@font-face`` rules.
 
 Writing Brand-Agnostic ``@layer theme`` CSS
 ===========================================

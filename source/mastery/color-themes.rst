@@ -150,12 +150,23 @@ are available everywhere:
        extra={"link": "#93C5FD", "code_bg": "#131C31", "code_fg": "#E2E8F0"},
    )
 
-Step 2: Configure Typography (``FontSpec``) & Logos (``BrandConfig``)
----------------------------------------------------------------------
+Step 2: Configure Typography (``FontSpec``), Web Font Bundling & Logos (``BrandConfig``)
+----------------------------------------------------------------------------------------
 
-Register bundled ``.ttf`` / ``.otf`` families via ``registered_families`` and
-``fonts_dirs`` so HTML, EPUB3 (``doxtr_epub_embed_fonts = True``), and LuaLaTeX
-all locate your fonts automatically without requiring host-OS installation:
+End users reading your HTML or EPUB3 documentation in a browser or e-reader
+will **not** have the ``doxtr/reactor`` container fonts installed locally on
+their machine. Therefore, whenever your theme declares custom (non-system) font
+families in ``css_body_stack``, ``css_heading_stack``, ``css_mono_stack``, or
+``heading_fonts``, **always** bundle the ``.ttf`` / ``.otf`` / ``.woff`` /
+``.woff2`` files inside your package and register every weight via
+``registered_families`` (using ``extra_faces`` for additional weights such as
+Light ``300`` or Medium ``500``) and ``fonts_dirs``. ``doxtr-html-theme-core``
+copies all bundled font files into :file:`_static/fonts/`, emits ``@font-face``
+declarations in :file:`_static/doxtr-tokens.css` so browsers download them
+automatically, and warns at build time if a custom CSS font lacks bundled
+files. ``doxtr-epub-theme-core`` likewise auto-embeds compatible
+``.ttf`` / ``.otf`` / ``.woff`` faces into EPUB3 archives whenever a theme
+bundles fonts (unless the user opts out with ``doxtr_epub_embed_fonts = False``):
 
 .. code-block:: python
    :caption: doxtr_theme_acme/__init__.py (Part 2 — Fonts & Branding)
@@ -179,6 +190,10 @@ all locate your fonts automatically without requiring host-OS installation:
                "bold": "IBMPlexSans-Bold.ttf",
                "italic": "IBMPlexSans-Italic.ttf",
                "bold_italic": "IBMPlexSans-BoldItalic.ttf",
+               "extra_faces": [
+                   {"file": "IBMPlexSans-Light.ttf", "weight": 300, "style": "normal"},
+                   {"file": "IBMPlexSans-Medium.ttf", "weight": 500, "style": "normal"},
+               ],
                "options": "Scale=MatchLowercase",
            },
            # Add IBM Plex Serif and IBM Plex Mono similarly...
@@ -318,11 +333,14 @@ Step 4: Package Metadata (``pyproject.toml``)
        "doxtr-epub-theme-aubergine>=0.3.2",
    ]
 
+   [tool.setuptools]
+   include-package-data = true
+
    [tool.setuptools.packages.find]
    include = ["doxtr_theme_acme*"]
 
    [tool.setuptools.package-data]
-   doxtr_theme_acme = ["assets/*.png", "fonts/*.ttf", "fonts/*.txt"]
+   doxtr_theme_acme = ["assets/*.png", "fonts/*.ttf", "fonts/*.woff*", "fonts/*.txt"]
 
 How End Users Combine Your Color Theme With Any Layout
 ------------------------------------------------------

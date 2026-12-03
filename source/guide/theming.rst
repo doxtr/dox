@@ -43,8 +43,8 @@ Aubergine (Default Suite)
 ``doxtr-theme-aubergine`` balances deep black ink (``#111318``), cobalt blue
 links (``#1D4ED8``), warm orange highlights (``#C2410C`` / ``#EA580C``), and
 rich aubergine violet (``#5B21B6`` / ``#772953``) across light (``#FFFFFF``) and
-dark (``#111015``) surfaces, paired with the Ubuntu / Ubuntu Sans / Ubuntu Mono
-font family.
+dark (``#111015``) surfaces, and bundles the Ubuntu and Ubuntu Mono font
+family directly for HTML, EPUB3, and PDF outputs.
 
 Solarized (Color & Typography Showcase)
 ---------------------------------------
@@ -305,8 +305,10 @@ EPUB3 Options (``conf.py``)
 
 - **Color Scheme (``doxtr_color_scheme``)**: Set to ``"auto"`` (prefers-color-scheme
   + reader theme selectors including Apple Books), ``"light"``, or ``"dark"``.
-- **Embedded Fonts (``doxtr_epub_embed_fonts``)**: Copy theme ``.ttf``/``.otf``/``.woff``
-  files and emit ``@font-face`` rules inside the EPUB archive.
+- **Embedded Fonts (``doxtr_epub_embed_fonts``)**: Auto-enabled whenever the
+  active theme bundles fonts (copying ``.ttf``/``.otf``/``.woff`` files into
+  :file:`_static/fonts/` and emitting ``@font-face`` rules inside the EPUB
+  archive; set ``False`` to opt out).
 - **Cover Generation (``doxtr_epub_auto_cover``, ``doxtr_epub_cover_style``)**:
   Generates a WCAG AA verified 600×900 SVG cover with brand icon/logo when
   ``epub_cover`` is unset.
