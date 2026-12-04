@@ -34,6 +34,6 @@ Build AsciiDoc output using:
 
 .. code-block:: bash
 
-   make asciidoc
+   doxtr build --builder asciidoc
    # or
    sphinx-build -b asciidoc source/ build/asciidoc/

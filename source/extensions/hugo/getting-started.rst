@@ -37,7 +37,7 @@ Building the site
 .. code-block:: bash
 
    # Either form works:
-   make hugo                               # -> build/hugo/
+   doxtr build --builder hugo             # -> build/hugo/
    # or:
    sphinx-build -b hugo source build/hugo
 

@@ -9,7 +9,7 @@ alongside ``content/``.
 .. code-block:: bash
 
    # Build the Hugo site (either form works)
-   make hugo                               # -> build/hugo/
+   doxtr build --builder hugo             # -> build/hugo/
    # or:
    sphinx-build -b hugo source build/hugo
 

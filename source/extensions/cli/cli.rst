@@ -28,18 +28,35 @@ Commands Overview
 
    * - Command
      - Purpose
+   * - ``doxtr build``
+     - Non-interactive build orchestrator replacing Sphinx ``Makefile`` targets.
+       Supports full-site builds (``doxtr build --clean --verify``), single/multi
+       targets (``html``, ``pdf``, ``pdf-light``, ``pdf-dark``, ``epub``,
+       ``epub-auto``, ``epub-light``, ``epub-dark``, ``bundle``, ``site``,
+       ``all``), arbitrary ``--builder`` flags (e.g. ``hugo``, ``asciidoc``),
+       and ``-D NAME=VALUE`` Sphinx defines.
+   * - ``doxtr bundle``
+     - Copies built PDFs and enabled EPUB3 variants into
+       ``_static/downloads/``, writes ``.nojekyll``, and generates SHA-256
+       ``artifacts.json``.
+   * - ``doxtr verify``
+     - Post-build check validating required HTML pages, ``.nojekyll``, bundled
+       ``@font-face`` web fonts on disk and in CSS, PDF headers, EPUB3 XML &
+       embedded fonts, and ``artifacts.json`` SHA-256 digests.
+   * - ``doxtr clean``
+     - Safely removes the resolved build directory before or between builds.
    * - ``doxtr release``
-     - Production build: light PDF, dark PDF, optional EPUB3, HTML site,
-       bundled PDF download artifacts + SHA-256 ``artifacts.json`` manifest,
+     - Production build: light PDF, dark PDF, enabled EPUB3 variants, HTML site,
+       bundled PDF/EPUB download artifacts + SHA-256 ``artifacts.json`` manifest,
        and optional Confluence release publish + PDF attachments. Protected by
        an interactive confirmation gate requiring literal ``yes`` + Enter
-       (or ``--dry-run``).
+       (or ``--yes`` in unattended CI, or ``--dry-run``).
    * - ``doxtr test``
      - Staging build with Git metadata stamping
        (``<ver>+g<sha>.<branch>[-dirty] (<utc>)``), scheme-aware
        ``doxtr_draft`` PDF watermark (``--watermark`` /
        ``--watermark-text``), announcement-banner HTML output
-       (``build/html-test``), optional validated EPUB3, bundled test PDFs,
+       (``build/html-test``), enabled EPUB3 variants, bundled test downloads,
        and isolated ``[confluence.test]`` targeting.
    * - ``doxtr preview``
      - Theme preview generator producing draft-stamped light/dark PDFs (with
@@ -59,18 +76,33 @@ Commands Overview
 Common Workflows
 ================
 
-Production Release & Staging
-----------------------------
+Local & CI Site Builds
+----------------------
 
 .. code-block:: bash
 
    # Inspect resolved configuration and Git metadata
    doxtr info --json
 
+   # Full clean site build + download bundling + font/EPUB/checksum verification
+   doxtr build --clean --verify
+
+   # Fast granular builds or custom Sphinx builders
+   doxtr build html
+   doxtr build pdf-light epub-dark
+   doxtr build --builder hugo
+   doxtr verify
+   doxtr clean
+
+Production Release & Staging
+----------------------------
+
+.. code-block:: bash
+
    # Dry-run release plan without building or confirming
    doxtr release --dry-run
 
-   # Execute full release (prompts for literal "yes" before publishing)
+   # Execute full release (prompts for literal "yes", or pass --yes in CI)
    doxtr release --skip-confluence
 
    # Build staging test artifacts with draft watermark and announcement banner
@@ -115,6 +147,7 @@ are expanded automatically in Confluence fields.
    [html]
    theme = "doxtr_aubergine"
    downloads_subdir = "_static/downloads"
+   nojekyll = true
 
    [pdf]
    light = true
@@ -127,7 +160,22 @@ are expanded automatically in Confluence fields.
    enabled = true
    theme = "doxtr_epub_aubergine"
    filename = "doxtr.epub"
+   auto = true
+   light = true
+   dark = true
+   light_filename = "doxtr-light.epub"
+   dark_filename = "doxtr-dark.epub"
+   copy_to_html_downloads = true
    validate_xml = true
+
+   [verify]
+   required_html_pages = ["index.html"]
+   check_html_fonts = true
+   check_epub_xml = true
+   check_epub_fonts = true
+   check_downloads = true
+   min_html_font_urls = 12
+   required_fonts = ["Ubuntu-Regular.ttf", "UbuntuMono-Regular.ttf"]
 
    [preview]
    page = "index"

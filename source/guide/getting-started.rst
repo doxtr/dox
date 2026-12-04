@@ -72,36 +72,41 @@ single Sphinx repository.
 Building HTML, Dual Light/Dark PDFs, and EPUB3
 ==============================================
 
-In a Doxtr project configured with ``doxtr_theme_aubergine``,
-``html_theme = 'doxtr_aubergine'``, and ``epub_theme = 'doxtr_epub_aubergine'``:
+In a Doxtr project configured with ``doxtr.toml``, ``doxtr_theme_aubergine``,
+``html_theme = 'doxtr_aubergine'``, and ``epub_theme = 'doxtr_epub_aubergine'``,
+``doxtr-cli`` is the single entry point for local and CI builds:
 
 .. code-block:: bash
+
+   # Build everything cleanly, bundle downloads + artifacts.json, and verify all outputs
+   doxtr build --clean --verify
 
    # Build HTML with live light/dark CSS tokens and smart search index
-   make clean && make html
+   doxtr build html
 
    # Build BOTH light and dark PDFs -> build/latex/doxtr-light.pdf & doxtr-dark.pdf
-   make latexpdf
+   doxtr build pdf
 
    # Build adaptive, light, and dark EPUB3 -> build/epub/*.epub
-   make epub
+   doxtr build epub
 
-   # Build everything and bundle downloadable PDFs/EPUBs + artifacts.json into HTML
-   make site
-
-   # Or orchestrate via doxtr-cli (doxtr.toml)
-   doxtr release --dry-run
+   # Re-bundle downloads, verify outputs, serve locally, or orchestrate a release
+   doxtr bundle
+   doxtr verify
    doxtr serve --project-dir . --watch
+   doxtr release --dry-run
 
-You can also target a single PDF or EPUB variant during fast iteration:
+You can also target a single PDF, EPUB, or Sphinx builder during fast iteration:
 
 .. code-block:: bash
 
-   make latexpdf-light
-   make latexpdf-dark
-   make epub-auto
-   make epub-light
-   make epub-dark
+   doxtr build pdf-light
+   doxtr build pdf-dark
+   doxtr build epub-auto
+   doxtr build epub-light
+   doxtr build epub-dark
+   doxtr build --builder hugo
+   doxtr clean
 
 .. stylebox:: tip
    :title: Visual Verification Tip

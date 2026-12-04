@@ -8,6 +8,7 @@ latex_name = "doxtr"
 [html]
 theme = "doxtr_aubergine"
 downloads_subdir = "_static/downloads"
+nojekyll = true
 
 [pdf]
 light = true
@@ -20,7 +21,39 @@ copy_to_html_downloads = true
 enabled = true
 theme = "doxtr_epub_aubergine"
 filename = "doxtr.epub"
+auto = true
+light = true
+dark = true
+light_filename = "doxtr-light.epub"
+dark_filename = "doxtr-dark.epub"
+copy_to_html_downloads = true
 validate_xml = true
+
+[verify]
+required_html_pages = [
+  "index.html",
+  "mastery/mastery.html",
+  "extensions/cli/cli.html",
+]
+check_html_fonts = true
+check_epub_xml = true
+check_epub_fonts = true
+check_downloads = true
+min_html_font_urls = 12
+required_fonts = [
+  "Ubuntu-Light.ttf",
+  "Ubuntu-LightItalic.ttf",
+  "Ubuntu-Regular.ttf",
+  "Ubuntu-Italic.ttf",
+  "Ubuntu-Medium.ttf",
+  "Ubuntu-MediumItalic.ttf",
+  "Ubuntu-Bold.ttf",
+  "Ubuntu-BoldItalic.ttf",
+  "UbuntuMono-Regular.ttf",
+  "UbuntuMono-Italic.ttf",
+  "UbuntuMono-Bold.ttf",
+  "UbuntuMono-BoldItalic.ttf",
+]
 
 [preview]
 page = "index"

@@ -71,7 +71,7 @@ Build both variants with:
 
 .. code-block:: bash
 
-   make latexpdf
+   doxtr build pdf
    # Produces:
    #   build/latex/doxtr-light.pdf
    #   build/latex/doxtr-dark.pdf

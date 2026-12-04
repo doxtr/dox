@@ -25,14 +25,16 @@ All offline editions are built alongside the HTML site and deployed to GitHub Pa
 
 ## Building Locally
 
-Run builds inside `doxtr/reactor:0.1.12`:
+Run builds inside `doxtr/reactor:0.1.12` using `doxtr-cli` (configured via `doxtr.toml`):
 
 ```bash
-make clean
-make html         # -> build/html/
-make latexpdf     # -> build/latex/doxtr-light.pdf & doxtr-dark.pdf
-make epub         # -> build/epub/doxtr*.epub
-make site         # Builds HTML, PDFs, EPUBs, and bundles downloads into build/html/_static/downloads/
+doxtr build --clean --verify   # Clean build of HTML, PDFs, EPUBs, downloads bundle, and verification
+doxtr build html               # -> build/html/
+doxtr build pdf                # -> build/latex/doxtr-light.pdf & doxtr-dark.pdf
+doxtr build epub               # -> build/epub/doxtr*.epub (auto, light, dark)
+doxtr bundle                   # Re-bundle PDFs/EPUBs into build/html/_static/downloads/ + artifacts.json
+doxtr verify                   # Verify HTML, bundled fonts, PDFs, EPUB3 XML, and SHA-256 manifest
+doxtr clean                    # Remove build/
 ```
 
 Serve the built documentation locally with `doxtr-cli`:

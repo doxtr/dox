@@ -58,17 +58,17 @@ Confluence exporters, fail-closed RAG indexing, a project orchestration CLI
 
 .. rubric:: Quick Start
 
-Inside the ``doxtr/reactor:0.1.12`` container, build the HTML site, dual light/dark
-PDFs, EPUB3 editions, or the full downloadable site bundle from any Doxtr
-project:
+Inside the ``doxtr/reactor:0.1.12`` container, use ``doxtr-cli`` (driven by
+:file:`doxtr.toml`) to build, verify, bundle, and serve the HTML site, dual
+light/dark PDFs, and EPUB3 editions from any Doxtr project:
 
 .. code-block:: bash
 
-   make clean && make html
-   make latexpdf
-   make epub
-   make site         # HTML + light/dark PDFs + auto/light/dark EPUBs + downloads bundle
-   doxtr serve       # Serve locally via nginx or multi-version Python server
+   doxtr build --clean --verify   # HTML + light/dark PDFs + auto/light/dark EPUBs + verified bundle
+   doxtr build html               # HTML output only -> build/html/
+   doxtr build pdf                # Light/dark PDFs -> build/latex/
+   doxtr build epub               # Adaptive/light/dark EPUB3 -> build/epub/
+   doxtr serve --watch            # Serve locally via nginx or multi-version Python server
 
 See :doc:`guide/getting-started` for container setup, build targets, and the
 Aubergine smart search language, :doc:`guide/theming` for configuring built-in
