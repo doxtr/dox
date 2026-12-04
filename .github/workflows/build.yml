@@ -52,7 +52,15 @@ jobs:
               git config --global --add safe.directory /workspaces/docs
 
               doxtr --version
-              pip install --upgrade "doxtr-html-theme-core>=0.5.0" "doxtr-theme-solarized>=0.1.3"
+              pip install --upgrade \
+                "doxtr-theme-core>=0.5.2" \
+                "doxtr-theme-aubergine>=0.1.4" \
+                "doxtr-html-theme-core>=0.5.1" \
+                "doxtr-epub-theme-core>=0.4.2" \
+                "doxtr-html-theme-aubergine>=0.4.3" \
+                "doxtr-epub-theme-aubergine>=0.3.3" \
+                "doxtr-pdf-theme-aubergine>=0.3.3" \
+                "doxtr-theme-solarized>=0.1.3"
               python -c "import doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_html_theme_core, doxtr_html_theme_aubergine, doxtr_pdf_theme_core, doxtr_pdf_theme_aubergine, doxtr_epub_theme_core, doxtr_epub_theme_aubergine, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_music, doxtr_roadmap, doxtr_hugo, doxtr_rag, doxtr_xlink; print(\"All 21 Doxtr packages importable inside reactor 0.1.12!\")"
 
               make clean
@@ -64,6 +72,18 @@ jobs:
               test -e build/html/.nojekyll
               test -s build/latex/doxtr-light.pdf
               test -s build/latex/doxtr-dark.pdf
+
+              for font in \
+                Ubuntu-Light.ttf Ubuntu-LightItalic.ttf \
+                Ubuntu-Regular.ttf Ubuntu-Italic.ttf \
+                Ubuntu-Medium.ttf Ubuntu-MediumItalic.ttf \
+                Ubuntu-Bold.ttf Ubuntu-BoldItalic.ttf \
+                UbuntuMono-Regular.ttf UbuntuMono-Italic.ttf \
+                UbuntuMono-Bold.ttf UbuntuMono-BoldItalic.ttf
+              do
+                test -s "build/html/_static/fonts/$font"
+              done
+              python -c "import pathlib, re; css = pathlib.Path(\"build/html/_static/doxtr-tokens.css\").read_text(encoding=\"utf-8\"); assert \"@font-face\" in css; assert \"Ubuntu\" in css; assert \"Ubuntu Mono\" in css; urls = [u.strip(chr(39) + chr(34)) for u in re.findall(r\"url\(([^)]+)\)\", css) if \"fonts/\" in u]; assert len(urls) >= 12, f\"Expected >=12 font URLs, got {len(urls)}\"; missing = [u for u in urls if not (pathlib.Path(\"build/html/_static\") / u).is_file()]; assert not missing, f\"Missing HTML fonts: {missing}\"; print(\"Verified HTML bundled fonts:\", len(urls))"
 
               for artifact in \
                 build/html/_static/downloads/doxtr-light.pdf \
@@ -78,7 +98,7 @@ jobs:
 
               for epub in build/epub/doxtr.epub build/epub/doxtr-light.epub build/epub/doxtr-dark.epub; do
                 test -s "$epub"
-                python -c "import sys, zipfile, xml.etree.ElementTree as ET; zf = zipfile.ZipFile(sys.argv[1]); names = zf.namelist(); assert \"_static/doxtr-epub-aubergine.css\" in names; assert \"_static/doxtr-epub-tokens.css\" in names; assert \"_static/doxtr-core.js\" not in names; [ET.fromstring(zf.read(n)) for n in names if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\", \".ncx\"))]; print(\"Verified EPUB:\", sys.argv[1], \"entries:\", len(names))" "$epub"
+                python -c "import sys, zipfile, xml.etree.ElementTree as ET; zf = zipfile.ZipFile(sys.argv[1]); names = set(zf.namelist()); assert \"_static/doxtr-epub-aubergine.css\" in names; assert \"_static/doxtr-epub-tokens.css\" in names; assert \"_static/doxtr-core.js\" not in names; fonts = [\"Ubuntu-Light.ttf\", \"Ubuntu-LightItalic.ttf\", \"Ubuntu-Regular.ttf\", \"Ubuntu-Italic.ttf\", \"Ubuntu-Medium.ttf\", \"Ubuntu-MediumItalic.ttf\", \"Ubuntu-Bold.ttf\", \"Ubuntu-BoldItalic.ttf\", \"UbuntuMono-Regular.ttf\", \"UbuntuMono-Italic.ttf\", \"UbuntuMono-Bold.ttf\", \"UbuntuMono-BoldItalic.ttf\"]; missing = [f for f in fonts if f\"_static/fonts/{f}\" not in names]; assert not missing, f\"Missing EPUB fonts: {missing}\"; css = zf.read(\"_static/doxtr-epub-tokens.css\").decode(\"utf-8\"); assert \"@font-face\" in css; [ET.fromstring(zf.read(n)) for n in names if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\", \".ncx\"))]; print(\"Verified EPUB:\", sys.argv[1], \"entries:\", len(names))" "$epub"
               done
             '
 
