@@ -57,12 +57,14 @@ jobs:
                 "doxtr-theme-aubergine>=0.1.5" \
                 "doxtr-html-theme-core>=0.5.2" \
                 "doxtr-pdf-theme-core>=2.2.2" \
-                "doxtr-epub-theme-core>=0.4.3" \
+                "doxtr-epub-theme-core>=0.5.0" \
                 "doxtr-html-theme-aubergine>=0.4.4" \
-                "doxtr-epub-theme-aubergine>=0.3.4" \
+                "doxtr-epub-theme-aubergine>=0.4.0" \
                 "doxtr-pdf-theme-aubergine>=0.3.4" \
                 "doxtr-theme-solarized>=0.1.4" \
-                "doxtr-secops>=0.1.3"
+                "doxtr-secops>=0.1.3" \
+                "doxtr-doto>=0.5.2" \
+                "doxtr-roadmap>=0.4.1"
               python -c "import doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_html_theme_core, doxtr_html_theme_aubergine, doxtr_pdf_theme_core, doxtr_pdf_theme_aubergine, doxtr_epub_theme_core, doxtr_epub_theme_aubergine, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_music, doxtr_roadmap, doxtr_secops, doxtr_hugo, doxtr_rag, doxtr_xlink; print(\"All 22 Doxtr packages importable inside reactor 0.1.12!\")"
 
               doxtr --version
