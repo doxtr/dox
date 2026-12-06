@@ -120,8 +120,8 @@ Summary scorecards across dimensions
 ====================================
 
 ``.. secops-summary::`` renders KPI cards (Total, Open, Closed, Mean/Median
-Time-to-Fix), inline SVG stacked Open/Closed & Time-to-Fix charts in HTML/EPUB,
-native booktabs summary tables in PDF, and Storage XHTML tables in Confluence.
+Time-to-Fix), vector stacked Open/Closed & Time-to-Fix charts in HTML/EPUB/PDF,
+the summary breakdown table, and Storage XHTML tables in Confluence.
 Group by ``team``, ``department``, ``env``, ``type``, ``severity``, or ``pi``:
 
 .. code-block:: rst
