@@ -32,6 +32,7 @@ extensions = [
     'doxtr_data_core',
     'doxtr_roadmap',
     'doxtr_smart_table',
+    'doxtr_secops',
     'doxtr_doto',
     'doxtr_hugo',
     'doxtr_music',
@@ -239,3 +240,15 @@ doxtr_query_functions = {
 doxtr_smart_table_interactive = True
 doxtr_smart_table_dynacsv_compat = True
 # --- END doxtr-data-core & smart-table CONFIGURATION ---
+
+#######################################
+#      doxtr-secops configuration     #
+#######################################
+
+doxtr_secops_source = "extensions/secops/files/homelab_enterprise_csv"
+doxtr_secops_today = "2026-10-20"
+doxtr_secops_period_calendars = {
+    "secops-pi": {"file": "extensions/secops/files/pi_sprints.csv", "section": "PI"},
+    "secops-sprint": {"file": "extensions/secops/files/pi_sprints.csv", "section": "Sprint"},
+}
+# --- END doxtr-secops CONFIGURATION ---

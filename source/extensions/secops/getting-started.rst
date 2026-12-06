@@ -1,0 +1,100 @@
+Getting started with SecOps
+***************************
+
+Installation
+============
+
+Install the core package (includes CSV/TSV, Excel ``.xlsx``/``.xlsm``,
+OpenDocument ``.ods``/``.fods``, and PEP-440/SemVer version range matching):
+
+.. code-block:: bash
+
+   pip install doxtr-secops
+
+To render ``.. secops-timeline::`` using ``doxtr-roadmap`` PlantUML Gantt
+charts as well as native inline SVGs, install the ``roadmap`` extra:
+
+.. code-block:: bash
+
+   pip install "doxtr-secops[roadmap]"
+
+Configuration in :file:`conf.py`
+================================
+
+Enable ``doxtr_secops`` in :file:`conf.py`. Add ``doxtr_roadmap`` and
+``sphinxcontrib.plantuml`` when using PlantUML timelines, and ``doxtr_xlink`` if
+resolving CVE advisories or Jira/GitHub tickets through ``.xlink`` files:
+
+.. code-block:: python
+
+   extensions = [
+       "doxtr_theme_aubergine",
+       "doxtr_xlink",
+       "doxtr_roadmap",
+       "doxtr_secops",
+   ]
+
+   # Default spreadsheet backend (directory of CSVs or path to .xlsx / .ods workbook)
+   doxtr_secops_source = "extensions/secops/files/homelab_enterprise_csv"
+
+   # Deterministic snapshot date for overdue / open-age calculations (omit for today)
+   doxtr_secops_today = "2026-10-20"
+
+   # Optional offline link templates (used when no explicit URL or :xlink: matches)
+   doxtr_secops_cve_url_template = "https://nvd.nist.gov/vuln/detail/{cve}"
+   doxtr_secops_ticket_url_template = "https://tracker.example.org/browse/{ticket}"
+
+   # PI / Sprint calendar shared with doxtr-roadmap / doxtr-data-core
+   doxtr_secops_period_calendars = {
+       "secops-pi": {"file": "extensions/secops/files/pi_sprints.csv", "section": "PI"},
+       "secops-sprint": {"file": "extensions/secops/files/pi_sprints.csv", "section": "Sprint"},
+   }
+
+   # Build-time validation guardrails
+   doxtr_secops_grace_days = 14
+   doxtr_secops_strict = False  # Set True in CI to fail builds on validation warnings
+
+Minimal directive usage
+=======================
+
+Once ``doxtr_secops_source`` is set in :file:`conf.py`, every directive can be
+invoked without repeating file paths. Override ``:source:`` (or individual
+``:targets:``, ``:items:``, ``:remediations:`` options) whenever a section
+documents a separate environment or team ledger:
+
+.. code-block:: rst
+
+   .. secops-view:: Production Backlog
+      :view: table
+      :env: prod
+      :state: open
+
+.. secops-view:: Production Backlog
+   :view: table
+   :env: prod
+   :state: open
+   :today: 2026-10-20
+
+Using the ``:secops:`` inline role
+==================================
+
+Use ``:secops:`` directly inside sentences, callouts, and executive summaries
+instead of hardcoding counts that drift out of date:
+
+- **Aggregate counts & ratios**: ``:secops:`metric:total```,
+  ``:secops:`metric:open_count```, ``:secops:`metric:closed_count```,
+  ``:secops:`metric:closed_ratio```, ``:secops:`metric:overdue_count```,
+  ``:secops:`metric:implied_count```, ``:secops:`metric:unplanned_count```,
+  ``:secops:`metric:kev_open_count```.
+- **Duration metrics**: ``:secops:`metric:ttf_avg_days```,
+  ``:secops:`metric:ttf_median_days```, ``:secops:`metric:active_ttf_avg_days```,
+  ``:secops:`metric:open_age_max_days```.
+- **Scoped metrics**: pass ``key=value`` filters in parentheses, e.g.
+  ``:secops:`metric:open_count(team=Homelab)``` → :secops:`metric:open_count(team=Homelab)`
+  or ``:secops:`metric:closed_ratio(env=prod)``` → :secops:`metric:closed_ratio(env=prod)`.
+- **Item & CVE status pills**: ``:secops:`CVE-2024-7347``` renders a clickable
+  link (via ``doxtr-xlink`` if registered, otherwise ``doxtr_secops_cve_url_template``)
+  together with its severity and open/closed target counts:
+  :secops:`CVE-2024-7347`. Any standalone CVE ID such as
+  ``:secops:`CVE-2025-55182``` also auto-links offline even if it is not in your
+  active dataset: :secops:`CVE-2025-55182`.

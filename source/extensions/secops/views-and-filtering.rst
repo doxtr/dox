@@ -1,0 +1,135 @@
+Views, filtering, grouping, and sorting
+****************************************
+
+All directives (``.. secops-view::``, ``.. secops-table::``,
+``.. secops-matrix::``, ``.. secops-summary::``, ``.. secops-timeline::``)
+share the same filtering, grouping, and sorting pipeline.
+
+Open critical & high triage queue
+=================================
+
+Use ``:state: open`` and ``:severity: critical,high`` to keep security triage
+reviews focused on urgent, unresolved exposures (including implied unpatched
+targets):
+
+.. code-block:: rst
+
+   .. secops-view:: Urgent Open Triage Queue
+      :view: table
+      :state: open
+      :severity: critical,high
+      :sort: -cvss,raised_at
+      :columns: Item,Type,Severity,Target,Team,State,Status,Planned / Due,Ticket
+      :today: 2026-10-20
+
+.. secops-view:: Urgent Open Triage Queue
+   :view: table
+   :state: open
+   :severity: critical,high
+   :sort: -cvss,raised_at
+   :columns: Item,Type,Severity,Target,Team,State,Status,Planned / Due,Ticket
+   :today: 2026-10-20
+
+CVE & CISA KEV spotlight
+========================
+
+Combine ``:type: cve,advisory``, ``:kev: true``, and CVE metadata columns
+(``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``Fixed Ver``) to isolate actively
+exploited vulnerabilities:
+
+.. code-block:: rst
+
+   .. secops-table:: Known Exploited Vulnerabilities (KEV)
+      :type: cve,advisory
+      :kev: true
+      :columns: Item,CVEs,CVSS,EPSS,Target,Team,Status,Fixed Ver,TTF (d)
+      :sort: -epss
+      :today: 2026-10-20
+
+.. secops-table:: Known Exploited Vulnerabilities (KEV)
+   :type: cve,advisory
+   :kev: true
+   :columns: Item,CVEs,CVSS,EPSS,Target,Team,Status,Fixed Ver,TTF (d)
+   :sort: -epss
+   :today: 2026-10-20
+
+Enterprise rollups & negated filters
+====================================
+
+Every string filter accepts comma-separated values and ``!`` negation. Use
+``:team: !Homelab`` or ``:env: prod,staging`` with ``:group-by: department`` to
+produce clean enterprise department views while keeping personal/homelab assets
+separate:
+
+.. code-block:: rst
+
+   .. secops-table:: Enterprise Findings by Department
+      :team: !Homelab
+      :group-by: department
+      :columns: Item,Severity,Target,Team,Env,State,Status,TTF (d),Planned / Due
+      :today: 2026-10-20
+
+.. secops-table:: Enterprise Findings by Department
+   :team: !Homelab
+   :group-by: department
+   :columns: Item,Severity,Target,Team,Env,State,Status,TTF (d),Planned / Due
+   :today: 2026-10-20
+
+Auditing overdue & implied exposures
+====================================
+
+Use ``:overdue: true`` or ``:implied: only`` to build automated audit gates for
+SLAs and unacknowledged targets:
+
+.. code-block:: rst
+
+   .. secops-table:: Overdue & Unacknowledged Exposures
+      :overdue: true
+      :columns: Item,Severity,Target,Team,Status,Age (d),Planned / Due
+      :today: 2026-10-20
+
+.. secops-table:: Overdue & Unacknowledged Exposures
+   :overdue: true
+   :columns: Item,Severity,Target,Team,Status,Age (d),Planned / Due
+   :today: 2026-10-20
+
+Restricted AST ``:query:`` filtering
+====================================
+
+When option filters are not expressive enough, ``:query:`` evaluates a safe,
+sandboxed boolean Python expression via ``doxtr-data-core`` (supporting
+``cvss_score``, ``epss``, ``kev``, ``is_overdue``, ``is_implied``,
+``time_to_fix_days``, ``active_days``, ``open_age_days``, ``match(pattern, text)``,
+and any custom functions in ``doxtr_secops_query_functions``):
+
+.. code-block:: rst
+
+   .. secops-table:: High-CVSS Findings (>= 7.5)
+      :query: cvss_score != None and cvss_score >= 7.5
+      :columns: Item,Severity,CVSS,Target,State,Status,TTF (d),Active (d)
+      :sort: -cvss
+      :today: 2026-10-20
+
+.. secops-table:: High-CVSS Findings (>= 7.5)
+   :query: cvss_score != None and cvss_score >= 7.5
+   :columns: Item,Severity,CVSS,Target,State,Status,TTF (d),Active (d)
+   :sort: -cvss
+   :today: 2026-10-20
+
+Summary scorecards across dimensions
+====================================
+
+``.. secops-summary::`` renders KPI cards (Total, Open, Closed, Mean/Median
+Time-to-Fix), inline SVG stacked Open/Closed & Time-to-Fix charts in HTML/EPUB,
+native booktabs summary tables in PDF, and Storage XHTML tables in Confluence.
+Group by ``team``, ``department``, ``env``, ``type``, ``severity``, or ``pi``:
+
+.. code-block:: rst
+
+   .. secops-summary:: Posture by Environment
+      :group-by: env
+      :today: 2026-10-20
+
+.. secops-summary:: Posture by Environment
+   :group-by: env
+   :today: 2026-10-20

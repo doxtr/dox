@@ -1,0 +1,10 @@
+item_id,target_id,component,status,current_version,remediation_type,reported_by,started_at,resolved_at,planned_pi,planned_sprint,planned_date,ticket,notes
+CVE-2024-7347,corp-edge-proxy,nginx,upgraded,1.25.4,version_upgrade,Edge Routing,2026-09-12,2026-09-18,,,,SEC-101,Rolled out zero-downtime nginx upgrade
+PING-SA-2026-014,corp-idp-cloud,pingfederate,in_progress,11.2.0,version_upgrade,Identity Platform,2026-10-04,,PI-2026-Q4,S26-4,,IAM-412,Canary cluster validated; prod cutover scheduled
+CVE-2022-22965,corp-billing-api,spring-framework,patched,5.3.20,version_upgrade,Payments Core,2026-09-21,2026-09-25,,,,PAY-88,Spring Framework bumped to 5.3.20
+BB-108,corp-edge-proxy,nginx,mitigated,1.25.4,config_mitigation,Edge Routing,2026-10-05,2026-10-11,,,,SEC-115,Strict header normalization rule applied
+BB-108,homelab-nginx,nginx,not_applicable,1.24.0,config_mitigation,Homelab,,2026-10-06,,,,HL-12,Disabled proxy module in homelab profile
+RISK-024,corp-edge-proxy,openssl,accepted,3.2.1,risk_acceptance,Edge Routing,,2026-09-01,,,,SEC-072,Compensating short key-lifetime policy approved
+RISK-024,corp-idp-cloud,openssl,in_progress,3.2.1,config_mitigation,Identity Platform,2026-10-10,,PI-2026-Q4,S26-5,,IAM-430,Moving ticket rotation to 4h window
+RISK-024,homelab-nginx,openssl,unpatched,3.0.13,,Homelab,,,,PI-2027-Q1,,,HL-18,Scheduled with next homelab OS upgrade
+INC-009,corp-billing-api,,in_progress,,workaround,Payments Core,2026-10-09,,PI-2026-Q4,S26-4,,PAY-95,IP allowlist deployed; auth middleware pending

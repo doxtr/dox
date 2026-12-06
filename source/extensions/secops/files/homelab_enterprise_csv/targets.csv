@@ -1,0 +1,6 @@
+target_id,target_name,team,department,environment,components,criticality
+corp-edge-proxy,Customer Gateway,Edge Routing,Platform Engineering,prod,nginx:1.25.3;openssl:3.2.1,critical
+corp-idp-cloud,Customer Auth Cloud,Identity Platform,Security & IAM,prod,pingfederate:11.2.0;openssl:3.2.1,critical
+corp-billing-api,Billing Ledger API,Payments Core,FinTech,staging,spring-framework:5.3.18;postgres:16.1,high
+homelab-nginx,Homelab Reverse Proxy,Homelab,,homelab,nginx:1.24.0;openssl:3.0.13,medium
+homelab-vault,Homelab Media Vault,Homelab,,homelab,postgres:16.1,low

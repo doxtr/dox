@@ -21,6 +21,7 @@ interactive configuration examples, CLI orchestration, and live directives.
    data-core/data-core
    roadmap/roadmap
    smart-table/smart-table
+   secops/secops
    doto/doto
    pdf-theming/pdf-theming
    diagrams/diagrams
