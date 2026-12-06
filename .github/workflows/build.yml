@@ -57,9 +57,9 @@ jobs:
                 "doxtr-theme-aubergine>=0.1.5" \
                 "doxtr-html-theme-core>=0.5.2" \
                 "doxtr-pdf-theme-core>=2.2.2" \
-                "doxtr-epub-theme-core>=0.5.0" \
+                "doxtr-epub-theme-core>=0.5.1" \
                 "doxtr-html-theme-aubergine>=0.4.4" \
-                "doxtr-epub-theme-aubergine>=0.4.0" \
+                "doxtr-epub-theme-aubergine>=0.4.1" \
                 "doxtr-pdf-theme-aubergine>=0.3.4" \
                 "doxtr-theme-solarized>=0.1.4" \
                 "doxtr-secops>=0.1.3" \
