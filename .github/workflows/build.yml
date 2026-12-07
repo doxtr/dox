@@ -54,7 +54,7 @@ jobs:
               pip uninstall -y doxtr-html-theme-core doxtr-pdf-theme-core doxtr-epub-theme-core doxtr-html-theme-aubergine doxtr-pdf-theme-aubergine doxtr-epub-theme-aubergine 2>/dev/null || true
               pip install --upgrade \
                 "doxtr-cli>=0.3.0" \
-                "doxtr-theme-core>=0.6.0" \
+                "doxtr-theme-core>=0.6.1" \
                 "doxtr-theme-aubergine>=0.2.0" \
                 "doxtr-html-layout-core>=0.1.0" \
                 "doxtr-pdf-layout-core>=0.1.0" \
