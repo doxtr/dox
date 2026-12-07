@@ -174,5 +174,5 @@ honors ``doxtr_layout`` / ``doxtr_<fmt>_layout`` when using bare
 
 1. Explicit config override: ``doxtr_<fmt>_layout`` or ``doxtr_layout`` (or explicit ``html_theme`` / ``epub_theme``; set ``"none"`` to disable).
 2. Custom layout listed in ``extensions`` (for example ``doxtr_html_layout_user`` or ``doxtr_pdf_layout_user``).
-3. Active ``default_layout`` (via ``doxtr.layouts`` entry points / registered layout, or convention package ``doxtr_<fmt>_layout_<name>`` when ``doxtr_autoload_layouts = True``).
-4. Minimal structural fallback: ``doxtr_<fmt>_layout_core``.
+3. Active ``default_layout`` (via ``doxtr.layouts`` entry points / registered layout, or convention package ``doxtr_<fmt>_layout_<name>`` when ``doxtr_autoload_layouts = True``). ``ThemeSpec.default_layout`` defaults to ``"atlas"`` so all new brand themes automatically use Atlas when no other layout is specified (or when a custom ``default_layout`` is unavailable).
+4. Minimal structural fallback: ``doxtr_<fmt>_layout_core`` (explicitly kept as the default for bare ``DEFAULT_CORE_THEME_SPEC``, and used whenever Atlas is not installed).

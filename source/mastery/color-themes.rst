@@ -274,7 +274,7 @@ keeps its structural design:
        dark=ACME_DARK,
        fonts=ACME_FONTS,
        branding=ACME_BRANDING,
-       default_layout="atlas",
+       default_layout="atlas",  # optional: defaults to "atlas" automatically as a safety net
        dark_strategy="auto",
        wcag_level=4.5,
        ai_guidance="Use cobalt primary headers and amber accents; keep diagrams in light/dark pairs.",
