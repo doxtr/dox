@@ -50,43 +50,43 @@ doxtr-theme-core,v0.2.0,2026-11-30,2026-11-30,,,doxtr-theme-core current
 Themes,doxtr-theme-aubergine,2026-11-29,@now() + 1 months,,,doxtr-theme-aubergine repo
 doxtr-theme-aubergine,Initial Release,2026-11-29,2026-11-29,,,doxtr-theme-aubergine initial current
 
-Themes,doxtr-html-theme-core,2026-11-29,@now() + 1 months,,,doxtr-html-theme-core repo
-doxtr-html-theme-core,Initial Release,2026-11-29,2026-11-29,,,doxtr-html-theme-core initial
-doxtr-html-theme-core,v0.1.1,2026-11-30,2026-11-30,,,doxtr-html-theme-core current
+Themes,doxtr-html-layout-core,2026-11-29,@now() + 1 months,,,doxtr-html-layout-core repo
+doxtr-html-layout-core,Initial Release,2026-11-29,2026-11-29,,,doxtr-html-layout-core initial
+doxtr-html-layout-core,v0.1.1,2026-11-30,2026-11-30,,,doxtr-html-layout-core current
 
-Themes,doxtr-html-theme-aubergine,2026-11-29,@now() + 1 months,,,doxtr-html-theme-aubergine repo
-doxtr-html-theme-aubergine,Initial Release,2026-11-29,2026-11-29,,,doxtr-html-theme-aubergine initial
-doxtr-html-theme-aubergine,v0.1.1,2026-11-30,2026-11-30,,,doxtr-html-theme-aubergine current
+Themes,doxtr-html-layout-atlas,2026-11-29,@now() + 1 months,,,doxtr-html-layout-atlas repo
+doxtr-html-layout-atlas,Initial Release,2026-11-29,2026-11-29,,,doxtr-html-layout-atlas initial
+doxtr-html-layout-atlas,v0.1.1,2026-11-30,2026-11-30,,,doxtr-html-layout-atlas current
 
-Themes,doxtr-pdf-theme-core,2026-08-01,@now() + 1 months,,,doxtr-pdf-theme-core repo
-doxtr-pdf-theme-core,Initial Release,2026-08-01,2026-08-01,,,doxtr-pdf-theme-core initial
-doxtr-pdf-theme-core,v1.0.1,2026-08-01,2026-08-01,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.0.2,2026-08-04,2026-08-04,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.0.3,2026-08-05,2026-08-05,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.0.4,2026-08-10,2026-08-10,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.0,2026-08-17,2026-08-17,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.1,2026-08-19,2026-08-19,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.2,2026-08-21,2026-08-21,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.3,2026-08-24,2026-08-24,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.4,2026-08-25,2026-08-25,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.5,2026-08-30,2026-08-30,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.6,2026-08-30,2026-08-30,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.7,2026-08-31,2026-08-31,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.8,2026-09-07,2026-09-07,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.9,2026-09-13,2026-09-13,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.10,2026-09-13,2026-09-13,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v1.1.11,2026-09-19,2026-09-19,,,doxtr-pdf-theme-core
-doxtr-pdf-theme-core,v2.0.0,2026-11-30,2026-11-30,,,doxtr-pdf-theme-core current
+Themes,doxtr-pdf-layout-core,2026-08-01,@now() + 1 months,,,doxtr-pdf-layout-core repo
+doxtr-pdf-layout-core,Initial Release,2026-08-01,2026-08-01,,,doxtr-pdf-layout-core initial
+doxtr-pdf-layout-core,v1.0.1,2026-08-01,2026-08-01,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.0.2,2026-08-04,2026-08-04,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.0.3,2026-08-05,2026-08-05,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.0.4,2026-08-10,2026-08-10,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.0,2026-08-17,2026-08-17,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.1,2026-08-19,2026-08-19,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.2,2026-08-21,2026-08-21,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.3,2026-08-24,2026-08-24,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.4,2026-08-25,2026-08-25,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.5,2026-08-30,2026-08-30,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.6,2026-08-30,2026-08-30,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.7,2026-08-31,2026-08-31,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.8,2026-09-07,2026-09-07,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.9,2026-09-13,2026-09-13,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.10,2026-09-13,2026-09-13,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v1.1.11,2026-09-19,2026-09-19,,,doxtr-pdf-layout-core
+doxtr-pdf-layout-core,v2.0.0,2026-11-30,2026-11-30,,,doxtr-pdf-layout-core current
 
-Themes,doxtr-pdf-theme-aubergine,2026-11-30,@now() + 1 months,,,doxtr-pdf-theme-aubergine repo
-doxtr-pdf-theme-aubergine,Initial Release,2026-11-30,2026-11-30,,,doxtr-pdf-theme-aubergine initial current
+Themes,doxtr-pdf-layout-atlas,2026-11-30,@now() + 1 months,,,doxtr-pdf-layout-atlas repo
+doxtr-pdf-layout-atlas,Initial Release,2026-11-30,2026-11-30,,,doxtr-pdf-layout-atlas initial current
 
-Themes,doxtr-epub-theme-core,2026-11-30,@now() + 1 months,,,doxtr-epub-theme-core repo
-doxtr-epub-theme-core,Initial Release,2026-11-30,2026-11-30,,,doxtr-epub-theme-core initial
-doxtr-epub-theme-core,v0.1.1,2026-11-30,2026-11-30,,,doxtr-epub-theme-core current
+Themes,doxtr-epub-layout-core,2026-11-30,@now() + 1 months,,,doxtr-epub-layout-core repo
+doxtr-epub-layout-core,Initial Release,2026-11-30,2026-11-30,,,doxtr-epub-layout-core initial
+doxtr-epub-layout-core,v0.1.1,2026-11-30,2026-11-30,,,doxtr-epub-layout-core current
 
-Themes,doxtr-epub-theme-aubergine,2026-11-30,@now() + 1 months,,,doxtr-epub-theme-aubergine repo
-doxtr-epub-theme-aubergine,Initial Release,2026-11-30,2026-11-30,,,doxtr-epub-theme-aubergine initial current
+Themes,doxtr-epub-layout-atlas,2026-11-30,@now() + 1 months,,,doxtr-epub-layout-atlas repo
+doxtr-epub-layout-atlas,Initial Release,2026-11-30,2026-11-30,,,doxtr-epub-layout-atlas initial current
 
 Sphinx-Extensions,doxtr-roadmap,2026-09-06,@now() + 1 months,,,doxtr-roadmap repo
 doxtr-roadmap,Initial Release,2026-09-06,2026-09-06,,,doxtr-roadmap initial

@@ -2,8 +2,8 @@
 Creating a PDF / LuaLaTeX Layout Theme Core
 *******************************************
 
-A **PDF layout theme core** (such as ``doxtr-pdf-theme-aubergine`` or a
-custom ``doxtr-pdf-theme-user``) controls LuaLaTeX document geometry, heading
+A **PDF format layout** (such as ``doxtr-pdf-layout-atlas`` or a
+custom ``doxtr-pdf-layout-user``) controls LuaLaTeX document geometry, heading
 ornamentation, ``tcolorbox`` box framing, title-page composition, and part
 divider rendering — **without** hardcoding brand colors or fonts. Instead, it
 populates ``doxtr_theme_defaults`` with ``dd:`` expressions and ships Jinja2
@@ -14,9 +14,9 @@ Package Layout
 
 .. code-block:: text
 
-   doxtr-pdf-theme-blueprint/
+   doxtr-pdf-layout-blueprint/
    ├── pyproject.toml
-   └── doxtr_pdf_theme_blueprint/
+   └── doxtr_pdf_layout_blueprint/
        ├── __init__.py
        └── latex_styles/
            ├── admonition/
@@ -32,17 +32,17 @@ Package Layout
 
 Ensure :file:`pyproject.toml` includes ``*.tex_t`` and
 ``latex_styles/**/*.tex_t`` in ``package-data`` and depends on
-``doxtr-theme-core`` and ``doxtr-pdf-theme-core``.
+``doxtr-theme-core`` and ``doxtr-pdf-layout-core``.
 
-How ``doxtr-pdf-theme-core`` Resolves ``.tex_t`` Templates
+How ``doxtr-pdf-layout-core`` Resolves ``.tex_t`` Templates
 ==========================================================
 
-``doxtr_pdf_theme_core.templates.resolve_template`` searches in strict order:
+``doxtr_pdf_layout_core.templates.resolve_template`` searches in strict order:
 
 1. Custom per-type path (``doxtr_<type>_path`` in user config / theme defaults).
 2. End-user project's ``latex_styles/<type>/<style>.tex_t`` or root ``<style>.tex_t``.
 3. Theme paths registered in ``config.doxtr_theme_style_paths`` (in list order).
-4. Built-in core fallback in ``doxtr_pdf_theme_core/latex_styles/<type>/``.
+4. Built-in core fallback in ``doxtr_pdf_layout_core/latex_styles/<type>/``.
 5. Core Python string fallback in ``core_fallbacks.py``.
 
 Supported directories in ``STYLE_TYPES`` are ``admonition``, ``code``,
@@ -79,7 +79,7 @@ expressions:
 
 Notice how the template references symbolic LaTeX colors
 (``ddadmon@#1@titlebg``, ``ddadmon@#1@contentbg``, etc.) and font macros
-computed automatically by ``doxtr-pdf-theme-core`` from your ``dd:`` expressions
+computed automatically by ``doxtr-pdf-layout-core`` from your ``dd:`` expressions
 and active ``ThemeSpec``.
 
 Custom Title Page & The Page Background Contract
@@ -124,14 +124,14 @@ Priority Chain & Brand-Neutral ``__init__.py``
 ==============================================
 
 ``doxtr-theme-core`` applies brand palettes/fonts on Sphinx ``config-inited`` at
-**priority 800**, and ``doxtr-pdf-theme-core`` merges and resolves everything
+**priority 800**, and ``doxtr-pdf-layout-core`` merges and resolves everything
 at **priority 900**. Your PDF layout theme extension MUST connect at **priority
 850** (between 800 and 900) and merge its structural defaults **underneath**
 existing ``config.doxtr_theme_defaults`` using ``deep_update`` so foreign
 brands (e.g. Solarized) and user ``conf.py`` overrides both win:
 
 .. code-block:: python
-   :caption: doxtr_pdf_theme_blueprint/__init__.py
+   :caption: doxtr_pdf_layout_blueprint/__init__.py
 
    from pathlib import Path
    from typing import Any
@@ -139,11 +139,11 @@ brands (e.g. Solarized) and user ``conf.py`` overrides both win:
    from doxtr_theme_core import (
        deep_update,
        get_active_theme,
-       register_renderer,
+       register_layout,
    )
 
    __version__ = "0.1.0"
-   register_renderer("pdf", "blueprint", "doxtr_pdf_theme_blueprint")
+   register_layout("pdf", "blueprint", "doxtr_pdf_layout_blueprint")
 
 
    def _build_structural_defaults(active_spec: Any) -> dict[str, Any]:
@@ -217,12 +217,12 @@ brands (e.g. Solarized) and user ``conf.py`` overrides both win:
 
    def setup(app: Any) -> dict[str, Any]:
        app.setup_extension("doxtr_theme_core")
-       app.setup_extension("doxtr_pdf_theme_core")
+       app.setup_extension("doxtr_pdf_layout_core")
        app.connect("config-inited", _on_config_inited, priority=850)
        return {"version": __version__, "parallel_read_safe": True, "parallel_write_safe": True}
 
 By dynamically pulling ``sans``, ``mono``, and ``heading_fonts`` from
 ``get_active_theme(config)`` and delegating every color to ``dd:`` tokens,
-pairing ``extensions = ["doxtr_theme_solarized", "doxtr_pdf_theme_blueprint"]``
+pairing ``extensions = ["doxtr_theme_solarized", "doxtr_pdf_layout_blueprint"]``
 immediately renders your custom LaTeX box layout in Solarized Light & Dark with
 IBM Plex typography!

@@ -67,4 +67,4 @@ An ``:align:``-only wrap (no explicit ``:caption:``) also gets the chart title a
 
 .. note::
 
-   The LaTeX/PDF builder emits ``\begin{figure}…\caption{…}\end{figure}`` for every captioned roadmap.  These entries feed into ``\listoffigures`` automatically when your LaTeX preamble includes it.  If ``doxtr_pdf_theme_core`` is in use, its ``show_list_of_figures`` global controls whether ``\listoffigures`` is printed.
+   The LaTeX/PDF builder emits ``\begin{figure}…\caption{…}\end{figure}`` for every captioned roadmap.  These entries feed into ``\listoffigures`` automatically when your LaTeX preamble includes it.  If ``doxtr_pdf_layout_core`` is in use, its ``show_list_of_figures`` global controls whether ``\listoffigures`` is printed.

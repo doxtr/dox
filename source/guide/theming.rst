@@ -3,7 +3,7 @@ Theming
 *******
 
 Doxtr separates visual identity (color palettes, typography, branding, AI style
-guidance) from output format layout renderers so one central configuration
+guidance) from output format structural layouts so one central configuration
 drives **HTML**, **LuaLaTeX PDF**, and **EPUB3** (plus future builders such as
 Swift) consistently.
 
@@ -23,16 +23,17 @@ Architecture Overview
         ▼
    doxtr-theme-core  ──► dd: color DSL, WCAG AA contrast, light/dark tokens,
         │                 fonts, .. stylebox:: directive, AI style guidance
-        ├──► HTML Renderer:  doxtr-html-theme-aubergine  (fallback: doxtr-html-theme-core)
-        ├──► PDF Renderer:   doxtr-pdf-theme-aubergine   (fallback: doxtr-pdf-theme-core)
-        ├──► EPUB Renderer:  doxtr-epub-theme-aubergine  (fallback: doxtr-epub-theme-core)
-        └──► Custom Override: doxtr-*-theme-user
+        ├──► HTML Layout:  doxtr-html-layout-atlas  (fallback: doxtr-html-layout-core)
+        ├──► PDF Layout:   doxtr-pdf-layout-atlas   (fallback: doxtr-pdf-layout-core)
+        ├──► EPUB Layout:  doxtr-epub-layout-atlas  (fallback: doxtr-epub-layout-core)
+        └──► Custom Override: doxtr-*-layout-user
 
 When a brand orchestrator such as ``doxtr_theme_aubergine`` or
 ``doxtr_theme_solarized`` is listed in ``extensions``, it registers its
-``ThemeSpec`` and automatically loads its registered HTML, PDF, and EPUB
-renderers. Setting ``doxtr_autoload_renderers = False`` falls back to the
-``-core`` renderers while retaining the active brand's colors and fonts.
+``ThemeSpec`` (with ``default_layout``) and automatically loads its HTML, PDF,
+and EPUB layouts. Setting ``doxtr_autoload_layouts = False`` falls back to the
+``-core`` layouts while retaining the active brand's colors and fonts (or set
+``doxtr_layout = "atlas"`` directly alongside ``extensions = ["doxtr_theme_core"]``).
 
 Built-In Themes
 ===============
@@ -54,19 +55,19 @@ Solarized palette (`base3` ``#FDF6E3`` / `base2` ``#EEE8D5`` in light mode and
 `base03` ``#002B36`` / `base02` ``#073642`` in dark mode, paired with the eight
 shared accent tones) and bundles IBM Plex Serif, IBM Plex Sans Condensed, and
 IBM Plex Mono. Crucially, ``doxtr-theme-solarized`` defines **zero layout CSS or
-LaTeX box geometry** — it renders on top of the Aubergine HTML, PDF, and EPUB
-layout renderers purely via ``ThemeSpec`` tokens and ``pdf_defaults``:
+LaTeX box geometry** — it renders on top of the Atlas HTML, PDF, and EPUB
+layouts purely via ``ThemeSpec`` tokens and ``pdf_defaults``:
 
 .. code-block:: python
 
    extensions = ["doxtr_theme_solarized"]
-   # Automatically applies Solarized Light/Dark + IBM Plex across Aubergine HTML, PDF & EPUB
+   # Automatically applies Solarized Light/Dark + IBM Plex across Atlas HTML, PDF & EPUB
 
 Core (Minimal Structural Base)
 ------------------------------
 
-``doxtr_core`` (``doxtr-html-theme-core``), ``doxtr_pdf_theme_core``, and
-``doxtr_epub_core`` (``doxtr-epub-theme-core``) provide clean, WCAG-verified,
+``doxtr_core`` (``doxtr-html-layout-core``), ``doxtr_pdf_layout_core``, and
+``doxtr_epub_core`` (``doxtr-epub-layout-core``) provide clean, WCAG-verified,
 accessible defaults using Spectral, Montserrat, and FiraCode Nerd Font.
 
 Central Theme Core (``doxtr-theme-core``)
@@ -123,92 +124,92 @@ output formats you build:
 
    .. code-block:: python
 
-      # HTML only (aliases: "doxtr_aubergine", "doxtr_html_theme_aubergine", "aubergine")
-      html_theme = "doxtr_aubergine"
+      # HTML only (aliases: "doxtr_atlas", "doxtr_html_layout_atlas", "atlas")
+      html_theme = "doxtr_atlas"
 
-      # Or EPUB only (aliases: "doxtr_epub_aubergine", "doxtr_epub_theme_aubergine")
-      epub_theme = "doxtr_epub_aubergine"
+      # Or EPUB only (aliases: "doxtr_epub_atlas", "doxtr_epub_layout_atlas")
+      epub_theme = "doxtr_epub_atlas"
 
       # Or minimal Core HTML / Core EPUB
-      # html_theme = "doxtr_core"       # alias: "doxtr_html_theme_core"
-      # epub_theme = "doxtr_epub_core"  # alias: "doxtr_epub_theme_core"
+      # html_theme = "doxtr_core"       # alias: "doxtr_html_layout_core"
+      # epub_theme = "doxtr_epub_core"  # alias: "doxtr_epub_layout_core"
 
-   Setting ``html_theme = "doxtr_aubergine"`` automatically activates the
-   Aubergine color palette and typography for HTML without pulling in PDF or EPUB
-   renderers.
+   Setting ``html_theme = "doxtr_atlas"`` automatically activates the
+   Atlas HTML layout cleanly without pulling in PDF or EPUB layouts (or pair
+   any brand extension with it).
 
 2. **Full Multi-Format Orchestration (HTML + PDF + EPUB)**
 
    Sphinx only has native theme entry points for HTML and EPUB (there is no
    built-in ``latex_theme`` setting in Sphinx). Whenever you build LaTeX/PDF
-   alongside HTML and EPUB from a single unified suite, enable the brand
-   orchestrator in ``extensions``:
+   alongside HTML and EPUB from a single unified suite, enable a brand
+   orchestrator (or ``doxtr_theme_core`` + ``doxtr_layout``) in ``extensions``:
 
    .. code-block:: python
 
       extensions = ["doxtr_theme_aubergine"]  # or ["doxtr_theme_solarized"]
 
    The brand extension registers its ``ThemeSpec`` and autoloads installed HTML,
-   PDF, and EPUB renderers (setting ``html_theme`` and ``epub_theme`` when left
-   at Sphinx defaults).
+   PDF, and EPUB layouts for its ``default_layout`` (setting ``html_theme`` and
+   ``epub_theme`` when left at Sphinx defaults).
 
 3. **Standalone PDF Loading**
 
-   Load a PDF renderer directly when you only want LuaLaTeX PDF theming (or when
+   Load a PDF layout directly when you only want LuaLaTeX PDF theming (or when
    pairing it with another HTML/EPUB theme):
 
    .. code-block:: python
 
-      extensions = ["doxtr_pdf_theme_aubergine"]  # or ["doxtr_pdf_theme_core"]
+      extensions = ["doxtr_pdf_layout_atlas"]  # or ["doxtr_pdf_layout_core"]
 
-Mixing and Matching Themes per Output Format
-============================================
+Mixing and Matching Themes and Layouts per Format
+=================================================
 
-Because HTML, PDF, and EPUB renderers only activate on their matching builder
-and active Sphinx theme, you can freely combine different themes per output
-format in the same ``conf.py``:
+Because HTML, PDF, and EPUB layouts only activate on their matching builder
+and active Sphinx theme, you can freely combine different themes and layouts per
+output format in the same ``conf.py``:
 
-- **Third-Party HTML (e.g. ``pydata_sphinx_theme``) + Aubergine PDF**
+- **Third-Party HTML (e.g. ``pydata_sphinx_theme``) + Atlas PDF**
 
   .. code-block:: python
 
-     extensions = ["doxtr_pdf_theme_aubergine"]
+     extensions = ["doxtr_pdf_layout_atlas"]
      html_theme = "pydata_sphinx_theme"
 
-- **Aubergine HTML + Minimal Core PDF (or Core EPUB)**
+- **Atlas HTML + Minimal Core PDF (or Core EPUB)**
 
   .. code-block:: python
 
-     extensions = ["doxtr_pdf_theme_core"]
-     html_theme = "doxtr_aubergine"
+     extensions = ["doxtr_pdf_layout_core"]
+     html_theme = "doxtr_atlas"
      epub_theme = "doxtr_epub_core"
 
 - **Per-Format Overrides on Top of a Brand Orchestrator**
 
-  Use ``html_theme``, ``epub_theme``, or the ``doxtr_*_renderer`` settings (set a
-  format to ``"none"`` to skip Doxtr for that target, or disable all autoloading
-  with ``doxtr_autoload_renderers = False``):
+  Use ``html_theme``, ``epub_theme``, ``doxtr_layout``, or the
+  ``doxtr_*_layout`` settings (set a format to ``"none"`` to skip Doxtr for
+  that target, or disable all autoloading with ``doxtr_autoload_layouts = False``):
 
   .. code-block:: python
 
      extensions = ["doxtr_theme_aubergine"]
-     doxtr_pdf_renderer = "doxtr_pdf_theme_core"   # Core PDF structure
-     doxtr_epub_renderer = "none"                  # keep plain Sphinx EPUB
+     doxtr_pdf_layout = "doxtr_pdf_layout_core"    # Core PDF structure
+     doxtr_epub_layout = "none"                    # keep plain Sphinx EPUB
      html_theme = "pydata_sphinx_theme"            # third-party HTML
 
-Sharing One Color Theme Across Different Layout Themes
-======================================================
+Sharing One Color Theme Across Different Layout Packages
+========================================================
 
 Because color palettes, dark-mode resolution, WCAG contrast checks, and fonts
-live in ``doxtr-theme-core``, different layout themes (such as ``doxtr_core``
-HTML and ``doxtr_pdf_theme_aubergine`` PDF) share one color specification:
+live in ``doxtr-theme-core``, different layouts (such as ``doxtr_core`` HTML
+and ``doxtr_pdf_layout_atlas`` PDF) share one color specification:
 
 - **Shared Brand Palette Across Mixed Layouts**
 
   .. code-block:: python
 
      # Uses Solarized light/dark colors & IBM Plex across every format,
-     # rendered with minimal Core HTML/EPUB chrome and Aubergine PDF geometry:
+     # rendered with minimal Core HTML/EPUB chrome and Atlas PDF geometry:
      extensions = ["doxtr_theme_solarized"]
      html_theme = "doxtr_core"
      epub_theme = "doxtr_epub_core"
@@ -216,11 +217,11 @@ HTML and ``doxtr_pdf_theme_aubergine`` PDF) share one color specification:
 - **Shared Inline Custom Palette Across Mixed Layouts**
 
   Configure ``doxtr_semantic_palette`` once in ``conf.py`` and pick any mix of
-  Doxtr HTML, PDF, and EPUB layout themes:
+  Doxtr HTML, PDF, and EPUB layouts:
 
   .. code-block:: python
 
-     extensions = ["doxtr_pdf_theme_aubergine"]
+     extensions = ["doxtr_pdf_layout_atlas"]
      html_theme = "doxtr_core"
      epub_theme = "doxtr_epub_core"
 
@@ -277,11 +278,11 @@ All Doxtr HTML themes inherit ``doxtr_core`` options in ``conf.py``:
      - Enable the live light/dark switcher (``◐``) with zero-FOUC persistence.
    * - ``show_search_button`` / ``search_shortcut``
      - ``True`` / ``"/"``
-     - Enable the Aubergine smart search modal trigger and keyboard shortcut.
+     - Enable the Atlas smart search modal trigger and keyboard shortcut.
 
-``doxtr-html-theme-aubergine`` also adds image lightbox zoom
+``doxtr-html-layout-atlas`` also adds image lightbox zoom
 (``doxtr-lightbox.js``), automatic WCAG-checked ``sphinx-needs`` card styling
-(``doxtr-aubergine-needs.css``), and light/dark ``doxtr-doto`` synchronization.
+(``doxtr-atlas-needs.css``), and light/dark ``doxtr-doto`` synchronization.
 
 PDF Options (``conf.py``)
 -------------------------
@@ -317,13 +318,13 @@ EPUB3 Options (``conf.py``)
   ``ibooks-dark-theme-use-custom-text-color`` support, and swaps ``_dark``
   sibling diagrams cleanly without bundling JavaScript.
 
-Using Custom ``-user`` Renderers
-================================
+Using Custom ``-user`` Layouts
+==============================
 
-If you supply your own Sphinx extension named ``doxtr_html_theme_user``,
-``doxtr_pdf_theme_user``, or ``doxtr_epub_theme_user`` (or set
-``doxtr_html_renderer`` / ``doxtr_pdf_renderer`` / ``doxtr_epub_renderer`` in
-``conf.py``), ``doxtr-theme-core`` keeps your custom layout/container renderer
+If you supply your own Sphinx extension named ``doxtr_html_layout_user``,
+``doxtr_pdf_layout_user``, or ``doxtr_epub_layout_user`` (or set
+``doxtr_html_layout`` / ``doxtr_pdf_layout`` / ``doxtr_epub_layout`` in
+``conf.py``), ``doxtr-theme-core`` keeps your custom structural layout
 active while automatically injecting the active brand's light/dark palettes,
 ``--dd-*`` CSS tokens, and fonts. See :doc:`../mastery/mastery` for complete
 templates and implementation guides.

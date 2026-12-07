@@ -77,7 +77,7 @@ Configuration values
    * - ``doxtr_music_autoload_theme``
      - ``True``
      - ``env``
-     - ``True`` / ``False``.  When ``True``, auto-load ``doxtr-pdf-theme-core``
+     - ``True`` / ``False``.  When ``True``, auto-load ``doxtr-pdf-layout-core``
        as an extension if it is installed (so it need not be listed before
        ``doxtr_music``).  Set ``False`` to opt out (e.g. a bare pdfLaTeX build).
    * - ``doxtr_music_chord_preprocess``
@@ -323,7 +323,7 @@ per-song ``:chord-color:`` overrides just that song.  A per-run singer color
 ------------------------------------------------
 
 Any ``color`` / ``background`` value may be a **``dd:`` expression** instead of a
-static color.  ``dd:`` expressions are resolved by ``doxtr-pdf-theme-core``
+static color.  ``dd:`` expressions are resolved by ``doxtr-pdf-layout-core``
 against its **semantic palette**, so colors track the active theme — switch to a
 different color theme and every song re-colors automatically, with nothing
 hardcoded.
@@ -359,7 +359,7 @@ Example::
 
 .. important::
 
-   ``dd:`` expressions **require** ``doxtr-pdf-theme-core``.  If a ``dd:`` value
+   ``dd:`` expressions **require** ``doxtr-pdf-layout-core``.  If a ``dd:`` value
    is used and the theme is **not installed**, the build fails with an
    actionable error asking you to install the theme *or* use a static color
    (e.g. ``"#1a3d7a"`` or an xcolor name like ``"blue"``).  There is no silent
@@ -370,7 +370,7 @@ Example::
 Theme integration
 -----------------
 
-When ``doxtr-pdf-theme-core`` is the active theme (and
+When ``doxtr-pdf-layout-core`` is the active theme (and
 ``doxtr_music_theme_interop`` is ``True``), its semantic palette + font are
 mapped **conservatively** into the theme tier:
 

@@ -145,7 +145,7 @@ are expanded automatically in Confluence fields.
    latex_name = "doxtr"
 
    [html]
-   theme = "doxtr_aubergine"
+   theme = "doxtr_atlas"
    downloads_subdir = "_static/downloads"
    nojekyll = true
 
@@ -158,7 +158,7 @@ are expanded automatically in Confluence fields.
 
    [epub]
    enabled = true
-   theme = "doxtr_epub_aubergine"
+   theme = "doxtr_epub_atlas"
    filename = "doxtr.epub"
    auto = true
    light = true

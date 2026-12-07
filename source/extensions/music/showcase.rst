@@ -4,7 +4,7 @@ Showcase
 This page renders live examples with a **custom styling configuration** so you
 can see the extension's capabilities.  The ``conf.py`` for this build registers
 named fonts per element and takes colors from the active
-``doxtr-pdf-theme-core`` semantic palette using ``dd:`` expressions — so
+``doxtr-pdf-layout-core`` semantic palette using ``dd:`` expressions — so
 switching to a different color theme re-colors every song automatically, with no
 hardcoded values:
 
@@ -27,7 +27,7 @@ hardcoded values:
        "section-highlight-body": {"background": "dd:warning:lighten:70"},
    }
 
-The ``dd:`` expressions are resolved by ``doxtr-pdf-theme-core`` against its
+The ``dd:`` expressions are resolved by ``doxtr-pdf-layout-core`` against its
 semantic palette.  ``dd:secondary:contrast:fg:page`` derives a **WCAG-safe**
 chord color from the (light) ``secondary`` accent so it stays readable on the
 page background — no manual contrast tuning.  Using a ``dd:`` value without the

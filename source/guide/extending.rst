@@ -51,38 +51,39 @@ extension and register it with ``setup_brand_theme``:
 See :doc:`../mastery/color-themes` for bundling fonts, logos, Pygments styles,
 and PDF/EPUB defaults.
 
-Registering Custom ``-user`` Renderers
-======================================
+Registering Custom ``-user`` Layouts
+===================================
 
 To customize how containers, admonitions, or chrome are rendered while keeping a
 brand's colors and fonts:
 
-1. Create ``doxtr_html_theme_user`` (calling ``app.setup_extension("doxtr_html_theme_core")``
-   and ``app.add_html_theme("doxtr_user", ...)``) or ``doxtr_pdf_theme_user``.
+1. Create ``doxtr_html_layout_user`` (calling ``app.setup_extension("doxtr_html_layout_core")``
+   and ``app.add_html_theme("doxtr_user", ...)``) or ``doxtr_pdf_layout_user``.
 2. Enable both extensions in ``conf.py``:
 
 .. code-block:: python
 
-   extensions = ["doxtr_theme_aubergine", "doxtr_html_theme_user"]
+   extensions = ["doxtr_theme_aubergine", "doxtr_html_layout_user"]
    html_theme = "doxtr_user"
 
-Detailed HTML, PDF, and EPUB theme core contracts live in
+Detailed HTML, PDF, and EPUB layout contracts live in
 :doc:`../mastery/layout-themes-html`, :doc:`../mastery/layout-themes-pdf`, and
 :doc:`../mastery/layout-themes-epub`.
 
 Adding Custom Render Formats (e.g. ``epub`` or ``swift``)
 =========================================================
 
-Target renderers integrate via ``doxtr_theme_core.register_renderer``:
+Format layouts integrate via ``doxtr_theme_core.register_layout`` and the
+``doxtr.layouts`` entry point group:
 
 .. code-block:: python
 
-   from doxtr_theme_core import register_renderer
+   from doxtr_theme_core import register_layout
 
-   register_renderer("swift", "aubergine", "doxtr_swift_theme_aubergine")
+   register_layout("swift", "atlas", "doxtr_swift_layout_atlas")
 
-Whenever ``setup_brand_theme`` runs, it resolves and auto-loads any registered
-format extension or falls back to its corresponding ``-core`` extension.
+Whenever ``setup_brand_theme`` runs, it resolves and auto-loads any matching
+format layout extension or falls back to its corresponding ``-core`` layout.
 
 Custom ``dd:`` Color Operations
 ===============================

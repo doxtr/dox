@@ -162,7 +162,7 @@ Builder support matrix
    * - **HTML**
      - Interactive sortable/filterable tables (``secops.js``), CSS-variable-themed KPI cards and inline SVG charts/timelines (or PlantUML SVG when ``doxtr-roadmap`` is active).
    * - **LaTeX / PDF**
-     - Native docutils tables processed by ``doxtr-pdf-theme-core`` (booktabs, longtable, auto-landscape, dark/light contrast, ``\doxtrSecopsCellColor`` shading) and vector PlantUML PDFs for timelines.
+     - Native docutils tables processed by ``doxtr-pdf-layout-core`` (booktabs, longtable, auto-landscape, dark/light contrast, ``\doxtrSecopsCellColor`` shading) and vector PlantUML PDFs for timelines.
    * - **EPUB3**
      - Strict XML-valid static XHTML5 tables, adaptive CSS-variable or forced-mode inline SVGs, zero JavaScript, and dual light/dark PlantUML SVGs in ``auto`` mode.
    * - **Confluence**

@@ -6,7 +6,7 @@ doxtr_d2: Themed D2 Diagrams
 ============================
 
 ``doxtr_d2`` renders `d2 <https://d2lang.com/>`__ diagrams through the external
-``d2`` binary and adds first-class ``doxtr-pdf-theme-core``-aware light/dark PDF
+``d2`` binary and adds first-class ``doxtr-pdf-layout-core``-aware light/dark PDF
 output. It provides a single ``.. d2::`` directive that accepts either an inline
 d2 script or a ``.d2`` file argument, plus a family of ``d2_*`` configuration
 values that set project-wide defaults.
@@ -38,7 +38,7 @@ Requirements:
 - Python ≥ 3.10, Sphinx ≥ 5.0.
 - The external ``d2`` binary (verified against **d2 v0.9.0**).
 - For PDF output: **LuaLaTeX** (the theme core forces ``lualatex``).
-- Optional: ``doxtr-theme-core`` / ``doxtr-pdf-theme-core`` for dark-palette
+- Optional: ``doxtr-theme-core`` / ``doxtr-pdf-layout-core`` for dark-palette
   integration, and ``doxtr-xlink`` for ``:xlink:`` links inside diagrams.
 
 Basic usage

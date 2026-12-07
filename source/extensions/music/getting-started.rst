@@ -12,7 +12,7 @@ list in ``conf.py``::
        "doxtr_music",
    ]
 
-If `doxtr-pdf-theme-core <https://github.com/doxtr/doxtr-pdf-theme-core>`_ is
+If `doxtr-pdf-layout-core <https://github.com/doxtr/doxtr-pdf-layout-core>`_ is
 installed it is **auto-loaded** and its semantic palette/fonts are picked up
 automatically — you do **not** have to list it before ``doxtr_music`` (see
 :ref:`music-theme-integration`).  It is never a hard dependency.

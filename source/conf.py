@@ -49,7 +49,7 @@ numfig = True  # Enable numbered figures
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = 'doxtr_aubergine'
+html_theme = 'doxtr_atlas'
 html_static_path = ['_static']
 html_css_files = ['dox-downloads.css']
 html_theme_options = {
@@ -59,7 +59,7 @@ html_theme_options = {
 
 # -- Options for EPUB output -------------------------------------------------
 
-epub_theme = 'doxtr_epub_aubergine'
+epub_theme = 'doxtr_epub_atlas'
 epub_basename = 'doxtr'
 epub_title = 'Doxtr Documentation'
 epub_author = author

@@ -13,7 +13,7 @@ Two Ways to Author a Color Theme
 
 - **Option 1 — Project-local palette in ``conf.py``**: Best for a single
   documentation repository where you want custom colors and fonts on top of an
-  existing layout such as Aubergine or Core.
+  existing layout such as Atlas or Core.
 - **Option 2 — Installable ``doxtr-theme-<brand>`` Python package**: Best for
   reusable corporate identities or open color schemes (modeled directly on
   ``doxtr-theme-solarized``), installable via ``pip`` and usable across HTML,
@@ -26,11 +26,11 @@ Set ``doxtr_semantic_palette``, ``doxtr_fonts``, ``doxtr_branding``, and
 optionally ``doxtr_title_page`` / ``doxtr_parts`` directly in :file:`conf.py`:
 
 .. code-block:: python
-   :caption: conf.py — Custom Nord-inspired palette on Aubergine layouts
+   :caption: conf.py — Custom Nord-inspired palette on Atlas layouts
 
-   extensions = ["doxtr_pdf_theme_aubergine"]
-   html_theme = "doxtr_aubergine"
-   epub_theme = "doxtr_epub_aubergine"
+   extensions = ["doxtr_pdf_layout_atlas"]
+   html_theme = "doxtr_atlas"
+   epub_theme = "doxtr_epub_atlas"
 
    doxtr_semantic_palette = {
        "primary": "#2E3440",
@@ -107,7 +107,6 @@ are available everywhere:
        FontSpec,
        ThemeSpec,
        register_brand_theme,
-       register_renderer,
        setup_brand_theme,
    )
 
@@ -160,11 +159,11 @@ families in ``css_body_stack``, ``css_heading_stack``, ``css_mono_stack``, or
 ``heading_fonts``, **always** bundle the ``.ttf`` / ``.otf`` / ``.woff`` /
 ``.woff2`` files inside your package and register every weight via
 ``registered_families`` (using ``extra_faces`` for additional weights such as
-Light ``300`` or Medium ``500``) and ``fonts_dirs``. ``doxtr-html-theme-core``
+Light ``300`` or Medium ``500``) and ``fonts_dirs``. ``doxtr-html-layout-core``
 copies all bundled font files into :file:`_static/fonts/`, emits ``@font-face``
 declarations in :file:`_static/doxtr-tokens.css` so browsers download them
 automatically, and warns at build time if a custom CSS font lacks bundled
-files. ``doxtr-epub-theme-core`` likewise auto-embeds compatible
+files. ``doxtr-epub-layout-core`` likewise auto-embeds compatible
 ``.ttf`` / ``.otf`` / ``.woff`` faces into EPUB3 archives whenever a theme
 bundles fonts (unless the user opts out with ``doxtr_epub_embed_fonts = False``):
 
@@ -228,7 +227,7 @@ bundles fonts (unless the user opts out with ``doxtr_epub_embed_fonts = False``)
 
    Similarly, **never** set ``short_name``, ``brand_name``, or
    ``announcement_banner`` inside ``ThemeSpec.html_options``
-   (enforced via ``doxtr_html_theme_core.THEME_SPEC_FORBIDDEN_HTML_OPTIONS``).
+   (enforced via ``doxtr_html_layout_core.THEME_SPEC_FORBIDDEN_HTML_OPTIONS``).
    Those options belong strictly to the end-user project's :file:`conf.py` and
    staging tools such as ``doxtr test``.
 
@@ -275,6 +274,7 @@ keeps its structural design:
        dark=ACME_DARK,
        fonts=ACME_FONTS,
        branding=ACME_BRANDING,
+       default_layout="atlas",
        dark_strategy="auto",
        wcag_level=4.5,
        ai_guidance="Use cobalt primary headers and amber accents; keep diagrams in light/dark pairs.",
@@ -294,13 +294,6 @@ keeps its structural design:
    )
 
    register_brand_theme(ACME_THEME_SPEC)
-
-   # Choose which layout renderers this brand rides on by default.
-   # Omit these register_renderer() calls to default to -core renderers,
-   # or bind them to Aubergine (as doxtr-theme-solarized does):
-   register_renderer("html", "acme", "doxtr_html_theme_aubergine", html_theme_name="doxtr_aubergine")
-   register_renderer("epub", "acme", "doxtr_epub_theme_aubergine", html_theme_name="doxtr_epub_aubergine")
-   register_renderer("pdf", "acme", "doxtr_pdf_theme_aubergine")
 
 
    def setup(app: Any) -> dict[str, Any]:
@@ -322,15 +315,15 @@ Step 4: Package Metadata (``pyproject.toml``)
    version = "0.1.0"
    requires-python = ">=3.10"
    dependencies = [
-       "doxtr-theme-core>=0.5.0",
+       "doxtr-theme-core>=0.6.0",
        "Sphinx>=7.0",
    ]
 
    [project.optional-dependencies]
-   aubergine = [
-       "doxtr-html-theme-aubergine>=0.4.2",
-       "doxtr-pdf-theme-aubergine>=0.3.2",
-       "doxtr-epub-theme-aubergine>=0.3.2",
+   atlas = [
+       "doxtr-html-layout-atlas>=0.1.0",
+       "doxtr-pdf-layout-atlas>=0.1.0",
+       "doxtr-epub-layout-atlas>=0.1.0",
    ]
 
    [tool.setuptools]
@@ -345,20 +338,20 @@ Step 4: Package Metadata (``pyproject.toml``)
 How End Users Combine Your Color Theme With Any Layout
 ------------------------------------------------------
 
-Once installed, users can either accept your registered default layout renderers
-or swap in Core or a custom layout renderer per builder while keeping Acme's
+Once installed, users can either accept your ``default_layout``
+or swap in Core or any custom layout per builder while keeping Acme's
 colors and fonts:
 
 .. code-block:: python
 
-   # Default (uses registered Aubergine layouts with Acme palette & fonts):
+   # Default (uses default_layout="atlas" with Acme palette & fonts):
    extensions = ["doxtr_theme_acme"]
 
-   # Or pair Acme colors with minimal Core HTML + EPUB and Aubergine PDF:
+   # Or pair Acme colors with minimal Core HTML + EPUB and Atlas PDF:
    extensions = ["doxtr_theme_acme"]
    html_theme = "doxtr_core"
    epub_theme = "doxtr_epub_core"
 
    # Or fall back entirely to -core layouts for every format:
    extensions = ["doxtr_theme_acme"]
-   doxtr_autoload_renderers = False
+   doxtr_autoload_layouts = False

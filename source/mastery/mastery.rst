@@ -32,12 +32,12 @@ Doxtr deliberately splits theming into two decoupled layers managed by
    Python module plus optional font/logo assets and automatically works across
    every existing layout core.
 
-2. **Layer 2 — Layout & Renderer Theme Cores** (:doc:`layout-themes-html`,
+2. **Layer 2 — Format Layout Cores** (:doc:`layout-themes-html`,
    :doc:`layout-themes-pdf`, :doc:`layout-themes-epub`):
-   Output-specific layout cores (such as ``doxtr-html-theme-core`` /
-   ``doxtr-html-theme-aubergine``, ``doxtr-pdf-theme-core`` /
-   ``doxtr-pdf-theme-aubergine``, and ``doxtr-epub-theme-core`` /
-   ``doxtr-epub-theme-aubergine``) define HTML templates, CSS rules, LuaLaTeX
+   Output-specific layout cores (such as ``doxtr-html-layout-core`` /
+   ``doxtr-html-layout-atlas``, ``doxtr-pdf-layout-core`` /
+   ``doxtr-pdf-layout-atlas``, and ``doxtr-epub-layout-core`` /
+   ``doxtr-epub-layout-atlas``) define HTML templates, CSS rules, LuaLaTeX
    ``.tex_t`` structures, and EPUB3 stylesheets. By reading **only** semantic
    ``--dd-*`` custom properties and ``dd:`` color expressions, any layout core
    can be reskinned at build time by Aubergine, Solarized, or your own brand

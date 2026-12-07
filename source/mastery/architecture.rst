@@ -26,10 +26,10 @@ Core Data Models & Registry APIs
   ``display_name``, ``short_name``, ``logo_light``, ``logo_dark``, ``favicon``,
   ``tagline``, ``footer_text``, ``repository_url``).
 - :class:`~doxtr_theme_core.ThemeSpec`: Combines ``name``, ``light``, ``dark``,
-  ``fonts``, ``branding``, ``dark_strategy`` (``"auto"``), ``wcag_level``
-  (default ``4.5``), ``ai_guidance``, ``html_options``, ``pdf_defaults``,
-  ``epub_options``, ``swift_options``, ``pygments_style``, and
-  ``pygments_dark_style``.
+  ``fonts``, ``branding``, ``default_layout`` (e.g. ``"core"`` or ``"atlas"``),
+  ``dark_strategy`` (``"auto"``), ``wcag_level`` (default ``4.5``),
+  ``ai_guidance``, ``html_options``, ``pdf_defaults``, ``epub_options``,
+  ``swift_options``, ``pygments_style``, and ``pygments_dark_style``.
 
 Orchestration & Inspection Functions
 ------------------------------------
@@ -42,12 +42,12 @@ Orchestration & Inspection Functions
      - Purpose
    * - ``register_brand_theme(spec)``
      - Registers a :class:`ThemeSpec` globally by ``spec.name``.
-   * - ``register_renderer(fmt, brand, ext, *, html_theme_name=None, priority=100)``
-     - Maps ``("html"|"pdf"|"epub"|"swift", brand)`` to a Sphinx extension and optional Sphinx theme name.
+   * - ``register_layout(fmt, name, ext, *, html_theme_name=None, priority=100)``
+     - Maps ``("html"|"pdf"|"epub"|"swift", layout_name)`` to a Sphinx extension and optional Sphinx theme name.
    * - ``setup_brand_theme(app, brand_name)``
-     - Activates ``brand_name`` and auto-loads matching or ``-core`` fallback renderers.
+     - Activates ``brand_name`` and auto-loads matching ``default_layout`` or ``-core`` fallback layouts.
    * - ``activate_brand_theme(app, brand_name)``
-     - Applies a brand without auto-loading other format renderers (used by standalone HTML/EPUB themes).
+     - Applies a brand without auto-loading other format layouts (used by standalone HTML/EPUB layouts).
    * - ``get_active_theme(config)``
      - Returns the resolved active :class:`ThemeSpec` for the current build.
    * - ``has_explicit_brand_config(config)``
@@ -163,14 +163,16 @@ Dark Asset Pipeline
   excluded by ``doxtr_image_exclude_patterns`` or Sphinx image classes
   ``no-auto-image-adapt``, ``only-light``, or ``only-dark``.
 
-Renderer Resolution Precedence
-==============================
+Layout Resolution Precedence
+============================
 
 For each output format (``html``, ``pdf``, ``epub``, and registered custom
 targets), :func:`doxtr_theme_core.setup_brand_theme` resolves the active
-renderer in strict descending precedence:
+layout in strict descending precedence (and ``autoload_configured_layouts``
+honors ``doxtr_layout`` / ``doxtr_<fmt>_layout`` when using bare
+``doxtr_theme_core``):
 
-1. Explicit config override: ``doxtr_<fmt>_renderer`` (or explicit ``html_theme`` / ``epub_theme``; set ``"none"`` to disable).
-2. Custom renderer listed in ``extensions`` (for example ``doxtr_html_theme_user`` or ``doxtr_pdf_theme_user``).
-3. Brand's registered renderer (or convention package ``doxtr_<fmt>_theme_<brand>`` when ``doxtr_autoload_renderers = True``).
-4. Minimal structural fallback: ``doxtr_<fmt>_theme_core``.
+1. Explicit config override: ``doxtr_<fmt>_layout`` or ``doxtr_layout`` (or explicit ``html_theme`` / ``epub_theme``; set ``"none"`` to disable).
+2. Custom layout listed in ``extensions`` (for example ``doxtr_html_layout_user`` or ``doxtr_pdf_layout_user``).
+3. Active ``default_layout`` (via ``doxtr.layouts`` entry points / registered layout, or convention package ``doxtr_<fmt>_layout_<name>`` when ``doxtr_autoload_layouts = True``).
+4. Minimal structural fallback: ``doxtr_<fmt>_layout_core``.

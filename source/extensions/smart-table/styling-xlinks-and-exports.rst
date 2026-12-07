@@ -82,7 +82,7 @@ Output format notes
 
 - **HTML**: Interactive container with toolbar, responsive horizontal scroll,
   theme-core ``--dd-*`` tokens (light & dark), and export download buttons.
-- **LaTeX / PDF**: Emits bare ``nodes.table`` so ``doxtr-pdf-theme-core``'s
+- **LaTeX / PDF**: Emits bare ``nodes.table`` so ``doxtr-pdf-layout-core``'s
   overflow protection, column sizing, ``longtable`` promotion, and
   auto-landscape apply seamlessly, alongside light/dark-aware summary & tone
   shading.

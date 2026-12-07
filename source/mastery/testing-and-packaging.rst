@@ -11,7 +11,7 @@ Automated ``pytest`` Checks
 ===========================
 
 Test both **your own defaults** and **cross-theme combinations** (pairing a
-color theme with Core + Aubergine layouts, or pairing a layout core with Core +
+color theme with Core + Atlas layouts, or pairing a layout core with Core +
 Aubergine + Solarized palettes):
 
 .. code-block:: python
@@ -22,7 +22,7 @@ Aubergine + Solarized palettes):
        get_contrast_ratio,
        resolve_wcag_palette,
    )
-   from doxtr_html_theme_core import THEME_SPEC_FORBIDDEN_HTML_OPTIONS
+   from doxtr_html_layout_core import THEME_SPEC_FORBIDDEN_HTML_OPTIONS
 
 
    def test_wcag_contrast_and_guardrails():

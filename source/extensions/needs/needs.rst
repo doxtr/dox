@@ -75,13 +75,13 @@ All Doxtr theme packages automatically theme ``sphinx-needs`` cards,
 ``.. needtable::`` tables, and metadata badges in both light and dark modes
 using ``doxtr_theme_core.resolve_container_colors``:
 
-- **HTML**: ``doxtr-html-theme-core`` (``doxtr-needs.css``) and
-  ``doxtr-html-theme-aubergine`` (``doxtr-aubergine-needs.css``) skin need
+- **HTML**: ``doxtr-html-layout-core`` (``doxtr-needs.css``) and
+  ``doxtr-html-layout-atlas`` (``doxtr-atlas-needs.css``) skin need
   headers, surface cells, and badges with WCAG-checked ``--dd-*`` tokens.
-- **EPUB3**: ``doxtr-epub-theme-core`` emits ``doxtr-epub-needs.css`` with
+- **EPUB3**: ``doxtr-epub-layout-core`` emits ``doxtr-epub-needs.css`` with
   explicit light, dark, and Apple Books night selectors.
-- **PDF (LuaLaTeX)**: ``doxtr-pdf-theme-core`` and
-  ``doxtr-pdf-theme-aubergine`` resolve ``needs`` dictionaries via ``dd:``
+- **PDF (LuaLaTeX)**: ``doxtr-pdf-layout-core`` and
+  ``doxtr-pdf-layout-atlas`` resolve ``needs`` dictionaries via ``dd:``
   expressions (including ``dd:primary:contrast:fg:page``) for crisp light and
   dark need boxes.
 

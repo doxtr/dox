@@ -22,7 +22,7 @@ Fonts
 
 Any element's ``font`` may be a generic family or a **named font**.  Named fonts
 render in PDF only under a fontspec engine (LuaLaTeX/XeLaTeX — which
-``doxtr-pdf-theme-core`` uses) and must be installed on the build host::
+``doxtr-pdf-layout-core`` uses) and must be installed on the build host::
 
    doxtr_music_typography = {
        "lyrics":        {"font": "Lato"},

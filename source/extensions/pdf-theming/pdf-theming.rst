@@ -2,11 +2,11 @@
 PDF Theming
 ***********
 
-Doxtr PDF output builds on ``doxtr-theme-core``, ``doxtr-pdf-theme-core``, and
-the built-in **Aubergine** (``doxtr-theme-aubergine`` /
-``doxtr-pdf-theme-aubergine``) and **Solarized** (``doxtr-theme-solarized``)
-suites to produce dual light and dark LuaLaTeX PDFs from a single semantic
-palette.
+Doxtr PDF output builds on ``doxtr-theme-core``, ``doxtr-pdf-layout-core``, and
+the **Atlas** PDF layout (``doxtr-pdf-layout-atlas``), styled by built-in
+**Aubergine** (``doxtr-theme-aubergine``) and **Solarized**
+(``doxtr-theme-solarized``) suites to produce dual light and dark LuaLaTeX PDFs
+from a single semantic palette.
 
 .. seealso::
 
@@ -28,13 +28,13 @@ Multi-format Aubergine configuration (HTML + PDF + EPUB together):
    # Select scheme on demand (also controllable via -D doxtr_color_scheme=dark)
    doxtr_color_scheme = "light"
 
-Standalone or mix-and-match configuration (pair Aubergine PDF with another
+Standalone or mix-and-match configuration (pair Atlas PDF with another
 HTML theme such as ``pydata_sphinx_theme`` or ``doxtr_core``, or switch to
 ``doxtr_theme_solarized``):
 
 .. code-block:: python
 
-   extensions = ["doxtr_pdf_theme_aubergine"]  # or ["doxtr_pdf_theme_core"]
+   extensions = ["doxtr_pdf_layout_atlas"]  # or ["doxtr_pdf_layout_core"]
    html_theme = "pydata_sphinx_theme"          # or "doxtr_core" with shared colors
 
 Title Pages & Part Dividers

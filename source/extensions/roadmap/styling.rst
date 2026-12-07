@@ -72,12 +72,12 @@ The ``:clean-style:`` directive option overrides the global setting for a single
 Theme integration
 =================
 
-When ``doxtr_pdf_theme_core`` is present in ``extensions``, ``doxtr_roadmap`` automatically reads its semantic palette and typography globals to colour the roadmap consistently with the rest of the PDF output.  User-configured ``doxtr_roadmap_*`` values always take precedence over theme-core values.
+When ``doxtr_pdf_layout_core`` is present in ``extensions``, ``doxtr_roadmap`` automatically reads its semantic palette and typography globals to colour the roadmap consistently with the rest of the PDF output.  User-configured ``doxtr_roadmap_*`` values always take precedence over theme-core values.
 
 .. code-block:: python
    :caption: conf.py — theme-core integration
 
-    # "auto"  → active if doxtr_pdf_theme_core is in extensions (default)
+    # "auto"  → active if doxtr_pdf_layout_core is in extensions (default)
     # True    → always active (warns if core is absent)
     # False   → never active; use only explicit doxtr_roadmap_* values
     doxtr_roadmap_use_theme_core = "auto"

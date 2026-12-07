@@ -15,10 +15,10 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
    ``doxtr-theme-aubergine``, ``doxtr-theme-solarized``): Define light/dark
    semantic palettes, typography, ``.. stylebox::`` callouts, and AI authoring
    guidance in one central ``ThemeSpec`` and render HTML, LuaLaTeX PDF, and
-   EPUB3 consistently. Setting ``html_theme = "doxtr_aubergine"`` auto-loads
-   the HTML theme without any ``extensions`` entry (see :doc:`theming`), while
-   Part IV (:doc:`../mastery/mastery`) explains how to build custom color themes
-   and custom layout theme cores.
+   EPUB3 consistently. Setting ``html_theme = "doxtr_atlas"`` auto-loads
+   the Atlas HTML layout without any ``extensions`` entry (see :doc:`theming`),
+   while Part IV (:doc:`../mastery/mastery`) explains how to build custom color
+   themes and custom format layouts.
 2. **Rich Domain Extensions**:
 
    - **Data & Planning**: ``doxtr-data-core`` (shared CSV/TSV/XLSX/XLSM/ODS/FODS/RST
@@ -53,8 +53,8 @@ a Python virtual environment:
 .. code-block:: bash
 
    alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.12'
-   pip install doxtr-theme-aubergine doxtr-html-theme-aubergine \
-       doxtr-pdf-theme-aubergine doxtr-epub-theme-aubergine doxtr-cli
+   pip install doxtr-theme-aubergine doxtr-html-layout-atlas \
+       doxtr-pdf-layout-atlas doxtr-epub-layout-atlas doxtr-cli
 
 Repository Conventions
 ----------------------
@@ -73,7 +73,7 @@ Building HTML, Dual Light/Dark PDFs, and EPUB3
 ==============================================
 
 In a Doxtr project configured with ``doxtr.toml``, ``doxtr_theme_aubergine``,
-``html_theme = 'doxtr_aubergine'``, and ``epub_theme = 'doxtr_epub_aubergine'``,
+``html_theme = 'doxtr_atlas'``, and ``epub_theme = 'doxtr_epub_atlas'``,
 ``doxtr-cli`` is the single entry point for local and CI builds:
 
 .. code-block:: bash
@@ -116,10 +116,10 @@ You can also target a single PDF, EPUB, or Sphinx builder during fast iteration:
    live in any browser, or press ``/`` (or ``Ctrl+K``) to open the smart search
    modal.
 
-Smart Search Engine (Aubergine)
-===============================
+Smart Search Engine (Atlas)
+===========================
 
-``doxtr-html-theme-aubergine`` compiles a build-time positional inverted index
+``doxtr-html-layout-atlas`` compiles a build-time positional inverted index
 (``_static/doxtr-search-index.json`` and ``_static/doxtr-search-index.js``) and
 ships a zero-dependency client engine that supports German/diacritic orthography
 folding and DevonTHINK-inspired operators.

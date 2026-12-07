@@ -12,13 +12,13 @@ core: doxtr-theme-core {
   wcag: "WCAG AA/AAA Contrast"
   css: "--dd-* CSS Custom Properties"
   swap: "_dark Asset Swapping"
-  registry: "Renderer Registry"
+  registry: "Layout Registry"
 }
 
-renderers: Layer 2 — Layout Theme Cores {
-  html: "HTML Theme Core\n(Jinja + @layer theme CSS)"
-  pdf: "PDF Theme Core\n(LuaLaTeX .tex_t + tcolorbox)"
-  epub: "EPUB3 Theme Core\n(Reflowable CSS + SVG Cover)"
+layouts: Layer 2 — Format Layout Cores {
+  html: "HTML Layout Core\n(Jinja + @layer theme CSS)"
+  pdf: "PDF Layout Core\n(LuaLaTeX .tex_t + tcolorbox)"
+  epub: "EPUB3 Layout Core\n(Reflowable CSS + SVG Cover)"
   future: "Future Targets\n(Swift / Native)"
 }
 
@@ -28,10 +28,10 @@ brand.fonts -> core.css
 brand.branding -> core.registry
 brand.guidance -> core.registry
 
-core.css -> renderers.html: "--dd-* tokens"
-core.dsl -> renderers.pdf: "dd: -> CMYK/RGB"
-core.wcag -> renderers.epub: "Static hex CSS"
-core.swap -> renderers.html
-core.swap -> renderers.pdf
-core.swap -> renderers.epub
-core.registry -> renderers.future
+core.css -> layouts.html: "--dd-* tokens"
+core.dsl -> layouts.pdf: "dd: -> CMYK/RGB"
+core.wcag -> layouts.epub: "Static hex CSS"
+core.swap -> layouts.html
+core.swap -> layouts.pdf
+core.swap -> layouts.epub
+core.registry -> layouts.future
