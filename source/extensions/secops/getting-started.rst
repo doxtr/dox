@@ -18,6 +18,23 @@ charts as well as native inline SVGs, install the ``roadmap`` extra:
 
    pip install "doxtr-secops[roadmap]"
 
+Starter templates (download & go)
+=================================
+
+Grab a ready-to-use, self-documenting starter workbook or CSV/TSV bundle right
+away (complete with an in-file ``README`` guide, header notes, Excel/Calc
+dropdown menus, sample ``pi_sprints`` calendar, and strict-mode-clean starter
+rows):
+
+- **Excel** (``.xlsx`` / ``.xlsm`` schema): :download:`secops-template.xlsx <templates/secops-template.xlsx>`
+- **OpenDocument** (``.ods``): :download:`secops-template.ods <templates/secops-template.ods>`
+- **Flat OpenDocument XML** (``.fods``): :download:`secops-template.fods <templates/secops-template.fods>`
+- **CSV directory bundle**: :download:`secops-template-csv.zip <templates/secops-template-csv.zip>`
+- **TSV directory bundle**: :download:`secops-template-tsv.zip <templates/secops-template-tsv.zip>`
+
+See :ref:`secops-starter-templates` for individual CSV/TSV file downloads,
+dropdown coverage details, and workbook configuration.
+
 Configuration in :file:`conf.py`
 ================================
 

@@ -23,6 +23,64 @@ Choose whichever backend matches your workflow:
    or glob patterns (e.g. ``remediations/*.csv``) so individual teams can
    maintain separate status sheets that merge cleanly at build time.
 
+.. _secops-starter-templates:
+
+Downloadable starter templates
+------------------------------
+
+Download a pre-configured, self-documenting starter template to begin tracking
+findings immediately without building spreadsheets from scratch:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 32 50
+
+   * - Format
+     - Download
+     - What's Included
+   * - **Excel** (``.xlsx``)
+     - :download:`secops-template.xlsx <templates/secops-template.xlsx>`
+     - ``README`` schema tab, color-coded headers (purple = required, slate = optional), header hover notes, ``targets`` / ``items`` / ``remediations`` / ``pi_sprints`` sheets, and Excel cell dropdowns + dynamic cross-sheet foreign-key dropdowns (rows 2–500). Macro-enabled ``.xlsm`` workbooks use the identical sheet layout.
+   * - **OpenDocument** (``.ods``)
+     - :download:`secops-template.ods <templates/secops-template.ods>`
+     - LibreOffice / Collabora Calc workbook with ``README`` tab, header notes (``<office:annotation>``), native ISO date cells, and Calc in-cell dropdown validations (static enums + cross-sheet foreign-key ranges).
+   * - **Flat OpenDocument** (``.fods``)
+     - :download:`secops-template.fods <templates/secops-template.fods>`
+     - Git-diffable single-file XML Calc workbook with the exact same ``README`` guide, header notes, and Calc dropdown validations as ``secops-template.ods``.
+   * - **CSV bundle** (``.csv``)
+     - :download:`secops-template-csv.zip <templates/secops-template-csv.zip>`
+       (:download:`README.md <templates/csv/README.md>`,
+       :download:`targets.csv <templates/csv/targets.csv>`,
+       :download:`items.csv <templates/csv/items.csv>`,
+       :download:`remediations.csv <templates/csv/remediations.csv>`,
+       :download:`pi_sprints.csv <templates/csv/pi_sprints.csv>`)
+     - RFC-4180 UTF-8 CSV directory ready for ``doxtr_secops_source`` and GitOps pull-request workflows, accompanied by a full column-by-column ``README.md``.
+   * - **TSV bundle** (``.tsv``)
+     - :download:`secops-template-tsv.zip <templates/secops-template-tsv.zip>`
+       (:download:`README.md <templates/tsv/README.md>`,
+       :download:`targets.tsv <templates/tsv/targets.tsv>`,
+       :download:`items.tsv <templates/tsv/items.tsv>`,
+       :download:`remediations.tsv <templates/tsv/remediations.tsv>`,
+       :download:`pi_sprints.tsv <templates/tsv/pi_sprints.tsv>`)
+     - Tab-delimited tables paired with ``README.md``; auto-detected identically to CSV directories by ``load_secops_tables()``.
+
+Every template ships with an identical minimal sample dataset (3 targets,
+3 findings, 4 remediation rows, and 5 PI/Sprint windows) that validates
+with **zero warnings** under ``doxtr_secops_strict = True`` (when
+``doxtr_secops_today = "2026-10-20"``). When adapting one of the spreadsheet
+workbooks, wire both ``doxtr_secops_source`` and the ``pi_sprints`` sheet in
+:file:`conf.py`:
+
+.. code-block:: python
+
+   extensions = ["doxtr_roadmap", "doxtr_secops"]
+
+   doxtr_secops_source = "secops/secops-template.xlsx"  # or .ods / .fods / unzipped csv/tsv dir
+   doxtr_secops_period_calendars = {
+       "secops-pi": {"file": "secops/secops-template.xlsx", "sheet": "pi_sprints", "section": "PI"},
+       "secops-sprint": {"file": "secops/secops-template.xlsx", "sheet": "pi_sprints", "section": "Sprint"},
+   }
+
 Live Excel (``.xlsx``) source example
 -------------------------------------
 

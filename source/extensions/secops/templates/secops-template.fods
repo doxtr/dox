@@ -1,0 +1,935 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:mimetype="application/vnd.oasis.opendocument.spreadsheet" office:version="1.2">
+  <office:meta>
+    <meta:generator>doxtr-secops template generator</meta:generator>
+  </office:meta>
+  <office:automatic-styles>
+    <number:date-style style:name="NISO">
+      <number:year number:style="long"/>
+      <number:text>-</number:text>
+      <number:month number:style="long"/>
+      <number:text>-</number:text>
+      <number:day number:style="long"/>
+    </number:date-style>
+    <style:style style:name="ta-vis" style:family="table">
+      <style:table-properties table:display="true" style:writing-mode="lr-tb"/>
+    </style:style>
+    <style:style style:name="ta-hid" style:family="table">
+      <style:table-properties table:display="false" style:writing-mode="lr-tb"/>
+    </style:style>
+    <style:style style:name="hdr-req" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#5B21B6" fo:border="0.5pt solid #D5CBE3" fo:padding="2pt"/>
+      <style:text-properties fo:color="#FFFFFF" fo:font-weight="bold"/>
+    </style:style>
+    <style:style style:name="hdr-opt" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#334155" fo:border="0.5pt solid #D5CBE3" fo:padding="2pt"/>
+      <style:text-properties fo:color="#FFFFFF" fo:font-weight="bold"/>
+    </style:style>
+    <style:style style:name="banner" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#3B0764" fo:padding="4pt"/>
+      <style:text-properties fo:color="#FFFFFF" fo:font-weight="bold" fo:font-size="13pt"/>
+    </style:style>
+    <style:style style:name="sec" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#EDE9FE" fo:padding="3pt"/>
+      <style:text-properties fo:color="#5B21B6" fo:font-weight="bold"/>
+    </style:style>
+    <style:style style:name="ce-even" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#FAF8FC" fo:border="0.5pt solid #D5CBE3" fo:wrap-option="wrap"/>
+      <style:text-properties fo:color="#111318"/>
+    </style:style>
+    <style:style style:name="ce-odd" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#FFFFFF" fo:border="0.5pt solid #D5CBE3" fo:wrap-option="wrap"/>
+      <style:text-properties fo:color="#111318"/>
+    </style:style>
+    <style:style style:name="ce-bold" style:family="table-cell">
+      <style:table-cell-properties fo:border="0.5pt solid #D5CBE3" fo:wrap-option="wrap"/>
+      <style:text-properties fo:color="#111318" fo:font-weight="bold"/>
+    </style:style>
+    <style:style style:name="dt-even" style:family="table-cell" style:data-style-name="NISO">
+      <style:table-cell-properties fo:background-color="#FAF8FC" fo:border="0.5pt solid #D5CBE3"/>
+      <style:text-properties fo:color="#111318"/>
+    </style:style>
+    <style:style style:name="dt-odd" style:family="table-cell" style:data-style-name="NISO">
+      <style:table-cell-properties fo:background-color="#FFFFFF" fo:border="0.5pt solid #D5CBE3"/>
+      <style:text-properties fo:color="#111318"/>
+    </style:style>
+    <style:style style:name="dt-blank" style:family="table-cell" style:data-style-name="NISO">
+      <style:table-cell-properties fo:background-color="#FFFFFF"/>
+    </style:style>
+    <style:style style:name="co-18" style:family="table-column"><style:table-column-properties style:column-width="4.32cm"/></style:style>
+    <style:style style:name="co-26" style:family="table-column"><style:table-column-properties style:column-width="6.24cm"/></style:style>
+    <style:style style:name="co-20" style:family="table-column"><style:table-column-properties style:column-width="4.8cm"/></style:style>
+    <style:style style:name="co-22" style:family="table-column"><style:table-column-properties style:column-width="5.28cm"/></style:style>
+    <style:style style:name="co-15" style:family="table-column"><style:table-column-properties style:column-width="3.6cm"/></style:style>
+    <style:style style:name="co-34" style:family="table-column"><style:table-column-properties style:column-width="8.16cm"/></style:style>
+    <style:style style:name="co-14" style:family="table-column"><style:table-column-properties style:column-width="3.36cm"/></style:style>
+    <style:style style:name="co-38" style:family="table-column"><style:table-column-properties style:column-width="9.12cm"/></style:style>
+    <style:style style:name="co-13" style:family="table-column"><style:table-column-properties style:column-width="3.12cm"/></style:style>
+    <style:style style:name="co-24" style:family="table-column"><style:table-column-properties style:column-width="5.76cm"/></style:style>
+    <style:style style:name="co-10" style:family="table-column"><style:table-column-properties style:column-width="2.4cm"/></style:style>
+    <style:style style:name="co-11" style:family="table-column"><style:table-column-properties style:column-width="2.64cm"/></style:style>
+    <style:style style:name="co-16" style:family="table-column"><style:table-column-properties style:column-width="3.84cm"/></style:style>
+    <style:style style:name="co-40" style:family="table-column"><style:table-column-properties style:column-width="9.6cm"/></style:style>
+    <style:style style:name="co-rm1" style:family="table-column"><style:table-column-properties style:column-width="5.0cm"/></style:style>
+    <style:style style:name="co-rm2" style:family="table-column"><style:table-column-properties style:column-width="5.8cm"/></style:style>
+    <style:style style:name="co-rm3" style:family="table-column"><style:table-column-properties style:column-width="3.2cm"/></style:style>
+    <style:style style:name="co-rm4" style:family="table-column"><style:table-column-properties style:column-width="10.5cm"/></style:style>
+    <style:style style:name="co-rm5" style:family="table-column"><style:table-column-properties style:column-width="13.0cm"/></style:style>
+  </office:automatic-styles>
+  <office:body>
+    <office:spreadsheet>
+      <table:content-validations>
+        <table:content-validation table:name="val_severity" table:condition="of:cell-content-is-in-list(&quot;critical&quot;;&quot;high&quot;;&quot;medium&quot;;&quot;low&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Severity / Criticality"><text:p>Choose critical, high, medium, or low.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="stop" table:title="Invalid Severity / Criticality"><text:p>Choose critical, high, medium, or low.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_item_type" table:condition="of:cell-content-is-in-list(&quot;cve&quot;;&quot;advisory&quot;;&quot;bug_bounty&quot;;&quot;risk&quot;;&quot;incident&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Finding Type"><text:p>Choose cve, advisory, bug_bounty, risk, or incident.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="stop" table:title="Invalid Finding Type"><text:p>Choose cve, advisory, bug_bounty, risk, or incident.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_status" table:condition="of:cell-content-is-in-list(&quot;unpatched&quot;;&quot;in_progress&quot;;&quot;patched&quot;;&quot;upgraded&quot;;&quot;mitigated&quot;;&quot;accepted&quot;;&quot;not_applicable&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Remediation Status"><text:p>Open: unpatched, in_progress; Closed: patched, upgraded, mitigated, accepted, not_applicable.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="stop" table:title="Invalid Remediation Status"><text:p>Open: unpatched, in_progress; Closed: patched, upgraded, mitigated, accepted, not_applicable.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_remediation_type" table:condition="of:cell-content-is-in-list(&quot;patch&quot;;&quot;version_upgrade&quot;;&quot;config_mitigation&quot;;&quot;workaround&quot;;&quot;risk_acceptance&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Remediation Type"><text:p>Choose patch, version_upgrade, config_mitigation, workaround, or risk_acceptance.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="stop" table:title="Invalid Remediation Type"><text:p>Choose patch, version_upgrade, config_mitigation, workaround, or risk_acceptance.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_boolean" table:condition="of:cell-content-is-in-list(&quot;true&quot;;&quot;false&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="KEV Flag"><text:p>Choose true or false.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="stop" table:title="Invalid KEV Flag"><text:p>Choose true or false.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_environment" table:condition="of:cell-content-is-in-list(&quot;prod&quot;;&quot;staging&quot;;&quot;dev&quot;;&quot;qa&quot;;&quot;homelab&quot;;&quot;dmz&quot;;&quot;edge&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Environment"><text:p>Choose prod, staging, dev, qa, homelab, dmz, or edge (or enter custom).</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="information" table:title="Invalid Environment"><text:p>Choose prod, staging, dev, qa, homelab, dmz, or edge (or enter custom).</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_section" table:condition="of:cell-content-is-in-list(&quot;PI&quot;;&quot;Sprint&quot;;&quot;Quarter&quot;;&quot;Release&quot;)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Calendar Section"><text:p>Choose PI, Sprint, Quarter, or Release.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="information" table:title="Invalid Calendar Section"><text:p>Choose PI, Sprint, Quarter, or Release.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_fk_item_id" table:condition="of:cell-content-is-in-list([$items.$A$2:.$A$500])" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="item_id"><text:p>Select an existing item_id from the items sheet.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="warning" table:title="Invalid item_id"><text:p>Select an existing item_id from the items sheet.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_fk_target_id" table:condition="of:cell-content-is-in-list([$targets.$A$2:.$A$500])" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="target_id"><text:p>Select an existing target_id from the targets sheet.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="warning" table:title="Invalid target_id"><text:p>Select an existing target_id from the targets sheet.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_fk_period" table:condition="of:cell-content-is-in-list([$pi_sprints.$B$2:.$B$200])" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="Planned Period"><text:p>Select a PI/Sprint name from pi_sprints (or enter custom period).</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="information" table:title="Invalid Planned Period"><text:p>Select a PI/Sprint name from pi_sprints (or enter custom period).</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_cvss" table:condition="of:cell-content-is-between(0;10)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="CVSS Score"><text:p>Enter a decimal score between 0 and 10.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="stop" table:title="Invalid CVSS Score"><text:p>Enter a decimal score between 0 and 10.</text:p></table:error-message>
+        </table:content-validation>
+        <table:content-validation table:name="val_epss" table:condition="of:cell-content-is-between(0;1)" table:allow-empty-cell="true" table:display-list="unsorted">
+          <table:help-message table:display="true" table:title="EPSS Score"><text:p>Enter an EPSS probability between 0 and 1.</text:p></table:help-message>
+          <table:error-message table:display="true" table:message-type="warning" table:title="Invalid EPSS Score"><text:p>Enter an EPSS probability between 0 and 1.</text:p></table:error-message>
+        </table:content-validation>
+      </table:content-validations>
+      <table:table table:name="README" table:style-name="ta-vis">
+        <table:table-column table:style-name="co-rm1"/>
+        <table:table-column table:style-name="co-rm2"/>
+        <table:table-column table:style-name="co-rm3"/>
+        <table:table-column table:style-name="co-rm4"/>
+        <table:table-column table:style-name="co-rm5"/>
+        <table:table-row>
+          <table:table-cell table:style-name="banner" office:value-type="string"><text:p>doxtr-secops Starter Workbook — Quick Start &amp; Schema Reference</text:p></table:table-cell>
+          <table:table-cell table:style-name="banner"/>
+          <table:table-cell table:style-name="banner"/>
+          <table:table-cell table:style-name="banner"/>
+          <table:table-cell table:style-name="banner"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Zero strict-mode validation warnings at today=2026-10-20. Purple headers = REQUIRED; Slate headers = Optional.</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="sec" office:value-type="string"><text:p>1. Workbook Sheets</text:p></table:table-cell>
+          <table:table-cell table:style-name="sec"/>
+          <table:table-cell table:style-name="sec"/>
+          <table:table-cell table:style-name="sec"/>
+          <table:table-cell table:style-name="sec"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="hdr-opt" office:value-type="string"><text:p>Sheet</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-opt" office:value-type="string"><text:p>Requirement</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-opt" office:value-type="string"><text:p>Description &amp; Primary Key</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-opt"/>
+          <table:table-cell table:style-name="hdr-opt"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Required</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Resources, servers, containers, VMs, or rebranded internal products running software components. Primary key: target_id.</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Required</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Security findings (CVEs, vendor advisories, bug bounties, risks, incidents). Primary key: item_id.</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Recommended (1 row per exposure)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Single-row team remediation tracker keyed by (item_id, target_id[, component]). Exposed targets without a row become implied unpatched items.</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>pi_sprints</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional (doxtr-roadmap calendar)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Program Increment (PI) and Sprint date windows referenced by remediations.planned_pi and planned_sprint.</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+          <table:table-cell table:style-name="ce-odd"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="sec" office:value-type="string"><text:p>2. Column &amp; Dropdown Reference (all 43 columns)</text:p></table:table-cell>
+          <table:table-cell table:style-name="sec"/>
+          <table:table-cell table:style-name="sec"/>
+          <table:table-cell table:style-name="sec"/>
+          <table:table-cell table:style-name="sec"/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="hdr-req" office:value-type="string"><text:p>Sheet</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-req" office:value-type="string"><text:p>Column</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-req" office:value-type="string"><text:p>Required</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-req" office:value-type="string"><text:p>Allowed Values / Format</text:p></table:table-cell>
+          <table:table-cell table:style-name="hdr-req" office:value-type="string"><text:p>Purpose &amp; Example</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>target_id</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Unique slug/ID (no spaces)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Unique resource identifier referenced by remediations.target_id. (e.g. edge-gateway)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>target_name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Human / product name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Display name or rebranded internal product name shown in reports. (e.g. Customer Edge Gateway)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>team</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Owning engineering team</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Team responsible for triage and remediation; used for :team: filters and rollups. (e.g. Edge Routing)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>department</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Organization / unit name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional parent department or business unit for multi-team rollups (:department:). (e.g. Platform Engineering)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>environment</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: prod, staging, dev, qa, homelab, dmz, edge (or custom)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Deployment stage or zone used for :env: filters and environment breakdowns. (e.g. prod)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>components</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>name:version;name2:version2</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Semicolon/comma-separated upstream packages &amp; deployed versions matched against items.affected_components. (e.g. nginx:1.25.3;openssl:3.2.1)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>criticality</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: critical | high | medium | low</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional asset tier reflecting business criticality of the target. (e.g. critical)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>item_id</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Unique finding ID</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Canonical ID referenced by remediations.item_id (e.g. CVE-2026-1001, SA-014, RISK-001). (e.g. CVE-2026-1001)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>item_type</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: cve | advisory | bug_bounty | risk | incident</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Classification of the finding for :type: filtering and breakdowns. (e.g. cve)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>title</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Short text summary</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Concise human-readable title rendered in tables, timelines, and tooltips. (e.g. Reverse proxy HTTP/2 frame parsing DoS)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>severity</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: critical | high | medium | low</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Severity rating used for sorting, SLA policies, and badge colors. (e.g. high)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>affected_components</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Semicolon/comma component names</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Upstream component names matched case-insensitively against targets.components (leave blank for manual items). (e.g. nginx)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>affected_versions</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Version range (e.g. &lt;1.25.4, &gt;=5.3.0,&lt;5.3.18 || ==5.3.18)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>PEP-440/SemVer/wildcard/scoped range filter against deployed target component versions. (e.g. &lt;1.25.4)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>fixed_version</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Version string</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Upstream version containing the fix (shown in the Fixed Ver column). (e.g. 1.25.4)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>raised_at</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Date YYYY-MM-DD</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Date CVE/advisory was published or finding was raised/detected (required for TTF and age metrics). (e.g. 2026-09-10)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>due_date</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Date YYYY-MM-DD (&gt;= raised_at)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional SLA or policy deadline; triggers overdue warnings if still open past due_date. (e.g. 2026-10-25)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>owner_team</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Team / department name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional lead/triage team coordinating cross-team rollouts. (e.g. Edge Routing)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>cve_ids</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>CVE-YYYY-NNNN (comma/semicolon)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Explicit CVE identifiers; auto-populated when item_id already matches CVE-YYYY-NNNN. (e.g. CVE-2026-1001)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>cvss_score</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Decimal 0.0 to 10.0</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional CVSS base score validated in range 0.0..10.0. (e.g. 7.5)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>cvss_vector</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>CVSS vector string</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional full CVSS v3/v4 vector string. (e.g. CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>cwe</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>CWE-NNN (comma/semicolon)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional weakness classification identifier(s). (e.g. CWE-400)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>kev</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: true | false</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Whether the finding is listed in CISA Known Exploited Vulnerabilities (true/false/yes/no/1/0). (e.g. false)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>epss</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Decimal 0.0..1.0 (or 38%)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional EPSS exploitation probability (0.0..1.0 or percentage). (e.g. 0.38)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>url</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>https://... or :xlink:`id`</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional reference URL or doxtr-xlink key (auto-linked from item title/ID). (e.g. https://nvd.nist.gov/vuln/detail/CVE-2026-1001)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>tags</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>tag1;tag2</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Semicolon/comma-separated tags usable in :filter: expressions. (e.g. perimeter;http2)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>item_id</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown FK -&gt; items!item_id</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Foreign key matching an existing items.item_id row. (e.g. CVE-2026-1001)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>target_id</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown FK -&gt; targets!target_id</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Foreign key matching an existing targets.target_id row. (e.g. edge-gateway)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>component</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Component name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional component disambiguator when an item affects multiple components on the same target. (e.g. nginx)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>status</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: open (unpatched, in_progress) | closed (patched, upgraded, mitigated, accepted, not_applicable)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Deterministic remediation status; determines Open vs Closed state bucket. (e.g. upgraded)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>current_version</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Version string</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Deployed version observed after upgrade/patch or during triage. (e.g. 1.25.4)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>remediation_type</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: patch | version_upgrade | config_mitigation | workaround | risk_acceptance</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Method used (or planned) to address the exposure. (e.g. version_upgrade)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>reported_by</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Team or person name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Engineer or team submitting the status update. (e.g. Edge Routing)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>started_at</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Date YYYY-MM-DD (&gt;= raised_at)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Date remediation work actively began; used to compute active remediation duration. (e.g. 2026-09-12)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>resolved_at</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Date YYYY-MM-DD (required for closed statuses)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Date the exposure reached a closed state (&gt;= raised_at and &gt;= started_at); omit for open statuses. (e.g. 2026-09-18)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>planned_pi</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown FK -&gt; pi_sprints!name (or custom PI)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Planned Program Increment identifier for open items (resolved against configured period calendars). (e.g. PI-2026-Q4)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>planned_sprint</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown FK -&gt; pi_sprints!name (or custom Sprint)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Planned Sprint identifier for open items (takes precedence over planned_pi if both set). (e.g. S26-4)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>planned_date</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Date YYYY-MM-DD</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Explicit target remediation date when not relying solely on PI/sprint calendars. (e.g. 2027-01-15)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>ticket</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Ticket key, URL, or :xlink:`id`</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Jira/GitHub/change reference; auto-linked via doxtr-xlink or doxtr_secops_ticket_url_template. (e.g. SEC-101)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>remediations</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>notes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Short text</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Concise engineering remediation, verification, or risk-acceptance rationale. (e.g. Rolled out zero-downtime nginx upgrade)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>pi_sprints</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>section</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: PI | Sprint | Quarter | Release</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Period calendar category matching doxtr_secops_period_calendars[&#x27;...&#x27;][&#x27;section&#x27;]. (e.g. PI)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>pi_sprints</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Period identifier (e.g. PI-2026-Q4, S26-4)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Period name referenced by remediations.planned_pi or remediations.planned_sprint. (e.g. PI-2026-Q4)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>pi_sprints</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>start</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Date YYYY-MM-DD</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Inclusive period start date used for timeline bar positioning. (e.g. 2026-10-01)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>pi_sprints</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>end</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Date YYYY-MM-DD (&gt;= start)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Inclusive period end date used for timeline extents and overdue checks. (e.g. 2026-12-31)</text:p></table:table-cell>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="targets" table:style-name="ta-vis">
+        <table:table-column table:style-name="co-18"/>
+        <table:table-column table:style-name="co-26"/>
+        <table:table-column table:style-name="co-20"/>
+        <table:table-column table:style-name="co-22"/>
+        <table:table-column table:style-name="co-15"/>
+        <table:table-column table:style-name="co-34"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-header-rows>
+          <table:table-row>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] target_id</text:p><text:p>Format / Values: Unique slug/ID (no spaces)</text:p><text:p>Unique resource identifier referenced by remediations.target_id.</text:p><text:p>Example: edge-gateway</text:p></office:annotation><text:p>target_id</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] target_name</text:p><text:p>Format / Values: Human / product name</text:p><text:p>Display name or rebranded internal product name shown in reports.</text:p><text:p>Example: Customer Edge Gateway</text:p></office:annotation><text:p>target_name</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] team</text:p><text:p>Format / Values: Owning engineering team</text:p><text:p>Team responsible for triage and remediation; used for :team: filters and rollups.</text:p><text:p>Example: Edge Routing</text:p></office:annotation><text:p>team</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] department</text:p><text:p>Format / Values: Organization / unit name</text:p><text:p>Optional parent department or business unit for multi-team rollups (:department:).</text:p><text:p>Example: Platform Engineering</text:p></office:annotation><text:p>department</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] environment</text:p><text:p>Format / Values: Dropdown: prod, staging, dev, qa, homelab, dmz, edge (or custom)</text:p><text:p>Deployment stage or zone used for :env: filters and environment breakdowns.</text:p><text:p>Example: prod</text:p></office:annotation><text:p>environment</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] components</text:p><text:p>Format / Values: name:version;name2:version2</text:p><text:p>Semicolon/comma-separated upstream packages &amp; deployed versions matched against items.affected_components.</text:p><text:p>Example: nginx:1.25.3;openssl:3.2.1</text:p></office:annotation><text:p>components</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] criticality</text:p><text:p>Format / Values: Dropdown: critical | high | medium | low</text:p><text:p>Optional asset tier reflecting business criticality of the target.</text:p><text:p>Example: critical</text:p></office:annotation><text:p>criticality</text:p></table:table-cell>
+          </table:table-row>
+        </table:table-header-rows>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>edge-gateway</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Customer Edge Gateway</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Edge Routing</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Platform Engineering</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_environment" office:value-type="string"><text:p>prod</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>nginx:1.25.3;openssl:3.2.1</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_severity" office:value-type="string"><text:p>critical</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>auth-service</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Provider</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Platform</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Security &amp; IAM</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_environment" office:value-type="string"><text:p>prod</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>pingfederate:11.2.0;openssl:3.2.1</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_severity" office:value-type="string"><text:p>critical</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>homelab-proxy</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Homelab Reverse Proxy</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Homelab</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even"/>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_environment" office:value-type="string"><text:p>homelab</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>nginx:1.25.4;openssl:3.2.2</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_severity" office:value-type="string"><text:p>medium</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row table:number-rows-repeated="496">
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_environment"/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_severity"/>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="items" table:style-name="ta-vis">
+        <table:table-column table:style-name="co-20"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-38"/>
+        <table:table-column table:style-name="co-13"/>
+        <table:table-column table:style-name="co-22"/>
+        <table:table-column table:style-name="co-24"/>
+        <table:table-column table:style-name="co-15"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-20"/>
+        <table:table-column table:style-name="co-18"/>
+        <table:table-column table:style-name="co-13"/>
+        <table:table-column table:style-name="co-38"/>
+        <table:table-column table:style-name="co-13"/>
+        <table:table-column table:style-name="co-10"/>
+        <table:table-column table:style-name="co-11"/>
+        <table:table-column table:style-name="co-38"/>
+        <table:table-column table:style-name="co-20"/>
+        <table:table-header-rows>
+          <table:table-row>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] item_id</text:p><text:p>Format / Values: Unique finding ID</text:p><text:p>Canonical ID referenced by remediations.item_id (e.g. CVE-2026-1001, SA-014, RISK-001).</text:p><text:p>Example: CVE-2026-1001</text:p></office:annotation><text:p>item_id</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] item_type</text:p><text:p>Format / Values: Dropdown: cve | advisory | bug_bounty | risk | incident</text:p><text:p>Classification of the finding for :type: filtering and breakdowns.</text:p><text:p>Example: cve</text:p></office:annotation><text:p>item_type</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] title</text:p><text:p>Format / Values: Short text summary</text:p><text:p>Concise human-readable title rendered in tables, timelines, and tooltips.</text:p><text:p>Example: Reverse proxy HTTP/2 frame parsing DoS</text:p></office:annotation><text:p>title</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] severity</text:p><text:p>Format / Values: Dropdown: critical | high | medium | low</text:p><text:p>Severity rating used for sorting, SLA policies, and badge colors.</text:p><text:p>Example: high</text:p></office:annotation><text:p>severity</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] affected_components</text:p><text:p>Format / Values: Semicolon/comma component names</text:p><text:p>Upstream component names matched case-insensitively against targets.components (leave blank for manual items).</text:p><text:p>Example: nginx</text:p></office:annotation><text:p>affected_components</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] affected_versions</text:p><text:p>Format / Values: Version range (e.g. &lt;1.25.4, &gt;=5.3.0,&lt;5.3.18 || ==5.3.18)</text:p><text:p>PEP-440/SemVer/wildcard/scoped range filter against deployed target component versions.</text:p><text:p>Example: &lt;1.25.4</text:p></office:annotation><text:p>affected_versions</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] fixed_version</text:p><text:p>Format / Values: Version string</text:p><text:p>Upstream version containing the fix (shown in the Fixed Ver column).</text:p><text:p>Example: 1.25.4</text:p></office:annotation><text:p>fixed_version</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] raised_at</text:p><text:p>Format / Values: Date YYYY-MM-DD</text:p><text:p>Date CVE/advisory was published or finding was raised/detected (required for TTF and age metrics).</text:p><text:p>Example: 2026-09-10</text:p></office:annotation><text:p>raised_at</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] due_date</text:p><text:p>Format / Values: Date YYYY-MM-DD (&gt;= raised_at)</text:p><text:p>Optional SLA or policy deadline; triggers overdue warnings if still open past due_date.</text:p><text:p>Example: 2026-10-25</text:p></office:annotation><text:p>due_date</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] owner_team</text:p><text:p>Format / Values: Team / department name</text:p><text:p>Optional lead/triage team coordinating cross-team rollouts.</text:p><text:p>Example: Edge Routing</text:p></office:annotation><text:p>owner_team</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cve_ids</text:p><text:p>Format / Values: CVE-YYYY-NNNN (comma/semicolon)</text:p><text:p>Explicit CVE identifiers; auto-populated when item_id already matches CVE-YYYY-NNNN.</text:p><text:p>Example: CVE-2026-1001</text:p></office:annotation><text:p>cve_ids</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cvss_score</text:p><text:p>Format / Values: Decimal 0.0 to 10.0</text:p><text:p>Optional CVSS base score validated in range 0.0..10.0.</text:p><text:p>Example: 7.5</text:p></office:annotation><text:p>cvss_score</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cvss_vector</text:p><text:p>Format / Values: CVSS vector string</text:p><text:p>Optional full CVSS v3/v4 vector string.</text:p><text:p>Example: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</text:p></office:annotation><text:p>cvss_vector</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cwe</text:p><text:p>Format / Values: CWE-NNN (comma/semicolon)</text:p><text:p>Optional weakness classification identifier(s).</text:p><text:p>Example: CWE-400</text:p></office:annotation><text:p>cwe</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] kev</text:p><text:p>Format / Values: Dropdown: true | false</text:p><text:p>Whether the finding is listed in CISA Known Exploited Vulnerabilities (true/false/yes/no/1/0).</text:p><text:p>Example: false</text:p></office:annotation><text:p>kev</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] epss</text:p><text:p>Format / Values: Decimal 0.0..1.0 (or 38%)</text:p><text:p>Optional EPSS exploitation probability (0.0..1.0 or percentage).</text:p><text:p>Example: 0.38</text:p></office:annotation><text:p>epss</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] url</text:p><text:p>Format / Values: https://... or :xlink:`id`</text:p><text:p>Optional reference URL or doxtr-xlink key (auto-linked from item title/ID).</text:p><text:p>Example: https://nvd.nist.gov/vuln/detail/CVE-2026-1001</text:p></office:annotation><text:p>url</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] tags</text:p><text:p>Format / Values: tag1;tag2</text:p><text:p>Semicolon/comma-separated tags usable in :filter: expressions.</text:p><text:p>Example: perimeter;http2</text:p></office:annotation><text:p>tags</text:p></table:table-cell>
+          </table:table-row>
+        </table:table-header-rows>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>CVE-2026-1001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_item_type" office:value-type="string"><text:p>cve</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Reverse proxy HTTP/2 frame parsing DoS</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_severity" office:value-type="string"><text:p>high</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>nginx</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>&lt;1.25.4</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>1.25.4</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-09-10"><text:p>2026-09-10</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-10-25"><text:p>2026-10-25</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Edge Routing</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>CVE-2026-1001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_cvss" office:value-type="float" office:value="7.5"><text:p>7.5</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>CWE-400</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_boolean" office:value-type="string"><text:p>false</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_epss" office:value-type="float" office:value="0.38"><text:p>0.38</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>https://nvd.nist.gov/vuln/detail/CVE-2026-1001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>perimeter;http2</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>VENDOR-SA-2026-014</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_item_type" office:value-type="string"><text:p>advisory</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity provider token validation bypass</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_severity" office:value-type="string"><text:p>critical</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>pingfederate</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>&lt;11.2.1</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>11.2.1</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2026-10-01"><text:p>2026-10-01</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2026-11-15"><text:p>2026-11-15</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Platform</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>CVE-2026-2002</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_cvss" office:value-type="float" office:value="9.8"><text:p>9.8</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>CWE-287</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_boolean" office:value-type="string"><text:p>true</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_epss" office:value-type="float" office:value="0.89"><text:p>0.89</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>https://advisories.example.org/VENDOR-SA-2026-014</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>iam;kev</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>RISK-2026-001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_item_type" office:value-type="string"><text:p>risk</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Legacy TLS session ticket rotation interval</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_severity" office:value-type="string"><text:p>medium</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>openssl</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>&lt;3.2.2</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>3.2.2</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-09-15"><text:p>2026-09-15</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-12-31"><text:p>2026-12-31</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Security &amp; IAM</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even"/>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_cvss" office:value-type="float" office:value="5.3"><text:p>5.3</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even"/>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>CWE-327</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_boolean" office:value-type="string"><text:p>false</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_epss"/>
+          <table:table-cell table:style-name="ce-even"/>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>tls;hardening</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row table:number-rows-repeated="496">
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_item_type"/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_severity"/>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell table:style-name="dt-blank"/>
+          <table:table-cell table:style-name="dt-blank"/>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_cvss"/>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_boolean"/>
+          <table:table-cell table:content-validation-name="val_epss"/>
+          <table:table-cell/>
+          <table:table-cell/>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="remediations" table:style-name="ta-vis">
+        <table:table-column table:style-name="co-20"/>
+        <table:table-column table:style-name="co-18"/>
+        <table:table-column table:style-name="co-16"/>
+        <table:table-column table:style-name="co-18"/>
+        <table:table-column table:style-name="co-16"/>
+        <table:table-column table:style-name="co-20"/>
+        <table:table-column table:style-name="co-18"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-16"/>
+        <table:table-column table:style-name="co-16"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-16"/>
+        <table:table-column table:style-name="co-40"/>
+        <table:table-header-rows>
+          <table:table-row>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] item_id</text:p><text:p>Format / Values: Dropdown FK -&gt; items!item_id</text:p><text:p>Foreign key matching an existing items.item_id row.</text:p><text:p>Example: CVE-2026-1001</text:p></office:annotation><text:p>item_id</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] target_id</text:p><text:p>Format / Values: Dropdown FK -&gt; targets!target_id</text:p><text:p>Foreign key matching an existing targets.target_id row.</text:p><text:p>Example: edge-gateway</text:p></office:annotation><text:p>target_id</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] component</text:p><text:p>Format / Values: Component name</text:p><text:p>Optional component disambiguator when an item affects multiple components on the same target.</text:p><text:p>Example: nginx</text:p></office:annotation><text:p>component</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] status</text:p><text:p>Format / Values: Dropdown: open (unpatched, in_progress) | closed (patched, upgraded, mitigated, accepted, not_applicable)</text:p><text:p>Deterministic remediation status; determines Open vs Closed state bucket.</text:p><text:p>Example: upgraded</text:p></office:annotation><text:p>status</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] current_version</text:p><text:p>Format / Values: Version string</text:p><text:p>Deployed version observed after upgrade/patch or during triage.</text:p><text:p>Example: 1.25.4</text:p></office:annotation><text:p>current_version</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] remediation_type</text:p><text:p>Format / Values: Dropdown: patch | version_upgrade | config_mitigation | workaround | risk_acceptance</text:p><text:p>Method used (or planned) to address the exposure.</text:p><text:p>Example: version_upgrade</text:p></office:annotation><text:p>remediation_type</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] reported_by</text:p><text:p>Format / Values: Team or person name</text:p><text:p>Engineer or team submitting the status update.</text:p><text:p>Example: Edge Routing</text:p></office:annotation><text:p>reported_by</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] started_at</text:p><text:p>Format / Values: Date YYYY-MM-DD (&gt;= raised_at)</text:p><text:p>Date remediation work actively began; used to compute active remediation duration.</text:p><text:p>Example: 2026-09-12</text:p></office:annotation><text:p>started_at</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] resolved_at</text:p><text:p>Format / Values: Date YYYY-MM-DD (required for closed statuses)</text:p><text:p>Date the exposure reached a closed state (&gt;= raised_at and &gt;= started_at); omit for open statuses.</text:p><text:p>Example: 2026-09-18</text:p></office:annotation><text:p>resolved_at</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] planned_pi</text:p><text:p>Format / Values: Dropdown FK -&gt; pi_sprints!name (or custom PI)</text:p><text:p>Planned Program Increment identifier for open items (resolved against configured period calendars).</text:p><text:p>Example: PI-2026-Q4</text:p></office:annotation><text:p>planned_pi</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] planned_sprint</text:p><text:p>Format / Values: Dropdown FK -&gt; pi_sprints!name (or custom Sprint)</text:p><text:p>Planned Sprint identifier for open items (takes precedence over planned_pi if both set).</text:p><text:p>Example: S26-4</text:p></office:annotation><text:p>planned_sprint</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] planned_date</text:p><text:p>Format / Values: Date YYYY-MM-DD</text:p><text:p>Explicit target remediation date when not relying solely on PI/sprint calendars.</text:p><text:p>Example: 2027-01-15</text:p></office:annotation><text:p>planned_date</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] ticket</text:p><text:p>Format / Values: Ticket key, URL, or :xlink:`id`</text:p><text:p>Jira/GitHub/change reference; auto-linked via doxtr-xlink or doxtr_secops_ticket_url_template.</text:p><text:p>Example: SEC-101</text:p></office:annotation><text:p>ticket</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] notes</text:p><text:p>Format / Values: Short text</text:p><text:p>Concise engineering remediation, verification, or risk-acceptance rationale.</text:p><text:p>Example: Rolled out zero-downtime nginx upgrade</text:p></office:annotation><text:p>notes</text:p></table:table-cell>
+          </table:table-row>
+        </table:table-header-rows>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_item_id" office:value-type="string"><text:p>CVE-2026-1001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_target_id" office:value-type="string"><text:p>edge-gateway</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>nginx</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_status" office:value-type="string"><text:p>upgraded</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>1.25.4</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_remediation_type" office:value-type="string"><text:p>version_upgrade</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Edge Routing</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-09-12"><text:p>2026-09-12</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-09-18"><text:p>2026-09-18</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_period"/>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_period"/>
+          <table:table-cell table:style-name="dt-even"/>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>SEC-101</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Rolled out zero-downtime nginx upgrade</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_item_id" office:value-type="string"><text:p>VENDOR-SA-2026-014</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_target_id" office:value-type="string"><text:p>auth-service</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>pingfederate</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_status" office:value-type="string"><text:p>in_progress</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>11.2.0</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_remediation_type" office:value-type="string"><text:p>version_upgrade</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Platform</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2026-10-04"><text:p>2026-10-04</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd"/>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_period" office:value-type="string"><text:p>PI-2026-Q4</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_period" office:value-type="string"><text:p>S26-4</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd"/>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>IAM-412</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Canary validated; production cutover planned</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_item_id" office:value-type="string"><text:p>RISK-2026-001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_target_id" office:value-type="string"><text:p>edge-gateway</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>openssl</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_status" office:value-type="string"><text:p>accepted</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>3.2.1</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_remediation_type" office:value-type="string"><text:p>risk_acceptance</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Edge Routing</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even"/>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-09-20"><text:p>2026-09-20</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_period"/>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_fk_period"/>
+          <table:table-cell table:style-name="dt-even"/>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>SEC-072</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Compensating short ticket lifetime approved</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_item_id" office:value-type="string"><text:p>RISK-2026-001</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_target_id" office:value-type="string"><text:p>auth-service</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>openssl</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_status" office:value-type="string"><text:p>unpatched</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>3.2.1</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_remediation_type"/>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Platform</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd"/>
+          <table:table-cell table:style-name="dt-odd"/>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_period" office:value-type="string"><text:p>PI-2027-Q1</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_fk_period" office:value-type="string"><text:p>S27-1</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2027-01-15"><text:p>2027-01-15</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>IAM-430</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Scheduled with next quarterly OS baseline</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row table:number-rows-repeated="495">
+          <table:table-cell table:content-validation-name="val_fk_item_id"/>
+          <table:table-cell table:content-validation-name="val_fk_target_id"/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_status"/>
+          <table:table-cell/>
+          <table:table-cell table:content-validation-name="val_remediation_type"/>
+          <table:table-cell/>
+          <table:table-cell table:style-name="dt-blank"/>
+          <table:table-cell table:style-name="dt-blank"/>
+          <table:table-cell table:content-validation-name="val_fk_period"/>
+          <table:table-cell table:content-validation-name="val_fk_period"/>
+          <table:table-cell table:style-name="dt-blank"/>
+          <table:table-cell/>
+          <table:table-cell/>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="pi_sprints" table:style-name="ta-vis">
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-18"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-column table:style-name="co-14"/>
+        <table:table-header-rows>
+          <table:table-row>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] section</text:p><text:p>Format / Values: Dropdown: PI | Sprint | Quarter | Release</text:p><text:p>Period calendar category matching doxtr_secops_period_calendars[&#x27;...&#x27;][&#x27;section&#x27;].</text:p><text:p>Example: PI</text:p></office:annotation><text:p>section</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] name</text:p><text:p>Format / Values: Period identifier (e.g. PI-2026-Q4, S26-4)</text:p><text:p>Period name referenced by remediations.planned_pi or remediations.planned_sprint.</text:p><text:p>Example: PI-2026-Q4</text:p></office:annotation><text:p>name</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] start</text:p><text:p>Format / Values: Date YYYY-MM-DD</text:p><text:p>Inclusive period start date used for timeline bar positioning.</text:p><text:p>Example: 2026-10-01</text:p></office:annotation><text:p>start</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] end</text:p><text:p>Format / Values: Date YYYY-MM-DD (&gt;= start)</text:p><text:p>Inclusive period end date used for timeline extents and overdue checks.</text:p><text:p>Example: 2026-12-31</text:p></office:annotation><text:p>end</text:p></table:table-cell>
+          </table:table-row>
+        </table:table-header-rows>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_section" office:value-type="string"><text:p>PI</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>PI-2026-Q4</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-10-01"><text:p>2026-10-01</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-12-31"><text:p>2026-12-31</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_section" office:value-type="string"><text:p>PI</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>PI-2027-Q1</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2027-01-01"><text:p>2027-01-01</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2027-03-31"><text:p>2027-03-31</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_section" office:value-type="string"><text:p>Sprint</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>S26-4</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-10-15"><text:p>2026-10-15</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2026-10-28"><text:p>2026-10-28</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_section" office:value-type="string"><text:p>Sprint</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>S26-5</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2026-10-29"><text:p>2026-10-29</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-odd" office:value-type="date" office:date-value="2026-11-11"><text:p>2026-11-11</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-even" table:content-validation-name="val_section" office:value-type="string"><text:p>Sprint</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>S27-1</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2027-01-04"><text:p>2027-01-04</text:p></table:table-cell>
+          <table:table-cell table:style-name="dt-even" office:value-type="date" office:date-value="2027-01-17"><text:p>2027-01-17</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row table:number-rows-repeated="194">
+          <table:table-cell table:content-validation-name="val_section"/>
+          <table:table-cell/>
+          <table:table-cell table:style-name="dt-blank"/>
+          <table:table-cell table:style-name="dt-blank"/>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="_lists" table:style-name="ta-hid">
+        <table:table-column table:number-columns-repeated="7"/>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>severity</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>item_type</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>status</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>remediation_type</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>boolean</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>environment</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>section</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>critical</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>cve</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>unpatched</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>patch</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>true</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>prod</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>PI</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>high</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>advisory</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>in_progress</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>version_upgrade</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>false</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>staging</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>Sprint</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>medium</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>bug_bounty</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>patched</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>config_mitigation</text:p></table:table-cell>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>dev</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>Quarter</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>low</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>risk</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>upgraded</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>workaround</text:p></table:table-cell>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>qa</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>Release</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>incident</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>mitigated</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>risk_acceptance</text:p></table:table-cell>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>homelab</text:p></table:table-cell>
+          <table:table-cell/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>accepted</text:p></table:table-cell>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>dmz</text:p></table:table-cell>
+          <table:table-cell/>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>not_applicable</text:p></table:table-cell>
+          <table:table-cell/>
+          <table:table-cell/>
+          <table:table-cell office:value-type="string"><text:p>edge</text:p></table:table-cell>
+          <table:table-cell/>
+        </table:table-row>
+      </table:table>
+    </office:spreadsheet>
+  </office:body>
+</office:document>

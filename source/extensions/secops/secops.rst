@@ -22,6 +22,11 @@ It answers four core operational questions from CSV directories, Excel
    Program Increment (PI), sprint, or explicit date has the team planned the
    fix, and has anything slipped past SLA or sprint end?
 
+.. tip::
+
+   New to ``doxtr_secops``? Download a documented starter workbook or CSV/TSV
+   bundle with built-in Excel/Calc dropdowns in :ref:`secops-starter-templates`.
+
 When to use each directive
 ==========================
 
