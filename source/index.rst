@@ -58,7 +58,7 @@ Confluence exporters, fail-closed RAG indexing, a project orchestration CLI
 
 .. rubric:: Quick Start
 
-Inside the ``doxtr/reactor:0.1.12`` container, use ``doxtr-cli`` (driven by
+Inside the ``doxtr/reactor:0.1.13`` container, use ``doxtr-cli`` (driven by
 :file:`doxtr.toml`) to build, verify, bundle, and serve the HTML site, dual
 light/dark PDFs, and EPUB3 editions from any Doxtr project:
 

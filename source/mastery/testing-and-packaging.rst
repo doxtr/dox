@@ -55,7 +55,7 @@ Visual Verification with ``doxamples`` & ``doxtr preview``
 The `doxtr/doxamples <https://github.com/doxtr/doxamples>`_ repository is a
 compact visual showcase exercising every Sphinx and Doxtr extension specifically
 for testing themes side by side. Run ``doxtr preview`` inside
-``doxtr/reactor:0.1.12`` against ``doxamples``:
+``doxtr/reactor:0.1.13`` against ``doxamples``:
 
 .. code-block:: bash
 
