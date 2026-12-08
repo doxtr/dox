@@ -47,6 +47,30 @@ rich aubergine violet (``#5B21B6`` / ``#772953``) across light (``#FFFFFF``) and
 dark (``#111015``) surfaces, and bundles the Ubuntu and Ubuntu Mono font
 family directly for HTML, EPUB3, and PDF outputs.
 
+Grid (Futuristic HUD Suite & Light Cycle Easter Egg)
+----------------------------------------------------
+
+`thegridcn-ui <https://github.com/educlopez/thegridcn-ui>`_-inspired theme
+set pairing bright neon orange (``#FF8300``) and cool neon cyan-blue
+(``#00D8FF``) on deep space-navy surfaces (``#060912`` / ``#0C1421``) in dark
+mode with a crisp architectural blueprint palette in light mode (``#B83D00`` /
+``#00648A`` on ``#F7F9FC`` / ``#EDF2F8``). Bundles static **Orbitron**,
+**Rajdhani**, and **Geist Mono** fonts across HTML, EPUB3, and LuaLaTeX PDF
+with sharp ``0px`` / ``0pt`` HUD corner-bracket geometry:
+
+.. code-block:: python
+
+   # Automatically applies Grid Light/Dark + Orbitron/Rajdhani/Geist Mono across Grid HTML, PDF & EPUB
+   extensions = ["doxtr_theme_grid"]
+
+The Grid HTML layout (``doxtr_html_layout_grid`` / ``doxtr_grid``) also embeds a
+playable **Light Cycle Arena** Easter egg: type ``tron`` anywhere on the website
+outside text fields to launch the game modal (and use ``Arrow`` / ``WASD`` keys
+to steer, ``Enter`` to start, and ``Esc`` to exit). Single-key ``t`` continues
+toggling light/dark mode normally without interference. Set
+``html_theme_options = {"enable_tron_easter_egg": False}`` to disable it.
+
+
 Solarized (Color & Typography Showcase)
 ---------------------------------------
 
@@ -257,10 +281,10 @@ All Doxtr HTML themes inherit ``doxtr_core`` options in ``conf.py``:
      - Optional HTML banner rendered above the header (used by user ``conf.py`` or ``doxtr test`` staging builds).
    * - ``navigation_expand``
      - ``"current"``
-     - Aubergine sidebar expansion: ``"current"``, ``"current_subtree"``, or ``"all"`` (also ``doxtr_navigation_expand``).
+     - Sidebar expansion: ``"current"``, ``"current_subtree"``, or ``"all"`` (also ``doxtr_navigation_expand``).
    * - ``header_links``
      - ``[]``
-     - Extra links injected into the Aubergine top header bar.
+     - Extra links injected into the top header bar.
    * - ``repo_url``
      - ``""``
      - Fallback repository URL used to seed the header social dropdown when ``social_links`` is unset.
