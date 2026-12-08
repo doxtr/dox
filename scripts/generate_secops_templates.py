@@ -34,7 +34,22 @@ FIXED_ZIP_DT = (2026, 12, 7, 0, 0, 0)
 # Dropdown value catalogs (stored in hidden `_lists` tab & ODF content-validations)
 LISTS: Dict[str, Tuple[str, ...]] = {
     "severity": ("critical", "high", "medium", "low"),
+    "criticality": ("critical (CR0)", "high (CR1)", "medium (CR2)", "low (CR3)"),
+    "exposure": (
+        "internet",
+        "internet;intranet",
+        "partner",
+        "partner;intranet",
+        "dmz",
+        "dmz;intranet",
+        "intranet",
+        "isolated",
+    ),
+    "environment": ("prod", "staging", "qa", "dev", "homelab"),
+    "data_classification": ("restricted", "confidential", "internal", "public"),
+    "auth_boundary": ("unauthenticated", "customer_auth", "corp_sso", "privileged"),
     "item_type": ("cve", "advisory", "bug_bounty", "risk", "incident"),
+    "exploit_maturity": ("active", "poc", "unproven", "none"),
     "status": (
         "unpatched",
         "in_progress",
@@ -51,8 +66,9 @@ LISTS: Dict[str, Tuple[str, ...]] = {
         "workaround",
         "risk_acceptance",
     ),
+    "compensating_control": ("none", "partial", "strong"),
+    "reachability": ("verified", "assumed", "unreachable"),
     "boolean": ("true", "false"),
-    "environment": ("prod", "staging", "dev", "qa", "homelab", "dmz", "edge"),
     "section": ("PI", "Sprint", "Quarter", "Release"),
 }
 
@@ -110,11 +126,21 @@ TARGET_COLUMNS: Tuple[ColumnSpec, ...] = (
     ColumnSpec(
         "environment",
         True,
-        "Dropdown: prod, staging, dev, qa, homelab, dmz, edge (or custom)",
-        "Deployment stage or zone used for :env: filters and environment breakdowns.",
+        "Dropdown: prod | staging | qa | dev | homelab (or custom org mapping)",
+        "Deployment lifecycle environment used for :env: filters and risk weighting.",
         "prod",
         15,
         dropdown_key="environment",
+        dropdown_strict="information",
+    ),
+    ColumnSpec(
+        "exposure",
+        True,
+        "Multi-value: internet, partner, dmz, intranet, isolated (or zone:component)",
+        "Network reachability zones separated by ';' (e.g. 'internet;intranet' for dual-homed bridges, or 'internet:envoy;intranet:postgres').",
+        "internet;intranet",
+        24,
+        dropdown_key="exposure",
         dropdown_strict="information",
     ),
     ColumnSpec(
@@ -127,13 +153,41 @@ TARGET_COLUMNS: Tuple[ColumnSpec, ...] = (
     ),
     ColumnSpec(
         "criticality",
+        True,
+        "Dropdown: critical (CR0) | high (CR1) | medium (CR2) | low (CR3) (or custom org mapping)",
+        "Mandatory asset tier reflecting business criticality (defaults to CR0–CR3; overridable in conf.py).",
+        "critical (CR0)",
+        18,
+        dropdown_key="criticality",
+        dropdown_strict="information",
+    ),
+    ColumnSpec(
+        "data_classification",
         False,
-        "Dropdown: critical | high | medium | low",
-        "Optional asset tier reflecting business criticality of the target.",
-        "critical",
-        14,
-        dropdown_key="severity",
+        "Dropdown: restricted | confidential | internal | public (or custom org mapping)",
+        "Optional data sensitivity tier of data processed/stored by the target.",
+        "restricted",
+        18,
+        dropdown_key="data_classification",
+        dropdown_strict="information",
+    ),
+    ColumnSpec(
+        "auth_boundary",
+        False,
+        "Dropdown: unauthenticated | customer_auth | corp_sso | privileged",
+        "Optional authentication barrier protecting the exposed interface.",
+        "unauthenticated",
+        18,
+        dropdown_key="auth_boundary",
         dropdown_strict="stop",
+    ),
+    ColumnSpec(
+        "compliance",
+        False,
+        "tag1;tag2 (e.g. PCI-DSS;ISO27001;NIS2)",
+        "Optional semicolon/comma regulatory/compliance frameworks applicable to the target.",
+        "PCI-DSS;ISO27001",
+        22,
     ),
 )
 
@@ -279,6 +333,16 @@ ITEM_COLUMNS: Tuple[ColumnSpec, ...] = (
         range_check="epss",
     ),
     ColumnSpec(
+        "exploit_maturity",
+        False,
+        "Dropdown: active | poc | unproven | none",
+        "Optional exploitation status (useful for advisories/0-days outside CISA KEV).",
+        "poc",
+        16,
+        dropdown_key="exploit_maturity",
+        dropdown_strict="stop",
+    ),
+    ColumnSpec(
         "url",
         False,
         "https://... or :xlink:`id`",
@@ -351,6 +415,26 @@ REMEDIATION_COLUMNS: Tuple[ColumnSpec, ...] = (
         "version_upgrade",
         20,
         dropdown_key="remediation_type",
+        dropdown_strict="stop",
+    ),
+    ColumnSpec(
+        "compensating_control",
+        False,
+        "Dropdown: none | partial | strong",
+        "Optional temporary protection (e.g. WAF partial mitigation or ACL/disabled feature strong dampening) reducing effective priority while open.",
+        "partial",
+        20,
+        dropdown_key="compensating_control",
+        dropdown_strict="stop",
+    ),
+    ColumnSpec(
+        "reachability",
+        False,
+        "Dropdown: verified | assumed | unreachable",
+        "Optional VEX-style reachability assessment (verified boosts priority; unreachable lowers priority).",
+        "verified",
+        15,
+        dropdown_key="reachability",
         dropdown_strict="stop",
     ),
     ColumnSpec(
@@ -473,8 +557,12 @@ TARGET_ROWS: List[List[str]] = [
         "Edge Routing",
         "Platform Engineering",
         "prod",
+        "internet;intranet",
         "nginx:1.25.3;openssl:3.2.1",
-        "critical",
+        "critical (CR0)",
+        "restricted",
+        "unauthenticated",
+        "PCI-DSS;ISO27001",
     ],
     [
         "auth-service",
@@ -482,8 +570,12 @@ TARGET_ROWS: List[List[str]] = [
         "Identity Platform",
         "Security & IAM",
         "prod",
+        "internet",
         "pingfederate:11.2.0;openssl:3.2.1",
-        "critical",
+        "critical (CR0)",
+        "restricted",
+        "customer_auth",
+        "SOC2;ISO27001",
     ],
     [
         "homelab-proxy",
@@ -491,8 +583,12 @@ TARGET_ROWS: List[List[str]] = [
         "Homelab",
         "",
         "homelab",
+        "intranet",
         "nginx:1.25.4;openssl:3.2.2",
-        "medium",
+        "medium (CR2)",
+        "internal",
+        "corp_sso",
+        "",
     ],
 ]
 
@@ -514,6 +610,7 @@ ITEM_ROWS: List[List[str]] = [
         "CWE-400",
         "false",
         "0.38",
+        "poc",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-1001",
         "perimeter;http2",
     ],
@@ -534,6 +631,7 @@ ITEM_ROWS: List[List[str]] = [
         "CWE-287",
         "true",
         "0.89",
+        "active",
         "https://advisories.example.org/VENDOR-SA-2026-014",
         "iam;kev",
     ],
@@ -554,6 +652,7 @@ ITEM_ROWS: List[List[str]] = [
         "CWE-327",
         "false",
         "",
+        "none",
         "",
         "tls;hardening",
     ],
@@ -567,6 +666,8 @@ REMEDIATION_ROWS: List[List[str]] = [
         "upgraded",
         "1.25.4",
         "version_upgrade",
+        "none",
+        "verified",
         "Edge Routing",
         "2026-09-12",
         "2026-09-18",
@@ -583,6 +684,8 @@ REMEDIATION_ROWS: List[List[str]] = [
         "in_progress",
         "11.2.0",
         "version_upgrade",
+        "partial",
+        "verified",
         "Identity Platform",
         "2026-10-04",
         "",
@@ -590,7 +693,7 @@ REMEDIATION_ROWS: List[List[str]] = [
         "S26-4",
         "",
         "IAM-412",
-        "Canary validated; production cutover planned",
+        "Canary validated; WAF rule mitigating external token abuse until cutover",
     ],
     [
         "RISK-2026-001",
@@ -599,6 +702,8 @@ REMEDIATION_ROWS: List[List[str]] = [
         "accepted",
         "3.2.1",
         "risk_acceptance",
+        "partial",
+        "assumed",
         "Edge Routing",
         "",
         "2026-09-20",
@@ -615,6 +720,8 @@ REMEDIATION_ROWS: List[List[str]] = [
         "unpatched",
         "3.2.1",
         "",
+        "none",
+        "assumed",
         "Identity Platform",
         "",
         "",
@@ -721,17 +828,9 @@ def _generate_xlsx(out_path: Path) -> None:
 
     # Create hidden _lists sheet first so formulas reference exact coordinates
     lists_ws = wb.create_sheet("_lists")
-    list_order = [
-        ("severity", "A", LISTS["severity"]),
-        ("item_type", "B", LISTS["item_type"]),
-        ("status", "C", LISTS["status"]),
-        ("remediation_type", "D", LISTS["remediation_type"]),
-        ("boolean", "E", LISTS["boolean"]),
-        ("environment", "F", LISTS["environment"]),
-        ("section", "G", LISTS["section"]),
-    ]
     list_ranges: Dict[str, str] = {}
-    for key, col_letter, values in list_order:
+    for col_idx, (key, values) in enumerate(LISTS.items(), start=1):
+        col_letter = get_column_letter(col_idx)
         lists_ws[f"{col_letter}1"] = key
         for idx, val in enumerate(values, start=2):
             lists_ws[f"{col_letter}{idx}"] = val
@@ -974,7 +1073,8 @@ def _generate_xlsx(out_path: Path) -> None:
 
     row += 1
     # Complete field reference table
-    readme_ws[f"A{row}"] = "3. Complete Column & Validation Reference (all 43 columns)"
+    total_cols = sum(len(cols) for _sn, _req, _desc, cols, _rows, _mr in SHEET_CATALOG)
+    readme_ws[f"A{row}"] = f"3. Complete Column & Validation Reference (all {total_cols} columns)"
     readme_ws[f"A{row}"].font = font_section
     readme_ws[f"A{row}"].fill = fill_section
     readme_ws.merge_cells(f"A{row}:E{row}")
@@ -1026,19 +1126,33 @@ def _odf_validation_defs() -> str:
         joined = ";".join(f"&quot;{_xml_esc(v)}&quot;" for v in vals)
         return f"of:cell-content-is-in-list({joined})"
 
+    item_col_letters = {
+        col.name: get_column_letter(idx)
+        for idx, col in enumerate(ITEM_COLUMNS, start=1)
+    }
+    cvss_ltr = item_col_letters["cvss_score"]
+    epss_ltr = item_col_letters["epss"]
+
     defs: List[Tuple[str, str, str, str, str, str]] = [
-        ("val_severity", "critical", list_cond(LISTS["severity"]), "stop", "Severity / Criticality", "Choose critical, high, medium, or low."),
+        ("val_severity", "critical", list_cond(LISTS["severity"]), "stop", "Finding Severity", "Choose critical, high, medium, or low."),
+        ("val_criticality", "critical (CR0)", list_cond(LISTS["criticality"]), "information", "Asset Criticality", "Choose critical (CR0), high (CR1), medium (CR2), or low (CR3) (or custom org mapping)."),
+        ("val_exposure", "internet", list_cond(LISTS["exposure"]), "information", "Network Exposure", "Choose internet, partner, dmz, intranet, isolated, or ';' combinations (e.g. internet;intranet or internet:envoy;intranet:postgres)."),
+        ("val_environment", "prod", list_cond(LISTS["environment"]), "information", "Environment", "Choose prod, staging, qa, dev, or homelab (or custom org mapping)."),
+        ("val_data_classification", "restricted", list_cond(LISTS["data_classification"]), "information", "Data Classification", "Choose restricted, confidential, internal, or public (or custom org mapping)."),
+        ("val_auth_boundary", "unauthenticated", list_cond(LISTS["auth_boundary"]), "stop", "Auth Boundary", "Choose unauthenticated, customer_auth, corp_sso, or privileged."),
         ("val_item_type", "cve", list_cond(LISTS["item_type"]), "stop", "Finding Type", "Choose cve, advisory, bug_bounty, risk, or incident."),
+        ("val_exploit_maturity", "poc", list_cond(LISTS["exploit_maturity"]), "stop", "Exploit Maturity", "Choose active, poc, unproven, or none."),
         ("val_status", "unpatched", list_cond(LISTS["status"]), "stop", "Remediation Status", "Open: unpatched, in_progress; Closed: patched, upgraded, mitigated, accepted, not_applicable."),
         ("val_remediation_type", "patch", list_cond(LISTS["remediation_type"]), "stop", "Remediation Type", "Choose patch, version_upgrade, config_mitigation, workaround, or risk_acceptance."),
+        ("val_compensating_control", "none", list_cond(LISTS["compensating_control"]), "stop", "Compensating Control", "Choose none, partial (WAF/rate limit), or strong (ACL/disabled feature)."),
+        ("val_reachability", "assumed", list_cond(LISTS["reachability"]), "stop", "Reachability", "Choose verified, assumed, or unreachable."),
         ("val_boolean", "false", list_cond(LISTS["boolean"]), "stop", "KEV Flag", "Choose true or false."),
-        ("val_environment", "prod", list_cond(LISTS["environment"]), "information", "Environment", "Choose prod, staging, dev, qa, homelab, dmz, or edge (or enter custom)."),
         ("val_section", "PI", list_cond(LISTS["section"]), "information", "Calendar Section", "Choose PI, Sprint, Quarter, or Release."),
         ("val_fk_item_id", "$items.$A$2", "of:cell-content-is-in-list([$items.$A$2:.$A$500])", "warning", "item_id", "Select an existing item_id from the items sheet."),
         ("val_fk_target_id", "$targets.$A$2", "of:cell-content-is-in-list([$targets.$A$2:.$A$500])", "warning", "target_id", "Select an existing target_id from the targets sheet."),
         ("val_fk_period", "$pi_sprints.$B$2", "of:cell-content-is-in-list([$pi_sprints.$B$2:.$B$200])", "information", "Planned Period", "Select a PI/Sprint name from pi_sprints (or enter custom period)."),
-        ("val_cvss", "$items.$L$2", "of:cell-content-is-between(0;10)", "stop", "CVSS Score", "Enter a decimal score between 0 and 10."),
-        ("val_epss", "$items.$P$2", "of:cell-content-is-between(0;1)", "warning", "EPSS Score", "Enter an EPSS probability between 0 and 1."),
+        ("val_cvss", f"$items.${cvss_ltr}$2", "of:cell-content-is-between(0;10)", "stop", "CVSS Score", "Enter a decimal score between 0 and 10."),
+        ("val_epss", f"$items.${epss_ltr}$2", "of:cell-content-is-between(0;1)", "warning", "EPSS Score", "Enter an EPSS probability between 0 and 1."),
     ]
     out = ["      <table:content-validations>"]
     for name, _base, cond, msg_type, title, body in defs:
@@ -1062,26 +1176,8 @@ def _odf_validation_defs() -> str:
 
 def _col_validation_name(col: ColumnSpec) -> Optional[str]:
     if col.dropdown_key:
-        if col.dropdown_key == "severity":
-            return "val_severity"
-        if col.dropdown_key == "item_type":
-            return "val_item_type"
-        if col.dropdown_key == "status":
-            return "val_status"
-        if col.dropdown_key == "remediation_type":
-            return "val_remediation_type"
-        if col.dropdown_key == "boolean":
-            return "val_boolean"
-        if col.dropdown_key == "environment":
-            return "val_environment"
-        if col.dropdown_key == "section":
-            return "val_section"
-        if col.dropdown_key == "fk_item_id":
-            return "val_fk_item_id"
-        if col.dropdown_key == "fk_target_id":
-            return "val_fk_target_id"
-        if col.dropdown_key == "fk_period":
-            return "val_fk_period"
+        if col.dropdown_key in LISTS or col.dropdown_key in ("fk_item_id", "fk_target_id", "fk_period"):
+            return f"val_{col.dropdown_key}"
     if col.range_check == "cvss":
         return "val_cvss"
     if col.range_check == "epss":
@@ -1220,7 +1316,8 @@ def _odf_automatic_styles_and_tables() -> Tuple[str, str]:
     for s_name, s_req, s_desc, _cols, _rows, _mr in SHEET_CATALOG:
         readme_row([(s_name, "ce-bold"), (s_req, "ce-odd"), (s_desc, "ce-odd"), ("", "ce-odd"), ("", "ce-odd")])
     readme_row([("", "ce-odd")] * 5)
-    readme_row([("2. Column & Dropdown Reference (all 43 columns)", "sec")] + [("", "sec")] * 4)
+    total_cols = sum(len(cols) for _sn, _req, _desc, cols, _rows, _mr in SHEET_CATALOG)
+    readme_row([(f"2. Column & Dropdown Reference (all {total_cols} columns)", "sec")] + [("", "sec")] * 4)
     readme_row([("Sheet", "hdr-req"), ("Column", "hdr-req"), ("Required", "hdr-req"), ("Allowed Values / Format", "hdr-req"), ("Purpose & Example", "hdr-req")])
     for idx_s, (s_name, _req, _desc, cols, _rows, _mr) in enumerate(SHEET_CATALOG):
         for r_i, col in enumerate(cols):

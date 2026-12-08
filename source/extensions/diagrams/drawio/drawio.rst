@@ -117,3 +117,19 @@ pages and layers inside multi-tab :file:`.drawio` files:
 - ``:layer-selection:`` — comma-separated 0-based layer indices to export
 - ``:format:`` — per-directive override (``svg``, ``png``, ``jpg``, or ``pdf``)
 - ``:export-scale:`` / ``:export-width:`` / ``:export-height:`` / ``:transparency:``
+
+Confluence Export
+-----------------
+
+When building for ``confluence`` or ``singleconfluence``, ``doxtr-drawio``
+coordinates with ``doxtr-theme-core`` capability detection:
+
+- **``drawio_confluence_mode``** (default ``"auto"``): When a Confluence draw.io
+  plugin is detected (or configured via ``doxtr_confluence_plugins["drawio"]``
+  or ``drawio_confluence_macro``), attaches the original :file:`.drawio` XML
+  source file directly to the Confluence page alongside a native
+  ``<ac:structured-macro ac:name="drawio">`` macro instead of flattening it into
+  an image. Without the plugin, falls back cleanly to standalone ``svg`` (when
+  supported) or ``png``.
+- **``drawio_confluence_macro``** (default ``None``): Explicit macro name override
+  when exporting raw ``.drawio`` attachments.

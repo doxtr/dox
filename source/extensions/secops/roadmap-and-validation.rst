@@ -82,7 +82,11 @@ directive, or list specific codes in ``doxtr_secops_fail_on`` to fail CI builds:
      - A ``remediations`` row references an unknown ``item_id`` or ``target_id``.
    * - ``duplicate_remediation_key``
      - More than one row in ``remediations`` shares ``(item_id, target_id[, component])``; warns and keeps the last row.
-   * - ``invalid_item_type``, ``invalid_severity``, ``invalid_status``, ``invalid_remediation_type``
+   * - ``missing_target_team``, ``missing_target_environment``, ``missing_target_exposure``, ``missing_target_criticality``
+     - A target row is missing a required ``team``, ``environment``, ``exposure``, or ``criticality`` value.
+   * - ``invalid_exposure``, ``invalid_environment``, ``invalid_criticality``, ``invalid_data_classification``, ``invalid_auth_boundary``
+     - Unrecognized zone or classification token on ``targets`` (validated against active ``doxtr_secops_*_map`` settings).
+   * - ``invalid_item_type``, ``invalid_severity``, ``invalid_exploit_maturity``, ``invalid_status``, ``invalid_remediation_type``, ``invalid_compensating_control``, ``invalid_reachability``
      - Unrecognized enum value in ``items`` or ``remediations``.
    * - ``invalid_date``, ``invalid_cvss_score``, ``invalid_epss``, ``invalid_cve_id``
      - Malformed ``YYYY-MM-DD`` date, out-of-range CVSS/EPSS, or malformed ``CVE-YYYY-NNNN`` ID.

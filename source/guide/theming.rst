@@ -263,7 +263,10 @@ All Doxtr HTML themes inherit ``doxtr_core`` options in ``conf.py``:
      - Extra links injected into the Aubergine top header bar.
    * - ``repo_url``
      - ``""``
-     - Source repository link displayed in the top header.
+     - Fallback repository URL used to seed the header social dropdown when ``social_links`` is unset.
+   * - ``social_links``
+     - ``[]``
+     - Configurable list of ``{"name": ..., "url": ..., "icon": ...}`` entries rendered as a compact header network dropdown with service icons.
    * - ``show_full_width_toggle``
      - ``True``
      - Show the content full-width toggle button in the header.
@@ -273,12 +276,12 @@ All Doxtr HTML themes inherit ``doxtr_core`` options in ``conf.py``:
    * - ``logo_light`` / ``logo_dark``
      - ``""``
      - Explicit light/dark brand logos (takes precedence over ``html_logo``).
-   * - ``color_scheme_toggle``
-     - ``True``
-     - Enable the live light/dark switcher (``◐``) with zero-FOUC persistence.
+   * - ``color_scheme_toggle`` / ``color_scheme_shortcut``
+     - ``True`` / ``"t"``
+     - Enable the live light/dark switcher (``◐``) and single-key toggle shortcut (``t`` by default) with zero-FOUC persistence.
    * - ``show_search_button`` / ``search_shortcut``
      - ``True`` / ``"/"``
-     - Enable the Atlas smart search modal trigger and keyboard shortcut.
+     - Enable the Atlas smart search modal trigger and keyboard shortcut (``/`` opens smart search; ``Cmd+/`` or ``Ctrl+/`` opens global XLink search when enabled).
 
 ``doxtr-html-layout-atlas`` also adds image lightbox zoom
 (``doxtr-lightbox.js``), automatic WCAG-checked ``sphinx-needs`` card styling
@@ -317,6 +320,26 @@ EPUB3 Options (``conf.py``)
   inline bracketed URL suffixes, emits Apple Books
   ``ibooks-dark-theme-use-custom-text-color`` support, and swaps ``_dark``
   sibling diagrams cleanly without bundling JavaScript.
+
+Confluence Plugin & SVG Export Options (``conf.py``)
+----------------------------------------------------
+
+When building with ``sphinxcontrib.confluencebuilder``, ``doxtr-theme-core``
+discovers target instance capabilities and coordinates plugin-aware source and
+SVG exports across ``doxtr-roadmap``, ``doxtr-drawio``, ``doxtr-d2``,
+``doxtr-secops``, and ``doxtr-doto``:
+
+- **``doxtr_confluence_detect_plugins``** (default ``True``): When publishing
+  against a live Confluence instance, probes UPM (``/rest/plugins/1.0/``) with a
+  CQL macro fallback to detect installed PlantUML, Draw.io, D2, or Mermaid
+  plugins so extensions can upload editable macro source instead of static PNGs.
+- **``doxtr_confluence_plugins``** (default ``{}``): Explicit offline/build-time
+  override mapping extension keys to Confluence macro names (for example
+  ``{"plantuml": "plantuml", "drawio": "drawio"}``).
+- **``doxtr_confluence_svg``** (default ``"auto"``): Controls standalone SVG
+  attachment export (``"auto"`` uses Server/DC v1 SVG support when permitted by
+  the builder; set ``True`` to force SVG export or ``False`` to fall back to
+  raster PNGs / Storage XHTML tables).
 
 Using Custom ``-user`` Layouts
 ==============================

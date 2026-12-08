@@ -97,6 +97,12 @@ Task options
    * - ``:updated:``
      - Last-updated date
      - ``YYYY-MM-DD``
+   * - ``:render-mode:``
+     - Override ``doto_render_mode`` for this task in HTML/EPUB
+     - ``svg``, ``classic``
+   * - ``:latex-layout:``
+     - Override ``doto_latex_layout`` for this task in PDF output
+     - ``default``, ``compact``, ``classic``
 
 One task per priority
 =====================

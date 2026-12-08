@@ -41,10 +41,13 @@ representative configuration:
     doto_archive_after_days = 0
     doto_archive_statuses = ["done"]
 
-    # Theming (default | minimal)
+    # Rendering & Theming (default | minimal; svg | classic)
+    doto_render_mode = "svg"
     doto_html_theme = "default"
     doto_latex_theme = "default"
+    doto_latex_layout = "default"   # default | compact | classic
     doto_epub_theme = "default"
+    doto_confluence_format = "auto" # auto | panel | svg
     doto_html_css_files = []
     doto_latex_preamble = ""
 
@@ -126,12 +129,21 @@ Options
    * - ``doto_html_theme``
      - ``default``
      - HTML theme: ``default`` or ``minimal``
+   * - ``doto_render_mode``
+     - ``svg``
+     - HTML/EPUB task card renderer: ``svg`` (vector cards) or ``classic``
    * - ``doto_latex_theme``
      - ``default``
      - LaTeX theme: ``default`` or ``minimal``
+   * - ``doto_latex_layout``
+     - ``default``
+     - LaTeX TikZ card layout: ``default``, ``compact``, or ``classic``
    * - ``doto_epub_theme``
      - ``default``
      - epub theme: ``default`` or ``minimal``
+   * - ``doto_confluence_format``
+     - ``auto``
+     - Confluence card/chart format: ``auto`` (native panel/table or SVG when ``doxtr_confluence_svg`` enables SVG), ``panel``, or ``svg``
    * - ``doto_html_css_files``
      - ``[]``
      - Extra HTML CSS files
@@ -160,7 +172,9 @@ Confluence Builder Support
 ``doxtr_doto`` includes a ``DotoConfluenceTransform`` that converts all five
 task elements (``.. doto::``, ``.. doto-list::``, ``.. doto-summary::``,
 charts, and ``:doto:`` inline roles) cleanly into native Confluence Storage
-panels, tables, task lists, and links when building with
+panels, tables, task lists, and links—or standalone SVG task cards and summary
+charts when ``doto_confluence_format = "svg"`` (or ``"auto"`` with
+``doxtr_confluence_svg = True``)—when building with
 ``sphinxcontrib.confluencebuilder`` (``confluence`` / ``singleconfluence``):
 
 .. code-block:: console

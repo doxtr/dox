@@ -59,7 +59,22 @@ Directive options
      - Filter by open/closed bucket or exact status (supports ``!negation``).
    * - ``:team:``, ``:department:``, ``:env:``
      - comma-separated values
-     - Filter by owning team, department, or environment (supports ``!negation``).
+     - Filter by owning team, department, or environment (supports taxonomy aliases and ``!negation``).
+   * - ``:exposure:``
+     - ``internet``, ``partner``, ``dmz``, ``intranet``, ``isolated``
+     - Multi-angle network exposure filter (e.g. ``internet``, ``internet,!intranet``; supports aliases and ``!negation``).
+   * - ``:internet-facing:``, ``:bridge:``
+     - ``true``/``only`` | ``false``/``exclude``
+     - Boolean filters for internet-reachable targets and dual-homed external/internal bridge targets.
+   * - ``:criticality:``, ``:priority:``
+     - e.g. ``CR0,CR1`` / ``P0,P1``
+     - Filter by target criticality or computed SSVC/P0–P3 priority (accepts canonical keys, display labels, or custom org aliases).
+   * - ``:data-classification:``, ``:auth-boundary:``, ``:compliance:``
+     - comma-separated tokens
+     - Filter by data sensitivity, auth barrier, or compliance framework (supports ``!negation``).
+   * - ``:exploit-maturity:``, ``:compensating-control:``, ``:reachability:``
+     - comma-separated tokens
+     - Filter by exploit status (``active``, ``poc``), temporary controls (``partial``, ``strong``), or VEX reachability.
    * - ``:component:``, ``:target:``
      - comma-separated values
      - Filter by component name or ``target_id``/``target_name``.
@@ -76,14 +91,14 @@ Directive options
      - restricted Python expression
      - Sandboxed AST filter via ``doxtr-data-core`` (e.g. ``cvss_score >= 8.0 and state == 'open'``).
    * - ``:group-by:``
-     - ``none``, ``team``, ``department``, ``target``, ``item``, ``severity``, ``pi``, ``env``, ``type``
+     - ``none``, ``team``, ``department``, ``priority``, ``exposure``, ``internet-facing``, ``criticality``, ``data-classification``, ``target``, ``item``, ``severity``, ``pi``, ``env``, ``type``
      - Group tables, summary metrics, or timeline sections (defaults to ``team`` for summary, ``none`` for table).
    * - ``:sort:``
      - comma-separated fields
-     - Prefix ``-`` or suffix ``:desc`` for descending (e.g. ``-cvss,raised_at``).
+     - Prefix ``-`` or suffix ``:desc`` for descending (e.g. ``-priority,-score,raised_at``; supports ``priority``, ``score``, ``internet-facing``, ``exposure``, ``criticality``, ``severity``, ``cvss``, ``epss``, ``kev``, ``age``). Default sorts open findings by ``priority_score`` descending and elevates internet-facing targets.
    * - ``:columns:``
      - comma-separated column names
-     - Customize visible columns (``Item``, ``Title``, ``Type``, ``Severity``, ``Target``, ``Target ID``, ``Team``, ``Department``, ``Env``, ``Component``, ``State``, ``Status``, ``Raised``, ``Started``, ``Resolved``, ``TTF (d)``, ``Active (d)``, ``Age (d)``, ``Planned / Due``, ``Planned PI``, ``Planned Sprint``, ``Due Date``, ``Ticket``, ``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``CWE``, ``Reported By``, ``Current Ver``, ``Fixed Ver``, ``Notes``).
+     - Customize visible columns (``Item``, ``Priority``, ``Score``, ``Priority Drivers``, ``Title``, ``Type``, ``Severity``, ``Target``, ``Target ID``, ``Exposure``, ``Internet``, ``Criticality``, ``Team``, ``Department``, ``Env``, ``Data Class``, ``Auth``, ``Compliance``, ``Component``, ``State``, ``Status``, ``Raised``, ``Started``, ``Resolved``, ``TTF (d)``, ``Active (d)``, ``Age (d)``, ``Planned / Due``, ``Planned PI``, ``Planned Sprint``, ``Due Date``, ``Ticket``, ``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``Exploit``, ``Control``, ``Reachability``, ``CWE``, ``Reported By``, ``Current Ver``, ``Fixed Ver``, ``Notes``).
    * - ``:caption:``, ``:class:``
      - string / CSS classes
      - Docutils table/figure caption and custom CSS classes.
@@ -146,9 +161,18 @@ Directive options
    * - ``doxtr_secops_query_functions``
      - ``{}``
      - Additional safe callables exposed to ``:query:``.
+   * - ``doxtr_secops_criticality_map``, ``_environment_map``, ``_data_classification_map``, ``_priority_map``
+     - ``{}``
+     - Organization classification overrides (string shorthand like ``{"critical": "C0"}`` or structured dicts with ``label``, ``aliases``, ``weight``, ``rank``, ``min_score``).
+   * - ``doxtr_secops_priority_weights``
+     - ``{}``
+     - Deep-merged overrides for priority scoring factor weights.
    * - ``doxtr_secops_autoload_theme_core``, ``doxtr_secops_use_theme_core``
      - ``True`` / ``"auto"``
      - Automatic light/dark ``doxtr-theme-core`` integration across HTML, PDF, and EPUB3.
+   * - ``doxtr_secops_confluence_svg``
+     - ``"auto"``
+     - Export standalone SVG summary charts and remediation timelines alongside Storage XHTML tables in Confluence builds (``"auto"`` follows ``doxtr_confluence_svg``; set ``False`` for pure tables).
 
 Builder support matrix
 ======================
@@ -166,4 +190,4 @@ Builder support matrix
    * - **EPUB3**
      - Strict XML-valid static XHTML5 tables, adaptive CSS-variable or forced-mode inline SVGs, zero JavaScript, and dual light/dark PlantUML SVGs in ``auto`` mode.
    * - **Confluence**
-     - Clean Storage XHTML tables for findings, summaries, and schedule tables, with downgraded ``xlink_reference`` nodes.
+     - Clean Storage XHTML tables for findings, summaries, and schedule tables alongside standalone SVG summary charts and timeline attachments (plus PlantUML macro/SVG support via ``doxtr-roadmap``) and downgraded ``xlink_reference`` nodes.

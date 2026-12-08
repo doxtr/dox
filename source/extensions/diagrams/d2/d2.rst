@@ -444,6 +444,12 @@ changed.
    * - ``d2_strict``
      - ``False``
      - When ``True``, a d2 failure raises instead of warn+skip.
+   * - ``d2_confluence_mode``
+     - ``"auto"``
+     - Confluence export mode: ``"auto"`` (native D2 macro if plugin detected/configured, else standalone SVG when supported or PNG fallback), ``"macro"``, ``"svg"``, or ``"png"``.
+   * - ``d2_confluence_macro``
+     - ``None``
+     - Explicit Confluence macro name override for native D2 macro export.
 
 Config values set project-wide defaults; the examples below pair a
 :file:`conf.py` snippet with a diagram showing the equivalent effect.
@@ -547,8 +553,8 @@ Each builder gets a sensible default; override any of them via
      - ``svg``
    * - ``latex``
      - ``pdf``
-   * - ``confluence`` (experimental)
-     - ``png``
+   * - ``confluence`` / ``singleconfluence``
+     - native macro (when configured), standalone ``svg`` (when supported), or ``png``
    * - (any other)
      - ``d2_default_format`` (``svg``)
 

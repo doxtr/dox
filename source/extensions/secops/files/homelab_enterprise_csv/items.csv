@@ -1,7 +1,7 @@
-item_id,item_type,title,severity,affected_components,affected_versions,fixed_version,raised_at,due_date,owner_team,cve_ids,cvss_score,kev,epss
-CVE-2024-7347,cve,nginx mp4 module over-read,high,nginx,<1.25.4,1.25.4,2026-09-10,2026-10-10,Edge Routing,CVE-2024-7347,7.5,false,0.38
-PING-SA-2026-014,advisory,PingFederate token validation bypass,critical,pingfederate,<11.2.1,11.2.1,2026-10-01,2026-10-31,Identity Platform,CVE-2026-1001,9.8,true,0.89
-CVE-2022-22965,cve,Spring4Shell RCE,critical,spring-framework,>=5.3.0,<5.3.18 || ==5.3.18,5.3.20,2026-09-20,2026-10-05,FinTech,CVE-2022-22965,9.8,true,0.94
-BB-108,bug_bounty,Customer Gateway header smuggling,medium,nginx,<1.26.0,,2026-10-03,2026-11-15,Edge Routing,,6.4,false,
-RISK-024,risk,Weak TLS session ticket rotation,low,openssl,<3.2.2,,2026-08-15,2026-12-31,Security & IAM,,3.7,false,
-INC-009,incident,Exposed staging metrics endpoint,high,,,,2026-10-08,2026-10-15,FinTech,,7.2,false,
+item_id,item_type,title,severity,affected_components,affected_versions,fixed_version,raised_at,due_date,owner_team,cve_ids,cvss_score,cvss_vector,kev,epss,exploit_maturity
+CVE-2024-7347,cve,nginx mp4 module over-read,high,nginx,<1.25.4,1.25.4,2026-09-10,2026-10-10,Edge Routing,CVE-2024-7347,7.5,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H,false,0.38,poc
+PING-SA-2026-014,advisory,PingFederate token validation bypass,critical,pingfederate,<11.2.1,11.2.1,2026-10-01,2026-10-31,Identity Platform,CVE-2026-1001,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,true,0.89,active
+CVE-2022-22965,cve,Spring4Shell RCE,critical,spring-framework,">=5.3.0,<5.3.18 || ==5.3.18",5.3.20,2026-09-20,2026-10-05,FinTech,CVE-2022-22965,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,true,0.94,active
+BB-108,bug_bounty,Customer Gateway header smuggling,medium,nginx,<1.26.0,,2026-10-03,2026-11-15,Edge Routing,,6.4,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N,false,,poc
+RISK-024,risk,Weak TLS session ticket rotation,low,openssl,<3.2.2,,2026-08-15,2026-12-31,Security & IAM,,3.7,,false,,none
+INC-009,incident,Exposed staging metrics endpoint,high,,,,2026-10-08,2026-10-15,FinTech,,7.2,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N,false,,active

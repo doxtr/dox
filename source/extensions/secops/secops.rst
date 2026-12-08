@@ -75,6 +75,7 @@ days), including :secops:`CVE-2024-7347` and :secops:`PING-SA-2026-014`.
 
    getting-started
    data-model-and-inputs
+   prioritization-and-classifications
    views-and-filtering
    roadmap-and-validation
    reference

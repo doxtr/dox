@@ -109,6 +109,9 @@ The following table summarises every option accepted by the ``.. roadmap::`` dir
    * - ``:name:``
      - text
      - Cross-reference target for the figure (use with ``:numref:`` or ``:ref:``).  Attach only to a figure that has a caption or align.
+   * - ``:confluence-format:``
+     - ``auto`` | ``macro`` | ``svg`` | ``png``
+     - Per-directive override of ``doxtr_roadmap_confluence_format`` controlling Confluence PlantUML source macro vs standalone SVG or PNG attachment export.
 
 
 Configuration reference
@@ -195,3 +198,9 @@ The following table summarises the ``doxtr_roadmap_*`` config values alongside s
    * - ``doxtr_roadmap_figure_caption``
      - ``None``
      - Optional default caption text used when ``doxtr_roadmap_figure = True`` and no per-directive ``:caption:`` is given.  ``None`` (default) falls back to the chart title.  Caption precedence: explicit ``:caption:`` option → ``doxtr_roadmap_figure_caption`` (if non-empty) → chart title.
+   * - ``doxtr_roadmap_confluence_format``
+     - ``"auto"``
+     - Confluence export mode: ``"auto"`` (uses native PlantUML source macro when ``doxtr-theme-core`` detects/configures a PlantUML plugin, else SVG when supported or PNG fallback), ``"macro"``, ``"svg"``, or ``"png"``.
+   * - ``doxtr_roadmap_confluence_plantuml_macro``
+     - ``None``
+     - Explicit Confluence macro name override (for example ``"plantuml"`` or ``"plantumlcloud"``); defaults to ``doxtr_confluence_plugins["plantuml"]`` / auto-detection.

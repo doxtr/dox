@@ -108,7 +108,7 @@ Live OpenDocument (``.ods``) source example
 .. secops-table:: Homelab Findings (OpenDocument Workbook)
    :source: files/secops_tracker.ods
    :team: Homelab
-   :columns: Item,Severity,Target,Component,State,Status,Planned / Due
+   :columns: Item,Priority,Severity,Target,Exposure,Component,State,Status,Planned / Due
    :today: 2026-10-20
 
 Table schemas
@@ -141,13 +141,25 @@ owned by engineering or homelab teams.
      - Parent business unit or department for enterprise rollups.
    * - ``environment``
      - Yes
-     - Deployment stage/zone (e.g. ``prod``, ``staging``, ``dev``, ``homelab``).
+     - Deployment lifecycle stage (``prod``, ``staging``, ``qa``, ``dev``, ``homelab``; customizable via ``doxtr_secops_environment_map``).
+   * - ``exposure``
+     - Yes
+     - Multi-angle network reachability zones (``internet``, ``partner``, ``dmz``, ``intranet``, ``isolated``), semicolon/comma-separated (e.g. ``internet;intranet`` for bridges or ``internet:nginx;intranet:openssl`` for component-scoped zones).
    * - ``components``
      - Yes
      - Semicolon- or comma-separated upstream packages and versions (e.g. ``nginx:1.25.3;openssl:3.2.1`` or ``pingfederate:11.2.0``).
    * - ``criticality``
+     - Yes
+     - Mandatory business criticality tier: defaults to ``critical (CR0)``, ``high (CR1)``, ``medium (CR2)``, ``low (CR3)`` (also accepts ``CR0``–``CR3`` or ``critical``–``low``; customizable via ``doxtr_secops_criticality_map``).
+   * - ``data_classification``
      - No
-     - Target tier: ``critical``, ``high``, ``medium``, ``low``.
+     - Data sensitivity tier: ``restricted`` (``DC0``), ``confidential`` (``DC1``), ``internal`` (``DC2``), ``public`` (``DC3``); customizable via ``doxtr_secops_data_classification_map``.
+   * - ``auth_boundary``
+     - No
+     - Authentication barrier: ``unauthenticated``, ``customer_auth``, ``corp_sso``, ``privileged``.
+   * - ``compliance``
+     - No
+     - Semicolon- or comma-separated regulatory frameworks (e.g. ``PCI-DSS;ISO27001;NIS2``).
 
 ``items`` table (CVEs, advisories, bug bounties, risks, incidents)
 ------------------------------------------------------------------
@@ -204,6 +216,9 @@ optional CVE enrichment fields attached to vendor advisories or incidents.
    * - ``kev``, ``epss``
      - No
      - CISA KEV boolean (``true``/``false``) and EPSS probability (``0.89`` or ``89%``).
+   * - ``exploit_maturity``
+     - No
+     - Optional exploit status (``active``, ``poc``, ``unproven``, ``none``) for findings not yet in CISA KEV.
    * - ``url``, ``tags``
      - No
      - Advisory link (URL or ``:xlink:`id```) and semicolon/comma tags.
@@ -238,6 +253,12 @@ Teams update at most one row per ``(item_id, target_id[, component])`` key.
    * - ``remediation_type``
      - No
      - ``patch``, ``version_upgrade``, ``config_mitigation``, ``workaround``, ``risk_acceptance``.
+   * - ``compensating_control``
+     - No
+     - Temporary risk dampening while open: ``none``, ``partial`` (WAF/rate limit), ``strong`` (ACL/feature disabled).
+   * - ``reachability``
+     - No
+     - VEX-style exploitability check: ``verified``, ``assumed``, ``unreachable``.
    * - ``reported_by``
      - No
      - Engineer or team submitting the update.

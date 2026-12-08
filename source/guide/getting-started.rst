@@ -39,7 +39,7 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
    (``sphinxcontrib-confluencebuilder``), or fail-closed dual-store ChromaDB RAG
    indices (``doxtr-rag``), and orchestrate release/test/preview/serve pipelines
    with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
-4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.13``): Pre-packages Python,
+4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.14``): Pre-packages Python,
    Sphinx 9, full TeX Live with LuaLaTeX, Ubuntu/Lato/Spectral/IBM Plex fonts,
    PlantUML, D2, Draw.io + Xvfb, Hugo, Pandoc, Chromium, and Node.js in a single
    reproducible image.
@@ -47,12 +47,12 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
 Installation & Container Workflow
 =================================
 
-Run builds directly inside the ``doxtr/reactor:0.1.13`` container or locally in
+Run builds directly inside the ``doxtr/reactor:0.1.14`` container or locally in
 a Python virtual environment:
 
 .. code-block:: bash
 
-   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.13'
+   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.14'
    pip install doxtr-theme-aubergine doxtr-html-layout-atlas \
        doxtr-pdf-layout-atlas doxtr-epub-layout-atlas doxtr-cli
 
@@ -112,9 +112,10 @@ You can also target a single PDF, EPUB, or Sphinx builder during fast iteration:
    :title: Visual Verification Tip
    :tone: info
 
-   Toggle the HTML header theme button (``◐``) to inspect light and dark mode
-   live in any browser, or press ``/`` (or ``Ctrl+K``) to open the smart search
-   modal.
+   Press ``t`` (or click the ``◐`` header button) to toggle light and dark mode
+   live in any browser, press ``/`` (or ``Ctrl+K`` / ``Cmd+K``) to open the
+   smart search modal, and press ``Cmd+/`` (or ``Ctrl+/``) from any page to open
+   the site-wide XLink bookmark search.
 
 Smart Search Engine (Atlas)
 ===========================
@@ -122,7 +123,7 @@ Smart Search Engine (Atlas)
 ``doxtr-html-layout-atlas`` compiles a build-time positional inverted index
 (``_static/doxtr-search-index.json`` and ``_static/doxtr-search-index.js``) and
 ships a zero-dependency client engine that supports German/diacritic orthography
-folding and DevonTHINK-inspired operators.
+folding and rich proximity & boolean query operators.
 
 Diacritic & Orthography Folding
 -------------------------------
@@ -139,7 +140,7 @@ Matches seamlessly whether you search for ``konig``, ``koenig``, ``König``,
 Proximity & Boolean Operators
 -----------------------------
 
-Use DevonTHINK-style proximity operators (``NEAR/n``, ``NEAR``, ``BEFORE/n``,
+Use proximity operators (``NEAR/n``, ``NEAR``, ``BEFORE/n``,
 ``AFTER/n``) alongside boolean combinators, wildcards (``*``, ``?``), exact
 phrases (``"..."``), and field prefixes (``title:``, ``heading:``, ``body:``).
 

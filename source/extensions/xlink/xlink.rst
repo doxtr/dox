@@ -55,12 +55,13 @@ Which will render to :xlink:`Link Text Override <rstPrimer>`.
 Listing xlinks
 ==============
 
-xlinks can also be listed in your documentation using the ``xlink-list`` directive. This directive allows you to generate a list of links based on the tags specified in the xlink entries. For example, if you want to generate a list of all links that are saved in the `fundamentals.xlink` file, you can use the following directive:
+xlinks can also be listed in your documentation using the ``xlink-list`` directive. This directive allows you to generate a list of links based on the tags specified in the xlink entries. If you want to generate a list of all links that are saved in the
+`fundamentals.xlink` file, you can use the following directive:
 
 .. code:: rst
 
    .. xlink-list::
-      :file: fundamentals.xlink
+      :files: fundamentals.xlink
 
 Which will render like this:
 
@@ -70,7 +71,7 @@ Which will render like this:
 Filtering xlinks
 ================
 
-xinks can also be filtered by various criteria when generating the list of links. For example, you can filter the links based on their tags, url patter, title name or you can filter the links based on their unique-id field. This allows you to generate lists of links that are relevant to a specific topic or category.
+xlinks can also be filtered by various criteria when generating the list of links. For example, you can filter the links based on their tags, URL pattern, title name or you can filter the links based on their unique-id field. This allows you to generate lists of links that are relevant to a specific topic or category.
 
 Tag-based xlink filters
 =======================
@@ -118,3 +119,30 @@ Which will render like this:
 
 .. xlink-list::
    :query: re.search("um", title, re.IGNORECASE)
+
+Global XLink Search (``Cmd+/``)
+================================
+
+You can make XLink bookmarks searchable from **every page** on your site by
+enabling site-wide XLink search in :file:`conf.py`:
+
+.. code-block:: python
+
+   xlink_global_search = True
+   xlink_global_search_title = "XLink Search"
+   xlink_global_search_results = 25
+
+When ``xlink_global_search = True`` is set, ``doxtr_xlink`` exports
+:file:`_static/xlink-search-index.json` / :file:`_static/xlink-search-index.js`
+and binds ``Cmd+/`` (macOS) / ``Ctrl+/`` (Linux/Windows, including international
+layouts such as German ``Shift+7``) on every HTML page to open a site-wide XLink
+search modal.
+
+You can still embed an inline search box directly in any document using the
+``.. xlink-search::`` directive:
+
+.. code-block:: rst
+
+   .. xlink-search::
+      :title: Quick Bookmark Lookup
+      :tags: rst, diagramming

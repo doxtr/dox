@@ -185,6 +185,19 @@ runtime via ``doxtr_html_layout_core.get_html_theme_author_guidance()``):
    or custom CSS font family bundles its font files in ``package-data`` +
    ``FontSpec.registered_families`` so ``doxtr-html-layout-core`` copies them
    into :file:`_static/fonts/` with matching ``@font-face`` rules.
+5. **Always-Reachable Site-Wide XLink Search**: Never intercept ``Cmd+/`` or
+   ``Ctrl+/`` inside theme capture-phase keydown listeners; keep fixed
+   ``z-index: 2100`` overlays unclipped by header/root stacking contexts; and,
+   when ``doxtr_xlink_global_search`` is truthy in the template context,
+   render a ``data-doxtr-open-xlink-search`` trigger (for example in the search
+   modal header) so readers can also open the global XLink dialog by click.
+6. **Social Media Dropdown**: Render ``doxtr_social_links`` via a compact
+   ``.doxtr-social-menu`` network dropdown (with ``[service-icon] Label`` items)
+   using ``repo_url`` automatically as a fallback when ``social_links`` is unset.
+7. **Keyboard Theme Toggle**: Attach
+   ``data-doxtr-theme-shortcut="{{ theme_color_scheme_shortcut|default('t')|e }}"``
+   to ``[data-doxtr-theme-toggle]`` so ``doxtr-core.js`` toggles light/dark
+   mode while safely suppressing keypresses inside inputs and open dialogs.
 
 Writing Brand-Agnostic ``@layer theme`` CSS
 ===========================================

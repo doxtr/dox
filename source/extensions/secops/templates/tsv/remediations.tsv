@@ -1,5 +1,5 @@
-item_id	target_id	component	status	current_version	remediation_type	reported_by	started_at	resolved_at	planned_pi	planned_sprint	planned_date	ticket	notes
-CVE-2026-1001	edge-gateway	nginx	upgraded	1.25.4	version_upgrade	Edge Routing	2026-09-12	2026-09-18				SEC-101	Rolled out zero-downtime nginx upgrade
-VENDOR-SA-2026-014	auth-service	pingfederate	in_progress	11.2.0	version_upgrade	Identity Platform	2026-10-04		PI-2026-Q4	S26-4		IAM-412	Canary validated; production cutover planned
-RISK-2026-001	edge-gateway	openssl	accepted	3.2.1	risk_acceptance	Edge Routing		2026-09-20				SEC-072	Compensating short ticket lifetime approved
-RISK-2026-001	auth-service	openssl	unpatched	3.2.1		Identity Platform			PI-2027-Q1	S27-1	2027-01-15	IAM-430	Scheduled with next quarterly OS baseline
+item_id	target_id	component	status	current_version	remediation_type	compensating_control	reachability	reported_by	started_at	resolved_at	planned_pi	planned_sprint	planned_date	ticket	notes
+CVE-2026-1001	edge-gateway	nginx	upgraded	1.25.4	version_upgrade	none	verified	Edge Routing	2026-09-12	2026-09-18				SEC-101	Rolled out zero-downtime nginx upgrade
+VENDOR-SA-2026-014	auth-service	pingfederate	in_progress	11.2.0	version_upgrade	partial	verified	Identity Platform	2026-10-04		PI-2026-Q4	S26-4		IAM-412	Canary validated; WAF rule mitigating external token abuse until cutover
+RISK-2026-001	edge-gateway	openssl	accepted	3.2.1	risk_acceptance	partial	assumed	Edge Routing		2026-09-20				SEC-072	Compensating short ticket lifetime approved
+RISK-2026-001	auth-service	openssl	unpatched	3.2.1		none	assumed	Identity Platform			PI-2027-Q1	S27-1	2027-01-15	IAM-430	Scheduled with next quarterly OS baseline

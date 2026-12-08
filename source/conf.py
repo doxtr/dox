@@ -54,6 +54,9 @@ html_static_path = ['_static']
 html_css_files = ['dox-downloads.css']
 html_theme_options = {
     'repo_url': 'https://github.com/doxtr/dox',
+    'social_links': [
+        {'name': 'GitHub', 'url': 'https://github.com/doxtr/dox', 'icon': 'github'},
+    ],
     'navigation_depth': 4,
 }
 
@@ -98,6 +101,7 @@ xlink_allowed_tag_patterns = {
 # In this example the bib entries are saved in a file named 'bib.xlink',
 # but the annotations can be added to any xlink entry in any file.
 xlink_generate_bib = 'references.bib'
+xlink_global_search = True
 
 # -- Latex elements, Title Page, and Part Backgrounds ------------------------
 latex_toplevel_sectioning = "part"

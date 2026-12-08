@@ -36,7 +36,7 @@ jobs:
           lfs: true
 
       - name: Pull container image
-        run: docker pull doxtr/reactor:0.1.13
+        run: docker pull doxtr/reactor:0.1.14
 
       - name: Build and verify HTML, light/dark PDF, EPUB3, and downloads via doxtr-cli
         run: |
@@ -47,11 +47,11 @@ jobs:
             -e GITHUB_REF_NAME=${{ github.ref_name }} \
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
-            doxtr/reactor:0.1.13 \
+            doxtr/reactor:0.1.14 \
             bash -euo pipefail -c '
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
-              python -c "import importlib.util, doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_html_layout_core, doxtr_html_layout_atlas, doxtr_pdf_layout_core, doxtr_pdf_layout_atlas, doxtr_epub_layout_core, doxtr_epub_layout_atlas, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_mdr, doxtr_music, doxtr_roadmap, doxtr_secops, doxtr_hugo, doxtr_rag, doxtr_xlink; legacy = [m for m in \"doxtr_html_theme_core doxtr_pdf_theme_core doxtr_epub_theme_core doxtr_html_theme_aubergine doxtr_pdf_theme_aubergine doxtr_epub_theme_aubergine\".split() if importlib.util.find_spec(m)]; assert not legacy, legacy; print(\"All 23 Doxtr packages importable inside reactor 0.1.13 with zero legacy theme packages!\")"
+              python -c "import importlib.util, doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_html_layout_core, doxtr_html_layout_atlas, doxtr_pdf_layout_core, doxtr_pdf_layout_atlas, doxtr_epub_layout_core, doxtr_epub_layout_atlas, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_mdr, doxtr_music, doxtr_roadmap, doxtr_secops, doxtr_hugo, doxtr_rag, doxtr_xlink; legacy = [m for m in \"doxtr_html_theme_core doxtr_pdf_theme_core doxtr_epub_theme_core doxtr_html_theme_aubergine doxtr_pdf_theme_aubergine doxtr_epub_theme_aubergine\".split() if importlib.util.find_spec(m)]; assert not legacy, legacy; versions = (doxtr_theme_core.__version__, doxtr_html_layout_core.__version__, doxtr_html_layout_atlas.__version__, doxtr_xlink.__version__, doxtr_doto.__version__, doxtr_roadmap.__version__, sphinxcontrib.drawio.__version__, doxtr_secops.__version__, doxtr_d2.__version__); assert versions == (\"0.7.0\", \"0.2.0\", \"0.2.0\", \"2.2.0\", \"0.6.0\", \"0.5.0\", \"0.2.0\", \"0.2.0\", \"0.5.2\"), versions; print(\"All 23 Doxtr packages importable inside reactor 0.1.14 with zero legacy theme packages!\")"
 
               doxtr --version
               doxtr info --json

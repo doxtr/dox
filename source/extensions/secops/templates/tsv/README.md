@@ -49,9 +49,13 @@ Resources, servers, containers, VMs, or rebranded internal products running soft
 | `target_name` | **Yes** | Human / product name | Display name or rebranded internal product name shown in reports. | `Customer Edge Gateway` |
 | `team` | **Yes** | Owning engineering team | Team responsible for triage and remediation; used for :team: filters and rollups. | `Edge Routing` |
 | `department` | No | Organization / unit name | Optional parent department or business unit for multi-team rollups (:department:). | `Platform Engineering` |
-| `environment` | **Yes** | Dropdown: prod, staging, dev, qa, homelab, dmz, edge (or custom) | Deployment stage or zone used for :env: filters and environment breakdowns. | `prod` |
+| `environment` | **Yes** | Dropdown: prod \| staging \| qa \| dev \| homelab (or custom org mapping) | Deployment lifecycle environment used for :env: filters and risk weighting. | `prod` |
+| `exposure` | **Yes** | Multi-value: internet, partner, dmz, intranet, isolated (or zone:component) | Network reachability zones separated by ';' (e.g. 'internet;intranet' for dual-homed bridges, or 'internet:envoy;intranet:postgres'). | `internet;intranet` |
 | `components` | **Yes** | name:version;name2:version2 | Semicolon/comma-separated upstream packages & deployed versions matched against items.affected_components. | `nginx:1.25.3;openssl:3.2.1` |
-| `criticality` | No | Dropdown: critical \| high \| medium \| low | Optional asset tier reflecting business criticality of the target. | `critical` |
+| `criticality` | **Yes** | Dropdown: critical (CR0) \| high (CR1) \| medium (CR2) \| low (CR3) (or custom org mapping) | Mandatory asset tier reflecting business criticality (defaults to CR0–CR3; overridable in conf.py). | `critical (CR0)` |
+| `data_classification` | No | Dropdown: restricted \| confidential \| internal \| public (or custom org mapping) | Optional data sensitivity tier of data processed/stored by the target. | `restricted` |
+| `auth_boundary` | No | Dropdown: unauthenticated \| customer_auth \| corp_sso \| privileged | Optional authentication barrier protecting the exposed interface. | `unauthenticated` |
+| `compliance` | No | tag1;tag2 (e.g. PCI-DSS;ISO27001;NIS2) | Optional semicolon/comma regulatory/compliance frameworks applicable to the target. | `PCI-DSS;ISO27001` |
 
 ## `items.tsv` Columns (Required)
 
@@ -75,6 +79,7 @@ Security findings (CVEs, vendor advisories, bug bounties, risks, incidents). Pri
 | `cwe` | No | CWE-NNN (comma/semicolon) | Optional weakness classification identifier(s). | `CWE-400` |
 | `kev` | No | Dropdown: true \| false | Whether the finding is listed in CISA Known Exploited Vulnerabilities (true/false/yes/no/1/0). | `false` |
 | `epss` | No | Decimal 0.0..1.0 (or 38%) | Optional EPSS exploitation probability (0.0..1.0 or percentage). | `0.38` |
+| `exploit_maturity` | No | Dropdown: active \| poc \| unproven \| none | Optional exploitation status (useful for advisories/0-days outside CISA KEV). | `poc` |
 | `url` | No | https://... or :xlink:`id` | Optional reference URL or doxtr-xlink key (auto-linked from item title/ID). | `https://nvd.nist.gov/vuln/detail/CVE-2026-1001` |
 | `tags` | No | tag1;tag2 | Semicolon/comma-separated tags usable in :filter: expressions. | `perimeter;http2` |
 
@@ -90,6 +95,8 @@ Single-row team remediation tracker keyed by (item_id, target_id[, component]). 
 | `status` | **Yes** | Dropdown: open (unpatched, in_progress) \| closed (patched, upgraded, mitigated, accepted, not_applicable) | Deterministic remediation status; determines Open vs Closed state bucket. | `upgraded` |
 | `current_version` | No | Version string | Deployed version observed after upgrade/patch or during triage. | `1.25.4` |
 | `remediation_type` | No | Dropdown: patch \| version_upgrade \| config_mitigation \| workaround \| risk_acceptance | Method used (or planned) to address the exposure. | `version_upgrade` |
+| `compensating_control` | No | Dropdown: none \| partial \| strong | Optional temporary protection (e.g. WAF partial mitigation or ACL/disabled feature strong dampening) reducing effective priority while open. | `partial` |
+| `reachability` | No | Dropdown: verified \| assumed \| unreachable | Optional VEX-style reachability assessment (verified boosts priority; unreachable lowers priority). | `verified` |
 | `reported_by` | No | Team or person name | Engineer or team submitting the status update. | `Edge Routing` |
 | `started_at` | No | Date YYYY-MM-DD (>= raised_at) | Date remediation work actively began; used to compute active remediation duration. | `2026-09-12` |
 | `resolved_at` | No | Date YYYY-MM-DD (required for closed statuses) | Date the exposure reached a closed state (>= raised_at and >= started_at); omit for open statuses. | `2026-09-18` |

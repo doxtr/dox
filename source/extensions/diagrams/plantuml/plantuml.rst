@@ -69,3 +69,13 @@ JSON Visualization
 You can also include JSON visualizations, which are a type of diagram that describes the structure of a JSON object. JSON visualizations are used to capture the structure of a JSON object, and to identify the different elements that make up the JSON object.
 
 .. uml:: files/json.puml
+
+Confluence Export
+=================
+
+When ``doxtr_theme_core`` is active during ``confluence`` or
+``singleconfluence`` builds, ``PlantUMLConfluencePostTransform`` probes (or reads
+``doxtr_confluence_plugins``) for a Confluence PlantUML plugin and emits a
+native ``<ac:structured-macro ac:name="plantuml">`` block carrying the raw
+PlantUML source—or normalizes standalone SVG attachments when SVG is supported—so
+Confluence renders editable vector diagrams directly.

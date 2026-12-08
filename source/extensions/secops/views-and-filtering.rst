@@ -8,26 +8,26 @@ share the same filtering, grouping, and sorting pipeline.
 Open critical & high triage queue
 =================================
 
-Use ``:state: open`` and ``:severity: critical,high`` to keep security triage
-reviews focused on urgent, unresolved exposures (including implied unpatched
-targets):
+By default (when ``:sort:`` is omitted), tables sort **open** exposures ahead of
+closed ones, ranked by **Priority Score** and elevating **internet-facing**
+targets first. You can also filter by ``:state: open``, ``:priority:``,
+``:exposure:``, ``:internet-facing:``, ``:bridge:``, ``:criticality:``, or
+``:severity:`` to tailor triage queues:
 
 .. code-block:: rst
 
    .. secops-view:: Urgent Open Triage Queue
       :view: table
       :state: open
-      :severity: critical,high
-      :sort: -cvss,raised_at
-      :columns: Item,Type,Severity,Target,Team,State,Status,Planned / Due,Ticket
+      :priority: P0,P1
+      :columns: Item,Priority,Score,Severity,Target,Exposure,Criticality,Team,Status,Planned / Due,Ticket
       :today: 2026-10-20
 
 .. secops-view:: Urgent Open Triage Queue
    :view: table
    :state: open
-   :severity: critical,high
-   :sort: -cvss,raised_at
-   :columns: Item,Type,Severity,Target,Team,State,Status,Planned / Due,Ticket
+   :priority: P0,P1
+   :columns: Item,Priority,Score,Severity,Target,Exposure,Criticality,Team,Status,Planned / Due,Ticket
    :today: 2026-10-20
 
 CVE & CISA KEV spotlight
@@ -98,9 +98,13 @@ Restricted AST ``:query:`` filtering
 
 When option filters are not expressive enough, ``:query:`` evaluates a safe,
 sandboxed boolean Python expression via ``doxtr-data-core`` (supporting
-``cvss_score``, ``epss``, ``kev``, ``is_overdue``, ``is_implied``,
-``time_to_fix_days``, ``active_days``, ``open_age_days``, ``match(pattern, text)``,
-and any custom functions in ``doxtr_secops_query_functions``):
+``priority``, ``priority_score``, ``is_internet_facing``, ``is_network_bridge``,
+``exposure``, ``max_exposure``, ``criticality``, ``criticality_label``,
+``data_classification``, ``auth_boundary``, ``compliance``, ``exploit_maturity``,
+``compensating_control``, ``reachability``, ``cvss_score``, ``epss``, ``kev``,
+``is_overdue``, ``is_implied``, ``time_to_fix_days``, ``active_days``,
+``open_age_days``, ``match(pattern, text)``, and any custom functions in
+``doxtr_secops_query_functions``):
 
 .. code-block:: rst
 
@@ -119,10 +123,12 @@ and any custom functions in ``doxtr_secops_query_functions``):
 Summary scorecards across dimensions
 ====================================
 
-``.. secops-summary::`` renders KPI cards (Total, Open, Closed, Mean/Median
-Time-to-Fix), vector stacked Open/Closed & Time-to-Fix charts in HTML/EPUB/PDF,
-the summary breakdown table, and Storage XHTML tables in Confluence.
-Group by ``team``, ``department``, ``env``, ``type``, ``severity``, or ``pi``:
+``.. secops-summary::`` renders KPI cards (Total, Open with Internet-Facing and
+Overdue counts, Closed, Mean/Median Time-to-Fix), vector stacked Open/Closed &
+Time-to-Fix charts in HTML/EPUB/PDF, the summary breakdown table, and Storage
+XHTML tables in Confluence. Group by ``team``, ``department``, ``priority``,
+``exposure``, ``internet-facing``, ``criticality``, ``env``, ``type``,
+``severity``, or ``pi``:
 
 .. code-block:: rst
 
