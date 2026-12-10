@@ -211,6 +211,8 @@ clamps the result to ``0..100``:
      - ``kev=true`` +14; ``exploit_maturity`` ``active`` +12 / ``poc`` +7 / ``unproven`` +1 (when both KEV & ``active``, uses ``max(14, 12) + 3 = 17``); EPSS ``>=70%`` +5 / ``>=30%`` +3 / ``>=10%`` +1; CVSS ``AV:N/PR:N/UI:N`` +4 (or ``AV:N`` +2)
    * - **Asset Context**
      - ``environment``: ``prod`` +12, ``staging`` +6, ``qa`` +3, ``dev`` +1, ``homelab`` +1; ``criticality``: ``CR0`` +16, ``CR1`` +11, ``CR2`` +6, ``CR3`` +2; ``data_classification``: ``restricted`` +10, ``confidential`` +6, ``internal`` +2; ``auth_boundary``: ``unauthenticated`` +6, ``customer_auth`` +3, ``privileged`` -2; ``compliance`` present +3
+   * - **Operational Urgency**
+     - ``active_incident`` (open ``incident``) +15; ``sla_overdue`` (open item past ``due_date``, planned PI/sprint end, or ``planned_date``) +10
    * - **Runtime Dampeners**
      - ``compensating_control``: ``partial`` -10, ``strong`` -22; ``reachability``: ``verified`` +6, ``unreachable`` -28
 

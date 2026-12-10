@@ -70,6 +70,14 @@ Every Sphinx build inspects the dataset and emits deduplicated Sphinx warnings
 ``doxtr_secops_strict = True`` in :file:`conf.py`, pass ``:strict:`` on a
 directive, or list specific codes in ``doxtr_secops_fail_on`` to fail CI builds:
 
+You can run the exact same guardrails outside Sphinx inside CI or locally
+via the standalone CLI:
+
+.. code-block:: bash
+
+   doxtr-secops validate --strict
+   doxtr-secops validate --fail-on broken_item_link,overdue_due_date --json
+
 .. list-table::
    :header-rows: 1
    :widths: 30 70

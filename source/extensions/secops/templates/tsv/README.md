@@ -48,7 +48,8 @@ Resources, servers, containers, VMs, or rebranded internal products running soft
 | `target_id` | **Yes** | Unique slug/ID (no spaces) | Unique resource identifier referenced by remediations.target_id. | `edge-gateway` |
 | `target_name` | **Yes** | Human / product name | Display name or rebranded internal product name shown in reports. | `Customer Edge Gateway` |
 | `team` | **Yes** | Owning engineering team | Team responsible for triage and remediation; used for :team: filters and rollups. | `Edge Routing` |
-| `department` | No | Organization / unit name | Optional parent department or business unit for multi-team rollups (:department:). | `Platform Engineering` |
+| `value_stream` | No | SAFe Value Stream name | Optional SAFe Value Stream for portfolio rollups (:value-stream: / :vs:). | `Digital Commerce` |
+| `art` | No | SAFe Agile Release Train | Optional SAFe Agile Release Train for ART-level rollups (:art:). | `Platform ART` |
 | `environment` | **Yes** | Dropdown: prod \| staging \| qa \| dev \| homelab (or custom org mapping) | Deployment lifecycle environment used for :env: filters and risk weighting. | `prod` |
 | `exposure` | **Yes** | Multi-value: internet, partner, dmz, intranet, isolated (or zone:component) | Network reachability zones separated by ';' (e.g. 'internet;intranet' for dual-homed bridges, or 'internet:envoy;intranet:postgres'). | `internet;intranet` |
 | `components` | **Yes** | name:version;name2:version2 | Semicolon/comma-separated upstream packages & deployed versions matched against items.affected_components. | `nginx:1.25.3;openssl:3.2.1` |
@@ -72,7 +73,7 @@ Security findings (CVEs, vendor advisories, bug bounties, risks, incidents). Pri
 | `fixed_version` | No | Version string | Upstream version containing the fix (shown in the Fixed Ver column). | `1.25.4` |
 | `raised_at` | **Yes** | Date YYYY-MM-DD | Date CVE/advisory was published or finding was raised/detected (required for TTF and age metrics). | `2026-09-10` |
 | `due_date` | No | Date YYYY-MM-DD (>= raised_at) | Optional SLA or policy deadline; triggers overdue warnings if still open past due_date. | `2026-10-25` |
-| `owner_team` | No | Team / department name | Optional lead/triage team coordinating cross-team rollouts. | `Edge Routing` |
+| `owner_team` | No | Owning / coordinating team | Optional lead/triage team coordinating cross-team rollouts. | `Edge Routing` |
 | `cve_ids` | No | CVE-YYYY-NNNN (comma/semicolon) | Explicit CVE identifiers; auto-populated when item_id already matches CVE-YYYY-NNNN. | `CVE-2026-1001` |
 | `cvss_score` | No | Decimal 0.0 to 10.0 | Optional CVSS base score validated in range 0.0..10.0. | `7.5` |
 | `cvss_vector` | No | CVSS vector string | Optional full CVSS v3/v4 vector string. | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` |

@@ -4,19 +4,20 @@ Getting started with SecOps
 Installation
 ============
 
-Install the core package (includes CSV/TSV, Excel ``.xlsx``/``.xlsm``,
-OpenDocument ``.ods``/``.fods``, and PEP-440/SemVer version range matching):
+Install the core Sphinx extension (includes CSV/TSV, YAML asset catalogs,
+Excel ``.xlsx``/``.xlsm``, OpenDocument ``.ods``/``.fods``, and PEP-440/SemVer
+version range matching):
 
 .. code-block:: bash
 
    pip install doxtr-secops
 
-To render ``.. secops-timeline::`` using ``doxtr-roadmap`` PlantUML Gantt
-charts as well as native inline SVGs, install the ``roadmap`` extra:
+To add the standalone ``doxtr-secops`` CLI, interactive Textual TUI, and
+``doxtr-roadmap`` PlantUML timeline support, install the extras (or ``[all]``):
 
 .. code-block:: bash
 
-   pip install "doxtr-secops[roadmap]"
+   pip install "doxtr-secops[cli,tui,roadmap]"   # or pip install "doxtr-secops[all]"
 
 Starter templates (download & go)
 =================================
@@ -50,6 +51,9 @@ resolving CVE advisories or Jira/GitHub tickets through ``.xlink`` files:
        "doxtr_roadmap",
        "doxtr_secops",
    ]
+
+   # Optional shared project config (secops.toml) instead of duplicating paths:
+   # doxtr_secops_config = "../secops.toml"
 
    # Default spreadsheet backend (directory of CSVs or path to .xlsx / .ods workbook)
    doxtr_secops_source = "extensions/secops/files/homelab_enterprise_csv"

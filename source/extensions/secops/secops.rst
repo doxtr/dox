@@ -37,11 +37,20 @@ When to use each directive
    * - Directive / Role
      - Primary Use Case
      - When to Choose It
+   * - ``.. secops-filter-bar::``
+     - Offline cascading SAFe pill filter bar (``file://``-safe)
+     - Top of VS, ART, or Team portal pages so leadership can slice Value Stream → ART → Team → Target → Priority → State → PI in one click.
+   * - ``.. secops-app-health::``
+     - Side-by-side Application Health Summary Strip
+     - Comparing all targets/applications owned by a team or ART (Max Score, Active Incidents, SLA Breaches, P0/P1 counts) across HTML, PDF, EPUB, and Confluence.
+   * - ``.. secops-top-actions::``
+     - "What Each Team Must Do First" roll-up matrix
+     - Executive bottleneck table restricted to the Top 1–N highest-scoring open items per team ordered worst-first.
    * - ``.. secops-summary::``
      - Executive KPIs + Open/Closed & Time-to-Fix charts
      - Top of a security posture page, team scorecard, or quarterly review to show open/closed ratios, overdue counts, KEV backlog, and mean/median TTF.
    * - ``.. secops-view::``
-     - Unified configurable view (``:view: table | matrix | summary | timeline``)
+     - Unified configurable view (``:view: table | matrix | summary | timeline | top-actions | app-health``)
      - Single canonical directive when switching rendering modes dynamically or scripting documentation templates.
    * - ``.. secops-table::``
      - Detailed finding-by-target audit table
@@ -74,6 +83,7 @@ days), including :secops:`CVE-2024-7347` and :secops:`PING-SA-2026-014`.
    :hidden:
 
    getting-started
+   hub-and-spoke-workflow
    data-model-and-inputs
    prioritization-and-classifications
    views-and-filtering

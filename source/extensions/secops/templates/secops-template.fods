@@ -226,7 +226,7 @@
           <table:table-cell table:style-name="ce-odd"/>
         </table:table-row>
         <table:table-row>
-          <table:table-cell table:style-name="sec" office:value-type="string"><text:p>2. Column &amp; Dropdown Reference (all 50 columns)</text:p></table:table-cell>
+          <table:table-cell table:style-name="sec" office:value-type="string"><text:p>2. Column &amp; Dropdown Reference (all 51 columns)</text:p></table:table-cell>
           <table:table-cell table:style-name="sec"/>
           <table:table-cell table:style-name="sec"/>
           <table:table-cell table:style-name="sec"/>
@@ -262,59 +262,66 @@
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>department</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>value_stream</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Organization / unit name</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional parent department or business unit for multi-team rollups (:department:). (e.g. Platform Engineering)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>SAFe Value Stream name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional SAFe Value Stream for portfolio rollups (:value-stream: / :vs:). (e.g. Digital Commerce)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>art</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>SAFe Agile Release Train</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional SAFe Agile Release Train for ART-level rollups (:art:). (e.g. Platform ART)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>environment</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: prod | staging | qa | dev | homelab (or custom org mapping)</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Deployment lifecycle environment used for :env: filters and risk weighting. (e.g. prod)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: prod | staging | qa | dev | homelab (or custom org mapping)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Deployment lifecycle environment used for :env: filters and risk weighting. (e.g. prod)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>exposure</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Multi-value: internet, partner, dmz, intranet, isolated (or zone:component)</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Network reachability zones separated by &#x27;;&#x27; (e.g. &#x27;internet;intranet&#x27; for dual-homed bridges, or &#x27;internet:envoy;intranet:postgres&#x27;). (e.g. internet;intranet)</text:p></table:table-cell>
-        </table:table-row>
-        <table:table-row>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>components</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>name:version;name2:version2</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Semicolon/comma-separated upstream packages &amp; deployed versions matched against items.affected_components. (e.g. nginx:1.25.3;openssl:3.2.1)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Multi-value: internet, partner, dmz, intranet, isolated (or zone:component)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Network reachability zones separated by &#x27;;&#x27; (e.g. &#x27;internet;intranet&#x27; for dual-homed bridges, or &#x27;internet:envoy;intranet:postgres&#x27;). (e.g. internet;intranet)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>criticality</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>components</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: critical (CR0) | high (CR1) | medium (CR2) | low (CR3) (or custom org mapping)</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Mandatory asset tier reflecting business criticality (defaults to CR0–CR3; overridable in conf.py). (e.g. critical (CR0))</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>name:version;name2:version2</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Semicolon/comma-separated upstream packages &amp; deployed versions matched against items.affected_components. (e.g. nginx:1.25.3;openssl:3.2.1)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>data_classification</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: restricted | confidential | internal | public (or custom org mapping)</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional data sensitivity tier of data processed/stored by the target. (e.g. restricted)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>criticality</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Yes</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: critical (CR0) | high (CR1) | medium (CR2) | low (CR3) (or custom org mapping)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Mandatory asset tier reflecting business criticality (defaults to CR0–CR3; overridable in conf.py). (e.g. critical (CR0))</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>auth_boundary</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>data_classification</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: unauthenticated | customer_auth | corp_sso | privileged</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional authentication barrier protecting the exposed interface. (e.g. unauthenticated)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Dropdown: restricted | confidential | internal | public (or custom org mapping)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional data sensitivity tier of data processed/stored by the target. (e.g. restricted)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>targets</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>compliance</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>auth_boundary</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>tag1;tag2 (e.g. PCI-DSS;ISO27001;NIS2)</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional semicolon/comma regulatory/compliance frameworks applicable to the target. (e.g. PCI-DSS;ISO27001)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Dropdown: unauthenticated | customer_auth | corp_sso | privileged</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional authentication barrier protecting the exposed interface. (e.g. unauthenticated)</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>targets</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>compliance</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>No</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>tag1;tag2 (e.g. PCI-DSS;ISO27001;NIS2)</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Optional semicolon/comma regulatory/compliance frameworks applicable to the target. (e.g. PCI-DSS;ISO27001)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>items</text:p></table:table-cell>
@@ -383,7 +390,7 @@
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>items</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-bold" office:value-type="string"><text:p>owner_team</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>No</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Team / department name</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Owning / coordinating team</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Optional lead/triage team coordinating cross-team rollouts. (e.g. Edge Routing)</text:p></table:table-cell>
         </table:table-row>
         <table:table-row>
@@ -595,6 +602,7 @@
         <table:table-column table:style-name="co-26"/>
         <table:table-column table:style-name="co-20"/>
         <table:table-column table:style-name="co-22"/>
+        <table:table-column table:style-name="co-20"/>
         <table:table-column table:style-name="co-15"/>
         <table:table-column table:style-name="co-24"/>
         <table:table-column table:style-name="co-34"/>
@@ -607,7 +615,8 @@
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] target_id</text:p><text:p>Format / Values: Unique slug/ID (no spaces)</text:p><text:p>Unique resource identifier referenced by remediations.target_id.</text:p><text:p>Example: edge-gateway</text:p></office:annotation><text:p>target_id</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] target_name</text:p><text:p>Format / Values: Human / product name</text:p><text:p>Display name or rebranded internal product name shown in reports.</text:p><text:p>Example: Customer Edge Gateway</text:p></office:annotation><text:p>target_name</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] team</text:p><text:p>Format / Values: Owning engineering team</text:p><text:p>Team responsible for triage and remediation; used for :team: filters and rollups.</text:p><text:p>Example: Edge Routing</text:p></office:annotation><text:p>team</text:p></table:table-cell>
-            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] department</text:p><text:p>Format / Values: Organization / unit name</text:p><text:p>Optional parent department or business unit for multi-team rollups (:department:).</text:p><text:p>Example: Platform Engineering</text:p></office:annotation><text:p>department</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] value_stream</text:p><text:p>Format / Values: SAFe Value Stream name</text:p><text:p>Optional SAFe Value Stream for portfolio rollups (:value-stream: / :vs:).</text:p><text:p>Example: Digital Commerce</text:p></office:annotation><text:p>value_stream</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] art</text:p><text:p>Format / Values: SAFe Agile Release Train</text:p><text:p>Optional SAFe Agile Release Train for ART-level rollups (:art:).</text:p><text:p>Example: Platform ART</text:p></office:annotation><text:p>art</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] environment</text:p><text:p>Format / Values: Dropdown: prod | staging | qa | dev | homelab (or custom org mapping)</text:p><text:p>Deployment lifecycle environment used for :env: filters and risk weighting.</text:p><text:p>Example: prod</text:p></office:annotation><text:p>environment</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] exposure</text:p><text:p>Format / Values: Multi-value: internet, partner, dmz, intranet, isolated (or zone:component)</text:p><text:p>Network reachability zones separated by &#x27;;&#x27; (e.g. &#x27;internet;intranet&#x27; for dual-homed bridges, or &#x27;internet:envoy;intranet:postgres&#x27;).</text:p><text:p>Example: internet;intranet</text:p></office:annotation><text:p>exposure</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] components</text:p><text:p>Format / Values: name:version;name2:version2</text:p><text:p>Semicolon/comma-separated upstream packages &amp; deployed versions matched against items.affected_components.</text:p><text:p>Example: nginx:1.25.3;openssl:3.2.1</text:p></office:annotation><text:p>components</text:p></table:table-cell>
@@ -621,7 +630,8 @@
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>edge-gateway</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Customer Edge Gateway</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Edge Routing</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Platform Engineering</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Digital Commerce</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Platform ART</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" table:content-validation-name="val_environment" office:value-type="string"><text:p>prod</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" table:content-validation-name="val_exposure" office:value-type="string"><text:p>internet;intranet</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>nginx:1.25.3;openssl:3.2.1</text:p></table:table-cell>
@@ -634,7 +644,8 @@
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>auth-service</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Provider</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Identity Platform</text:p></table:table-cell>
-          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Security &amp; IAM</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Digital Commerce</text:p></table:table-cell>
+          <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>Trust ART</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_environment" office:value-type="string"><text:p>prod</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" table:content-validation-name="val_exposure" office:value-type="string"><text:p>internet</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-odd" office:value-type="string"><text:p>pingfederate:11.2.0;openssl:3.2.1</text:p></table:table-cell>
@@ -648,6 +659,7 @@
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Homelab Reverse Proxy</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>Homelab</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even"/>
+          <table:table-cell table:style-name="ce-even"/>
           <table:table-cell table:style-name="ce-even" table:content-validation-name="val_environment" office:value-type="string"><text:p>homelab</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" table:content-validation-name="val_exposure" office:value-type="string"><text:p>intranet</text:p></table:table-cell>
           <table:table-cell table:style-name="ce-even" office:value-type="string"><text:p>nginx:1.25.4;openssl:3.2.2</text:p></table:table-cell>
@@ -657,6 +669,7 @@
           <table:table-cell table:style-name="ce-even"/>
         </table:table-row>
         <table:table-row table:number-rows-repeated="496">
+          <table:table-cell/>
           <table:table-cell/>
           <table:table-cell/>
           <table:table-cell/>
@@ -701,7 +714,7 @@
             <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] fixed_version</text:p><text:p>Format / Values: Version string</text:p><text:p>Upstream version containing the fix (shown in the Fixed Ver column).</text:p><text:p>Example: 1.25.4</text:p></office:annotation><text:p>fixed_version</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-req" office:value-type="string"><office:annotation><text:p>[REQUIRED] raised_at</text:p><text:p>Format / Values: Date YYYY-MM-DD</text:p><text:p>Date CVE/advisory was published or finding was raised/detected (required for TTF and age metrics).</text:p><text:p>Example: 2026-09-10</text:p></office:annotation><text:p>raised_at</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] due_date</text:p><text:p>Format / Values: Date YYYY-MM-DD (&gt;= raised_at)</text:p><text:p>Optional SLA or policy deadline; triggers overdue warnings if still open past due_date.</text:p><text:p>Example: 2026-10-25</text:p></office:annotation><text:p>due_date</text:p></table:table-cell>
-            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] owner_team</text:p><text:p>Format / Values: Team / department name</text:p><text:p>Optional lead/triage team coordinating cross-team rollouts.</text:p><text:p>Example: Edge Routing</text:p></office:annotation><text:p>owner_team</text:p></table:table-cell>
+            <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] owner_team</text:p><text:p>Format / Values: Owning / coordinating team</text:p><text:p>Optional lead/triage team coordinating cross-team rollouts.</text:p><text:p>Example: Edge Routing</text:p></office:annotation><text:p>owner_team</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cve_ids</text:p><text:p>Format / Values: CVE-YYYY-NNNN (comma/semicolon)</text:p><text:p>Explicit CVE identifiers; auto-populated when item_id already matches CVE-YYYY-NNNN.</text:p><text:p>Example: CVE-2026-1001</text:p></office:annotation><text:p>cve_ids</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cvss_score</text:p><text:p>Format / Values: Decimal 0.0 to 10.0</text:p><text:p>Optional CVSS base score validated in range 0.0..10.0.</text:p><text:p>Example: 7.5</text:p></office:annotation><text:p>cvss_score</text:p></table:table-cell>
             <table:table-cell table:style-name="hdr-opt" office:value-type="string"><office:annotation><text:p>[Optional] cvss_vector</text:p><text:p>Format / Values: CVSS vector string</text:p><text:p>Optional full CVSS v3/v4 vector string.</text:p><text:p>Example: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</text:p></office:annotation><text:p>cvss_vector</text:p></table:table-cell>

@@ -20,6 +20,12 @@ Directives
      - Shorthand forcing ``:view: summary``.
    * - ``.. secops-timeline:: [title]``
      - Shorthand forcing ``:view: timeline``.
+   * - ``.. secops-top-actions:: [title]``
+     - Shorthand forcing ``:view: top-actions`` ("What Each Team Must Do First" roll-up matrix).
+   * - ``.. secops-app-health:: [title]``
+     - Shorthand forcing ``:view: app-health`` (side-by-side Application Health Summary Strip).
+   * - ``.. secops-filter-bar:: [title]``
+     - Offline cascading SAFe pill filter bar (HTML only; omitted cleanly in PDF/EPUB/Confluence).
    * - ``:secops:`...```
      - Inline role for live metrics (``metric:<name>[(k=v,...)]``) or item/CVE status links.
 
@@ -40,7 +46,7 @@ Directive options
      - path(s) / glob(s)
      - Override individual tables (``:remediations:`` accepts comma-separated paths or globs).
    * - ``:view:``
-     - ``table`` (default), ``matrix``, ``summary``, ``timeline``
+     - ``table`` (default), ``matrix``, ``summary``, ``timeline``, ``top-actions``, ``app-health``
      - Choose output visualization for ``.. secops-view::``.
    * - ``:renderer:``
      - ``auto`` (default), ``plantuml``, ``svg``
@@ -57,9 +63,9 @@ Directive options
    * - ``:state:``
      - ``open``, ``closed``, or explicit status
      - Filter by open/closed bucket or exact status (supports ``!negation``).
-   * - ``:team:``, ``:department:``, ``:env:``
+   * - ``:team:``, ``:value-stream:`` / ``:vs:``, ``:art:``, ``:env:``
      - comma-separated values
-     - Filter by owning team, department, or environment (supports taxonomy aliases and ``!negation``).
+     - Filter by owning team, SAFe Value Stream, Agile Release Train, or environment (supports taxonomy aliases and ``!negation``).
    * - ``:exposure:``
      - ``internet``, ``partner``, ``dmz``, ``intranet``, ``isolated``
      - Multi-angle network exposure filter (e.g. ``internet``, ``internet,!intranet``; supports aliases and ``!negation``).
@@ -91,14 +97,17 @@ Directive options
      - restricted Python expression
      - Sandboxed AST filter via ``doxtr-data-core`` (e.g. ``cvss_score >= 8.0 and state == 'open'``).
    * - ``:group-by:``
-     - ``none``, ``team``, ``department``, ``priority``, ``exposure``, ``internet-facing``, ``criticality``, ``data-classification``, ``target``, ``item``, ``severity``, ``pi``, ``env``, ``type``
-     - Group tables, summary metrics, or timeline sections (defaults to ``team`` for summary, ``none`` for table).
+     - ``none``, ``team``, ``value-stream``, ``art``, ``priority``, ``exposure``, ``internet-facing``, ``criticality``, ``data-classification``, ``target``, ``item``, ``severity``, ``pi``, ``env``, ``type``
+     - Group tables, summary metrics, or timeline sections (defaults to ``team`` for summary and top-actions, ``none`` for table).
    * - ``:sort:``
      - comma-separated fields
      - Prefix ``-`` or suffix ``:desc`` for descending (e.g. ``-priority,-score,raised_at``; supports ``priority``, ``score``, ``internet-facing``, ``exposure``, ``criticality``, ``severity``, ``cvss``, ``epss``, ``kev``, ``age``). Default sorts open findings by ``priority_score`` descending and elevates internet-facing targets.
    * - ``:columns:``
      - comma-separated column names
-     - Customize visible columns (``Item``, ``Priority``, ``Score``, ``Priority Drivers``, ``Title``, ``Type``, ``Severity``, ``Target``, ``Target ID``, ``Exposure``, ``Internet``, ``Criticality``, ``Team``, ``Department``, ``Env``, ``Data Class``, ``Auth``, ``Compliance``, ``Component``, ``State``, ``Status``, ``Raised``, ``Started``, ``Resolved``, ``TTF (d)``, ``Active (d)``, ``Age (d)``, ``Planned / Due``, ``Planned PI``, ``Planned Sprint``, ``Due Date``, ``Ticket``, ``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``Exploit``, ``Control``, ``Reachability``, ``CWE``, ``Reported By``, ``Current Ver``, ``Fixed Ver``, ``Notes``).
+     - Customize visible columns (``Item``, ``Priority``, ``Score``, ``Priority Drivers``, ``Signals``, ``Title``, ``Type``, ``Severity``, ``Target``, ``Target ID``, ``Exposure``, ``Internet``, ``Criticality``, ``Team``, ``Value Stream``, ``ART``, ``Env``, ``Data Class``, ``Auth``, ``Compliance``, ``Component``, ``State``, ``Status``, ``Raised``, ``Started``, ``Resolved``, ``TTF (d)``, ``Active (d)``, ``Age (d)``, ``Planned / Due``, ``Planned PI``, ``Planned Sprint``, ``Due Date``, ``Ticket``, ``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``Exploit``, ``Control``, ``Reachability``, ``CWE``, ``Reported By``, ``Current Ver``, ``Fixed Ver``, ``Notes``).
+   * - ``:top-n:``, ``:facets:``, ``:scope:``
+     - integer / CSV / scope ID
+     - Top items per team for ``top-actions`` (default ``3``), facet list for filter bars (``vs,art,team,target,priority,state,pi``), and sync scope ID (default ``default``).
    * - ``:caption:``, ``:class:``
      - string / CSS classes
      - Docutils table/figure caption and custom CSS classes.
@@ -125,6 +134,9 @@ Directive options
    * - Setting
      - Default
      - Purpose
+   * - ``doxtr_secops_config``
+     - ``None``
+     - Optional path to ``secops.toml`` (also auto-discovered when explicit ``source``/``targets`` are omitted).
    * - ``doxtr_secops_source``
      - ``None``
      - Default CSV directory or workbook path.

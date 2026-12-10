@@ -2,8 +2,10 @@ Views, filtering, grouping, and sorting
 ****************************************
 
 All directives (``.. secops-view::``, ``.. secops-table::``,
-``.. secops-matrix::``, ``.. secops-summary::``, ``.. secops-timeline::``)
-share the same filtering, grouping, and sorting pipeline.
+``.. secops-matrix::``, ``.. secops-summary::``, ``.. secops-timeline::``,
+``.. secops-top-actions::``, ``.. secops-app-health::``, and
+``.. secops-filter-bar::``) share the same SAFe filtering, grouping, and
+sorting pipeline.
 
 Open critical & high triage queue
 =================================
@@ -53,26 +55,65 @@ exploited vulnerabilities:
    :sort: -epss
    :today: 2026-10-20
 
-Enterprise rollups & negated filters
-====================================
+SAFe rollups, Top-N triage & negated filters
+============================================
 
 Every string filter accepts comma-separated values and ``!`` negation. Use
-``:team: !Homelab`` or ``:env: prod,staging`` with ``:group-by: department`` to
-produce clean enterprise department views while keeping personal/homelab assets
-separate:
+``:team: !Homelab`` or ``:env: prod,staging`` with ``:group-by: art`` (or
+``:group-by: value-stream``) to produce clean enterprise ART/Value Stream views
+while keeping personal/homelab assets separate:
 
 .. code-block:: rst
 
-   .. secops-table:: Enterprise Findings by Department
+   .. secops-table:: Enterprise Findings by ART
       :team: !Homelab
-      :group-by: department
+      :group-by: art
       :columns: Item,Severity,Target,Team,Env,State,Status,TTF (d),Planned / Due
       :today: 2026-10-20
 
-.. secops-table:: Enterprise Findings by Department
+.. secops-table:: Enterprise Findings by ART
    :team: !Homelab
-   :group-by: department
+   :group-by: art
    :columns: Item,Severity,Target,Team,Env,State,Status,TTF (d),Planned / Due
+   :today: 2026-10-20
+
+Executive views & offline SAFe pill filtering
+---------------------------------------------
+
+Combine ``.. secops-filter-bar::``, ``.. secops-app-health::``, and
+``.. secops-top-actions::`` for a 100% offline, ``file://``-compatible VS/ART
+triage portal:
+
+.. code-block:: rst
+
+   .. secops-filter-bar:: Filter by SAFe Hierarchy
+      :facets: vs,art,team,target,priority,state,pi
+      :scope: enterprise
+
+   .. secops-app-health:: Application Health Summary
+      :team: !Homelab
+      :scope: enterprise
+      :today: 2026-10-20
+
+   .. secops-top-actions:: What Each Team Must Do First
+      :team: !Homelab
+      :top-n: 2
+      :scope: enterprise
+      :today: 2026-10-20
+
+.. secops-filter-bar:: Filter by SAFe Hierarchy
+   :facets: vs,art,team,target,priority,state,pi
+   :scope: enterprise
+
+.. secops-app-health:: Application Health Summary
+   :team: !Homelab
+   :scope: enterprise
+   :today: 2026-10-20
+
+.. secops-top-actions:: What Each Team Must Do First
+   :team: !Homelab
+   :top-n: 2
+   :scope: enterprise
    :today: 2026-10-20
 
 Auditing overdue & implied exposures
@@ -126,9 +167,9 @@ Summary scorecards across dimensions
 ``.. secops-summary::`` renders KPI cards (Total, Open with Internet-Facing and
 Overdue counts, Closed, Mean/Median Time-to-Fix), vector stacked Open/Closed &
 Time-to-Fix charts in HTML/EPUB/PDF, the summary breakdown table, and Storage
-XHTML tables in Confluence. Group by ``team``, ``department``, ``priority``,
-``exposure``, ``internet-facing``, ``criticality``, ``env``, ``type``,
-``severity``, or ``pi``:
+XHTML tables in Confluence. Group by ``team``, ``art``, ``value-stream``,
+``priority``, ``exposure``, ``internet-facing``, ``criticality``, ``env``,
+``type``, ``severity``, or ``pi``:
 
 .. code-block:: rst
 

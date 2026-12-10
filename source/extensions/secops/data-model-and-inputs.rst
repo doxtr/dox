@@ -11,17 +11,21 @@ Spreadsheet backends
 Choose whichever backend matches your workflow:
 
 1. **CSV / TSV directory**: A folder containing ``targets.csv``, ``items.csv``,
-   and ``remediations.csv`` (or ``.tsv``, matched case-insensitively). Great for
-   GitOps workflows and clean pull-request diffs.
-2. **Excel workbook (``.xlsx`` / ``.xlsm``)**: A single workbook with
+   and ``remediations.csv`` (or ``.tsv``, matched case-insensitively), or a
+   Hub-and-Spoke repo with ``catalog/assets.yaml`` and sharded
+   ``remediations/<art>/team-<slug>.csv`` files. Great for GitOps pull requests.
+2. **YAML asset catalog (``catalog/assets.yaml``)**: Hierarchical SAFe
+   (``value_streams -> arts -> teams -> targets``) or flat ``targets: [...]``
+   YAML catalog paired with ``items.csv`` and sharded remediation CSVs.
+3. **Excel workbook (``.xlsx`` / ``.xlsm``)**: A single workbook with
    worksheets named ``targets``, ``items``, and ``remediations``
    (case-insensitive). Native Excel date cells are preserved automatically.
-3. **OpenDocument workbook (``.ods`` / ``.fods``)**: A LibreOffice/Calc
+4. **OpenDocument workbook (``.ods`` / ``.fods``)**: A LibreOffice/Calc
    workbook with ``targets``, ``items``, and ``remediations`` tabs.
-4. **Mixed or sharded files**: Pass explicit ``:targets:``, ``:items:``, and
-   ``:remediations:`` options—``:remediations:`` accepts comma-separated paths
-   or glob patterns (e.g. ``remediations/*.csv``) so individual teams can
-   maintain separate status sheets that merge cleanly at build time.
+5. **Mixed or sharded files**: Pass explicit ``:targets:``, ``:items:``, and
+   ``:remediations:`` options—``:remediations:`` accepts directories, comma-separated
+   paths, or recursive glob patterns (e.g. ``data/remediations/**/*.csv``) so
+   individual teams maintain separate status sheets that merge cleanly at build time.
 
 .. _secops-starter-templates:
 
@@ -136,9 +140,12 @@ owned by engineering or homelab teams.
    * - ``team``
      - Yes
      - Owning team (e.g. ``Edge Routing``, ``Identity Platform``, ``Homelab``).
-   * - ``department``
+   * - ``value_stream``
      - No
-     - Parent business unit or department for enterprise rollups.
+     - Optional SAFe Value Stream for portfolio rollups (``:value-stream:`` / ``:vs:``).
+   * - ``art``
+     - No
+     - Optional SAFe Agile Release Train for ART-level rollups (``:art:``).
    * - ``environment``
      - Yes
      - Deployment lifecycle stage (``prod``, ``staging``, ``qa``, ``dev``, ``homelab``; customizable via ``doxtr_secops_environment_map``).
