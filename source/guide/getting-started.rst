@@ -12,7 +12,8 @@ What is Doxtr?
 Doxtr layers four capabilities cleanly over standard Sphinx:
 
 1. **Universal Theming & Brand Orchestration** (``doxtr-theme-core``,
-   ``doxtr-theme-aubergine``, ``doxtr-theme-solarized``): Define light/dark
+   ``doxtr-theme-aubergine``, ``doxtr-theme-grid``, ``doxtr-theme-lcars``,
+   ``doxtr-theme-solarized``): Define light/dark
    semantic palettes, typography, ``.. stylebox::`` callouts, and AI authoring
    guidance in one central ``ThemeSpec`` and render HTML, LuaLaTeX PDF, and
    EPUB3 consistently. Setting ``html_theme = "doxtr_atlas"`` auto-loads
@@ -25,8 +26,10 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
      readers, period calendars, restricted AST queries), ``doxtr-smart-table``
      (computed formulas, interactive sorting/filtering, conditional light/dark
      tones, CSV/XLSX/ODS exports), ``doxtr-roadmap`` (PlantUML Gantt charts from
-     CSV and spreadsheets), and ``doxtr-doto`` (synced RST/JSON task boards,
-     RACI matrices, work-time/leave tracking, TUI, and Confluence output).
+     CSV and spreadsheets), ``doxtr-secops`` (multi-team vulnerability/remediation
+     tracker with Hub-and-Spoke CLI/TUI, scoped ``.xlsx`` round-trip, YAML asset
+     catalog, and offline SAFe views), and ``doxtr-doto`` (synced RST/JSON task
+     boards, RACI matrices, work-time/leave tracking, TUI, and Confluence output).
    - **Diagrams & Linking**: ``doxtr-d2`` (interactive HTML/SVG multi-board
      drill-down and static PDF/EPUB level-by-level expansion), ``doxtr-drawio``
      (multi-page/layer Draw.io export), ``sphinxcontrib.plantuml``,
@@ -39,7 +42,7 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
    (``sphinxcontrib-confluencebuilder``), or fail-closed dual-store ChromaDB RAG
    indices (``doxtr-rag``), and orchestrate release/test/preview/serve pipelines
    with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
-4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.14``): Pre-packages Python,
+4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.18``): Pre-packages Python,
    Sphinx 9, full TeX Live with LuaLaTeX, Ubuntu/Lato/Spectral/IBM Plex fonts,
    PlantUML, D2, Draw.io + Xvfb, Hugo, Pandoc, Chromium, and Node.js in a single
    reproducible image.
@@ -47,12 +50,12 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
 Installation & Container Workflow
 =================================
 
-Run builds directly inside the ``doxtr/reactor:0.1.14`` container or locally in
+Run builds directly inside the ``doxtr/reactor:0.1.18`` container or locally in
 a Python virtual environment:
 
 .. code-block:: bash
 
-   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.14'
+   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.18'
    pip install doxtr-theme-aubergine doxtr-html-layout-atlas \
        doxtr-pdf-layout-atlas doxtr-epub-layout-atlas doxtr-cli
 

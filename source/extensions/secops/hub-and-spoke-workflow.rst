@@ -98,12 +98,15 @@ Scoped ``.xlsx`` round-trip
 Each ``team-<name>.xlsx`` workbook contains:
 
 - **``Action Queue`` tab**:
+
   - **Application Health Summary** banner comparing all apps owned by the team.
   - **Locked read-only context columns** (``item_id``, ``target_id``, ``target_name``, ``component``, ``type``, ``title``, ``severity``, live ``priority`` formula, live ``score`` formula, ``due_date``, ``flags``).
   - **4 core green editable columns**: ``status``, ``planned_pi_sprint``, ``ticket``, ``notes``.
   - **Collapsible optional triage columns** (grouped with ``[+]``): ``compensating_control``, ``reachability``, ``current_version``, ``planned_date``, ``remediation_type``, ``resolved_at``.
   - Soft sheet protection keeps AutoFilter, sorting, and column-group expand/collapse enabled while protecting read-only cells.
+
 - **``New Findings`` tab**:
+
   - Team-scoped ``target_id`` dropdown, ``item_type``, ``title``, offline 3×3 **Impact × Exploitability** selector (auto-computing ``severity`` & ``exploit_maturity``), and optional ``item_id`` (leave blank for deterministic ``SEC-<team>-NNN``, or supply ``CVE-YYYY-NNNN`` for offline cache enrichment).
 - **Hidden ``_lists`` & ``_meta`` tabs**: Dropdown catalogs and baseline fingerprints for tamper/conflict detection.
 

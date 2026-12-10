@@ -71,6 +71,33 @@ toggling light/dark mode normally without interference. Set
 ``html_theme_options = {"enable_tron_easter_egg": False}`` to disable it.
 
 
+LCARS (Star Trek PADD Suite & Red Alert Mode)
+---------------------------------------------
+
+``doxtr-theme-lcars`` pairs Star Trek PADD/LCARS styling across light and dark
+modes: a deep space void palette (``#05060A`` / ``#0E111A``) with Okuda amber
+(``#FF9C33``), galactic lilac (``#CC99FF``), ice blue (``#7FB8FF``), warm peach
+(``#FFCC99``), and science teal (``#52D9A8``) in dark mode, and a Starfleet
+Daylight Technical Manual palette (``#F6F3EC`` / ``#ECE6DA``) with ochre amber
+(``#964500``), Starfleet violet (``#61348C``), cobalt blue (``#1F4B99``), and
+science emerald (``#0A644C``) in light mode. Bundles static **Antonio**,
+**Barlow**, and **Share Tech Mono** fonts across HTML
+(``doxtr-html-layout-lcars`` / ``doxtr_lcars``), LuaLaTeX PDF
+(``doxtr-pdf-layout-lcars``, featuring a full-bleed PADD title cover and
+mirrored ``twoside`` running LCARS rails), and EPUB3 (``doxtr-epub-layout-lcars``):
+
+.. code-block:: python
+
+   # Automatically applies LCARS Light/Dark + Antonio/Barlow/Share Tech Mono across LCARS HTML, PDF & EPUB
+   extensions = ["doxtr_theme_lcars"]
+
+In HTML builds using ``doxtr_html_layout_lcars`` / ``doxtr_lcars``,
+``html_theme_options`` supports ``lcars_bezel`` (``True`` / ``False``),
+``lcars_palette`` (``"classic"`` / ``"picard"``), and ``enable_red_alert``
+(``True`` / ``False``). Type ``redalert`` anywhere outside text inputs to toggle
+Starfleet **Red Alert** mode.
+
+
 Solarized (Color & Typography Showcase)
 ---------------------------------------
 

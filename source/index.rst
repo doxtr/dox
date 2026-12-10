@@ -6,10 +6,11 @@ Doxtr Documentation
 
 Welcome to **Doxtr** — an integrated documentation framework built on top of
 `Sphinx <https://www.sphinx-doc.org/>`_.  Doxtr combines a unified multi-target
-theming engine (with built-in **Aubergine**, **Solarized**, and **Core**
-themes), visual diagram pipelines (D2 multi-board, Draw.io, PlantUML), structured
-tables and roadmaps (``doxtr-data-core``, ``doxtr-smart-table``,
-``doxtr-roadmap``), synced task management (``doxtr-doto``), cross-linking
+theming engine (with built-in **Aubergine**, **Grid**, **LCARS**, **Solarized**,
+and **Core** themes), visual diagram pipelines (D2 multi-board, Draw.io,
+PlantUML), structured tables, roadmaps, and security remediation tracking
+(``doxtr-data-core``, ``doxtr-smart-table``, ``doxtr-roadmap``,
+``doxtr-secops``), synced task management (``doxtr-doto``), cross-linking
 (``doxtr-xlink``), sheet-music engraving (``doxtr-music``), Hugo, AsciiDoc, and
 Confluence exporters, fail-closed RAG indexing, a project orchestration CLI
 (``doxtr-cli``), and containerised builds in ``doxtr/reactor``.
@@ -58,7 +59,7 @@ Confluence exporters, fail-closed RAG indexing, a project orchestration CLI
 
 .. rubric:: Quick Start
 
-Inside the ``doxtr/reactor:0.1.14`` container, use ``doxtr-cli`` (driven by
+Inside the ``doxtr/reactor:0.1.18`` container, use ``doxtr-cli`` (driven by
 :file:`doxtr.toml`) to build, verify, bundle, and serve the HTML site, dual
 light/dark PDFs, and EPUB3 editions from any Doxtr project:
 
