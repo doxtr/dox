@@ -1,6 +1,6 @@
 {
 "name": "Doxamples",
-"image": "docker.io/doxtr/reactor:0.1.18",
+"image": "docker.io/doxtr/reactor:0.1.19",
 "forwardPorts": [
     8018
 ],

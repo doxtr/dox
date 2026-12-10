@@ -85,6 +85,13 @@ with:
    pi = { file = "data/pi_sprints.csv", section = "PI" }
    sprint = { file = "data/pi_sprints.csv", section = "Sprint" }
 
+.. note::
+
+   Shared ``doxtr-roadmap`` CSV calendars using display ``section`` labels
+   (such as ``PI Rhythm`` or ``PI Sprints``) are classified automatically from
+   the ``[calendars]`` key, ``section`` name, optional ``kind = "pi" | "sprint"``
+   (or ``role``), or CSV ``row_group`` column.
+
 Scoped ``.xlsx`` round-trip
 ===========================
 

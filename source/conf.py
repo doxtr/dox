@@ -10,8 +10,8 @@ project = 'Doxtr Documentation'
 copyright = '2026, Doxtr Doc'
 author = 'Doxtr Doc'
 
-version = '0.3.0'
-release = '0.3.0'
+version = '0.3.1'
+release = '0.3.1'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
