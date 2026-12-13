@@ -60,7 +60,7 @@ containerised builds in ``doxtr/reactor``.
 
 .. rubric:: Quick Start
 
-Inside the ``doxtr/reactor:0.1.21`` container, use ``doxtr-cli`` (driven by
+Inside the ``doxtr/reactor:0.1.22`` container, use ``doxtr-cli`` (driven by
 :file:`doxtr.toml`) to build, verify, bundle, and serve the HTML site, dual
 light/dark PDFs, and EPUB3 editions from any Doxtr project:
 
