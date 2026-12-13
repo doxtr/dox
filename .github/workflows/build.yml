@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      reactor_tag:
+        description: 'Optional doxtr/reactor tag override (defaults to latest released tag)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -35,8 +40,25 @@ jobs:
         with:
           lfs: true
 
+      - name: Resolve latest released doxtr/reactor image tag
+        id: reactor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.reactor_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh api repos/doxtr/reactor/releases/latest --jq '.tag_name' | sed 's/^v//')
+          fi
+          if [ -z "$TAG" ]; then
+            echo "ERROR: Unable to resolve latest doxtr/reactor release tag" >&2
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "image=doxtr/reactor:${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Using Reactor image: doxtr/reactor:${TAG}"
+
       - name: Pull container image
-        run: docker pull doxtr/reactor:0.1.19
+        run: docker pull "${{ steps.reactor.outputs.image }}"
 
       - name: Build and verify HTML, light/dark PDF, EPUB3, and downloads via doxtr-cli
         run: |
@@ -45,13 +67,14 @@ jobs:
             -e HOST_GID=$(id -g) \
             -e GITHUB_SHA=${{ github.sha }} \
             -e GITHUB_REF_NAME=${{ github.ref_name }} \
+            -e REACTOR_TAG="${{ steps.reactor.outputs.tag }}" \
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
-            doxtr/reactor:0.1.19 \
+            "${{ steps.reactor.outputs.image }}" \
             bash -euo pipefail -c '
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
-              python -c "import importlib.util, doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_theme_grid, doxtr_theme_lcars, doxtr_html_layout_core, doxtr_html_layout_atlas, doxtr_html_layout_grid, doxtr_html_layout_lcars, doxtr_pdf_layout_core, doxtr_pdf_layout_atlas, doxtr_pdf_layout_grid, doxtr_pdf_layout_lcars, doxtr_epub_layout_core, doxtr_epub_layout_atlas, doxtr_epub_layout_grid, doxtr_epub_layout_lcars, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_mdr, doxtr_music, doxtr_roadmap, doxtr_secops, doxtr_hugo, doxtr_rag, doxtr_xlink; legacy = [m for m in \"doxtr_html_theme_core doxtr_pdf_theme_core doxtr_epub_theme_core doxtr_html_theme_aubergine doxtr_pdf_theme_aubergine doxtr_epub_theme_aubergine\".split() if importlib.util.find_spec(m)]; assert not legacy, legacy; versions = (doxtr_theme_core.__version__, doxtr_html_layout_core.__version__, doxtr_html_layout_atlas.__version__, doxtr_html_layout_grid.__version__, doxtr_html_layout_lcars.__version__, doxtr_epub_layout_core.__version__, doxtr_epub_layout_atlas.__version__, doxtr_epub_layout_grid.__version__, doxtr_epub_layout_lcars.__version__, doxtr_pdf_layout_lcars.__version__, doxtr_theme_grid.__version__, doxtr_theme_lcars.__version__, doxtr_xlink.__version__, doxtr_doto.__version__, doxtr_roadmap.__version__, sphinxcontrib.drawio.__version__, doxtr_secops.__version__, doxtr_d2.__version__, doxtr_smart_table.__version__); assert versions == (\"0.8.1\", \"0.2.0\", \"0.2.0\", \"0.1.1\", \"0.1.1\", \"0.1.1\", \"0.1.1\", \"0.1.1\", \"0.1.0\", \"0.1.0\", \"0.1.0\", \"0.1.0\", \"2.2.1\", \"0.6.1\", \"0.5.0\", \"0.2.0\", \"0.3.1\", \"0.5.3\", \"0.1.2\"), versions; print(\"All 31 Doxtr packages importable inside reactor 0.1.19 with zero legacy theme packages!\")"
+              python -c "import importlib.util, os, doxtr_theme_core, doxtr_theme_aubergine, doxtr_theme_solarized, doxtr_theme_grid, doxtr_theme_lcars, doxtr_html_layout_core, doxtr_html_layout_atlas, doxtr_html_layout_grid, doxtr_html_layout_lcars, doxtr_pdf_layout_core, doxtr_pdf_layout_atlas, doxtr_pdf_layout_grid, doxtr_pdf_layout_lcars, doxtr_epub_layout_core, doxtr_epub_layout_atlas, doxtr_epub_layout_grid, doxtr_epub_layout_lcars, doxtr_cli, doxtr_asciidoc, sphinxcontrib.drawio, doxtr_d2, doxtr_data_core, doxtr_smart_table, doxtr_doto, doxtr_mdr, doxtr_music, doxtr_roadmap, doxtr_secops, doxtr_hugo, doxtr_rag, doxtr_xlink; legacy = [m for m in \"doxtr_html_theme_core doxtr_pdf_theme_core doxtr_epub_theme_core doxtr_html_theme_aubergine doxtr_pdf_theme_aubergine doxtr_epub_theme_aubergine\".split() if importlib.util.find_spec(m)]; assert not legacy, legacy; print(\"All 31 Doxtr packages importable inside reactor \" + os.environ.get(\"REACTOR_TAG\", \"?\") + \" with zero legacy theme packages:\", {\"theme_core\": doxtr_theme_core.__version__, \"cli\": doxtr_cli.__version__, \"secops\": doxtr_secops.__version__, \"d2\": doxtr_d2.__version__, \"doto\": doxtr_doto.__version__, \"roadmap\": doxtr_roadmap.__version__})"
 
               doxtr-secops --help >/dev/null
               doxtr --version
