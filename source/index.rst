@@ -12,8 +12,9 @@ PlantUML), structured tables, roadmaps, and security remediation tracking
 (``doxtr-data-core``, ``doxtr-smart-table``, ``doxtr-roadmap``,
 ``doxtr-secops``), synced task management (``doxtr-doto``), cross-linking
 (``doxtr-xlink``), sheet-music engraving (``doxtr-music``), Hugo, AsciiDoc, and
-Confluence exporters, fail-closed RAG indexing, a project orchestration CLI
-(``doxtr-cli``), and containerised builds in ``doxtr/reactor``.
+Confluence exporters, curated document/section slicing (``doxtr-slice``),
+fail-closed RAG indexing, a project orchestration CLI (``doxtr-cli``), and
+containerised builds in ``doxtr/reactor``.
 
 .. only:: html and not epub
 

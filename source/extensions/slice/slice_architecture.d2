@@ -1,0 +1,26 @@
+direction: right
+
+kb: Full Knowledge Base {
+  index: "Master index.rst\n& Part / Chapter Tree"
+  docs: "RST & MyST Docs\n+ Inline Directives"
+  assets: "Images, _dark Variants,\nTables, D2 / Draw.io,\n.xlink & .bib"
+}
+
+engine: doxtr-slice {
+  scanner: "Fast AST & Syntax\nScanner (RST + MyST)"
+  config: "Slice Profile (.toml)\nor Interactive Textual TUI"
+  resolver: "Plan & Link Policy\nResolver"
+}
+
+outputs: Distributable Excerpts {
+  compiled: "Mode 1: Compiled Slicing\n(HTML, Light/Dark PDF, EPUB3,\nslice-report.json)"
+  export: "Mode 2: Standalone Export\n(Editable Sphinx + doxtr.toml\n& Collected Assets)"
+}
+
+kb.index -> engine.scanner
+kb.docs -> engine.scanner
+kb.assets -> engine.resolver
+engine.scanner -> engine.resolver
+engine.config -> engine.resolver
+engine.resolver -> outputs.compiled: "In-flight doctree pruning\n& confdir shim"
+engine.resolver -> outputs.export: "Line-accurate slicing\n& asset collector"

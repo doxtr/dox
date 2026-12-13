@@ -1,0 +1,44 @@
+schema_version = 1
+
+[slice]
+name = "diagrams-primer"
+title = "Doxtr Diagrams & Getting Started Primer"
+subtitle = "Curated Architecture, Images, and D2 Extract"
+author = "Doxtr Team"
+version = "0.3.1"
+structure = "custom"
+include_intro = true
+preserve_section_nesting = true
+replace_root_body = true
+copy_source = false
+preface = "A curated excerpt from the Doxtr documentation covering core builds, dual-scheme images, and themed D2 diagrams."
+
+[links]
+unresolved = "plain"
+plain_suffix = " (see full Doxtr documentation)"
+report = true
+
+[output]
+latex_toplevel_sectioning = "auto"
+
+[[group]]
+id = "orientation"
+title = "Orientation & Media"
+preface = "Core container workflow, site builds, and dual light/dark images."
+
+  [[group.include]]
+  target = "guide/getting-started"
+  sections = ["what-is-doxtr", "building-html-dual-light-dark-pdfs-and-epub3"]
+  include_intro = false
+
+  [[group.include]]
+  target = "basics/images/images"
+  sections = ["image-directive", "figure-directive"]
+  include_intro = true
+
+[[group]]
+id = "diagrams"
+title = "Diagram Pipelines"
+
+  [[group.include]]
+  target = "extensions/diagrams/d2/d2"

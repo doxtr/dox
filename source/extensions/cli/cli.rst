@@ -16,7 +16,9 @@ Installation
 .. code-block:: bash
 
    pip install doxtr-cli
-   # With live-watch and Sphinx dependencies:
+   # With curated knowledge-base slicing support (doxtr build --slice):
+   pip install "doxtr-cli[slice]"
+   # With live-watch, Sphinx, and slicing dependencies:
    pip install "doxtr-cli[all]"
 
 Commands Overview
@@ -34,7 +36,8 @@ Commands Overview
        targets (``html``, ``pdf``, ``pdf-light``, ``pdf-dark``, ``epub``,
        ``epub-auto``, ``epub-light``, ``epub-dark``, ``bundle``, ``site``,
        ``all``), arbitrary ``--builder`` flags (e.g. ``hugo``, ``asciidoc``),
-       and ``-D NAME=VALUE`` Sphinx defines.
+       curated knowledge-base slices via ``--slice <profile|path>``, and
+       ``-D NAME=VALUE`` Sphinx defines.
    * - ``doxtr bundle``
      - Copies built PDFs and enabled EPUB3 variants into
        ``_static/downloads/``, writes ``.nojekyll``, and generates SHA-256
@@ -44,7 +47,9 @@ Commands Overview
        ``@font-face`` web fonts on disk and in CSS, PDF headers, EPUB3 XML &
        embedded fonts, and ``artifacts.json`` SHA-256 digests.
    * - ``doxtr clean``
-     - Safely removes the resolved build directory before or between builds.
+     - Safely removes the resolved build directory (or only the isolated
+       ``build/slices/<name>/`` directory when ``--slice <profile|path>`` is
+       given) before or between builds.
    * - ``doxtr release``
      - Production build: light PDF, dark PDF, enabled EPUB3 variants, HTML site,
        bundled PDF/EPUB download artifacts + SHA-256 ``artifacts.json`` manifest,
@@ -64,7 +69,8 @@ Commands Overview
        ``--pdf-pngs``), XML-validated EPUB3, and light/dark HTML & EPUB
        viewport screenshots via headless Chromium CDP.
    * - ``doxtr serve``
-     - Serves built documentation or live theme previews via either Reactor's
+     - Serves built documentation (or a built slice's HTML output via
+       ``--slice <profile|path>``) or live theme previews via either Reactor's
        ``nginx`` (``default.template``) or a pure-Python multi-version
        ``ThreadingHTTPServer`` supporting ``/versions.json``,
        ``/?scheme=dark|light``, ``--theme``, and ``--watch`` incremental
@@ -93,6 +99,27 @@ Local & CI Site Builds
    doxtr build --builder hugo
    doxtr verify
    doxtr clean
+
+Curated Slice Builds (``--slice``)
+----------------------------------
+
+Install ``doxtr-cli[slice]`` (or ``doxtr-slice``) to build, clean, or serve
+curated knowledge-base subsets in isolated ``build/slices/<name>/`` directories
+without altering the full site build or leaking raw ``_sources/``:
+
+.. code-block:: bash
+
+   # Build HTML, light/dark PDF, EPUB3, downloads bundle, and verify for a slice profile
+   doxtr build --slice diagrams-primer --clean --verify
+
+   # Serve only the sliced HTML build locally with live rebuild watch
+   doxtr serve --slice diagrams-primer --watch --port 8008
+
+   # Clean only build/slices/diagrams-primer/
+   doxtr clean --slice diagrams-primer
+
+See :doc:`../slice/slice` for profile authoring, TUI curation, and standalone
+Sphinx project export.
 
 Production Release & Staging
 ----------------------------
@@ -207,6 +234,10 @@ are expanded automatically in Confluence fields.
    host = "0.0.0.0"
    versions_dir = "build/versions"
    nginx_template = "/workspaces/docs/reactor/default.template"
+
+   [slices]
+   directory = "slices"
+   build_subdir = "slices"
 
 Exit Codes
 ==========

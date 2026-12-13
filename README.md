@@ -20,7 +20,7 @@ All offline editions are built alongside the HTML site and deployed to GitHub Pa
 
 1. **Part I — Doxtr Guide**: Introduction, container setup (`doxtr/reactor:0.1.19`), building HTML/PDF/EPUB, Aubergine smart search, theme configuration, and extension hooks.
 2. **Part II — Basic Elements**: reStructuredText fundamentals (typography, sectioning, tables, lists, admonitions, containers, images, todos, code blocks).
-3. **Part III — Extensions**: Complete reference and live examples for `doxtr-cli`, `doxtr-xlink`, `doxtr-data-core`, `doxtr-roadmap`, `doxtr-smart-table`, `doxtr-secops`, `doxtr-doto`, PDF theming, diagrams (`doxtr-d2`, `doxtr-drawio`, PlantUML, `sphinx-diagrams`), `doxtr-music`, `doxtr-hugo`, `doxtr-rag`, `doxtr-asciidoc`, `sphinx-needs`, HTTP/OpenAPI, and icons.
+3. **Part III — Extensions**: Complete reference and live examples for `doxtr-cli`, `doxtr-slice`, `doxtr-xlink`, `doxtr-data-core`, `doxtr-roadmap`, `doxtr-smart-table`, `doxtr-secops`, `doxtr-doto`, PDF theming, diagrams (`doxtr-d2`, `doxtr-drawio`, PlantUML, `sphinx-diagrams`), `doxtr-music`, `doxtr-hugo`, `doxtr-rag`, `doxtr-asciidoc`, `sphinx-needs`, HTTP/OpenAPI, and icons.
 4. **Part IV — Mastery**: Complete guide to custom theming — separating color/font/brand `ThemeSpec` packages from HTML, LuaLaTeX PDF, and EPUB3 layout theme cores.
 
 ## Building Locally
@@ -29,6 +29,7 @@ Run builds inside `doxtr/reactor:0.1.19` using `doxtr-cli` (configured via `doxt
 
 ```bash
 doxtr build --clean --verify   # Clean build of HTML, PDFs, EPUBs, downloads bundle, and verification
+doxtr build --slice diagrams-primer --clean --verify  # Isolated curated slice build -> build/slices/diagrams-primer/
 doxtr build html               # -> build/html/
 doxtr build pdf                # -> build/latex/doxtr-light.pdf & doxtr-dark.pdf
 doxtr build epub               # -> build/epub/doxtr*.epub (auto, light, dark)

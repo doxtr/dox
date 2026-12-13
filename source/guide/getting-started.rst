@@ -37,11 +37,13 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
      regex tag patterns, BibTeX generation, and VS Code snippet export).
    - **Publishing**: ``doxtr-music`` (ChordPro, MusicXML, ABC notation, and
      transposition across HTML/PDF/EPUB).
-3. **Exporters, CLI & AI Tooling**: Export documentation trees to Hugo
+3. **Slicing, Exporters, CLI & AI Tooling**: Extract curated HTML/PDF/EPUB3
+   excerpts or standalone Sphinx projects (``doxtr-slice``,
+   :doc:`../extensions/slice/slice`), export documentation trees to Hugo
    (``doxtr-hugo``), AsciiDoc/Antora (``doxtr-asciidoc``), Confluence
    (``sphinxcontrib-confluencebuilder``), or fail-closed dual-store ChromaDB RAG
-   indices (``doxtr-rag``), and orchestrate release/test/preview/serve pipelines
-   with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
+   indices (``doxtr-rag``), and orchestrate release/test/preview/serve/slice
+   pipelines with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
 4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.19``): Pre-packages Python,
    Sphinx 9, full TeX Live with LuaLaTeX, Ubuntu/Lato/Spectral/IBM Plex fonts,
    PlantUML, D2, Draw.io + Xvfb, Hugo, Pandoc, Chromium, and Node.js in a single
@@ -83,6 +85,9 @@ In a Doxtr project configured with ``doxtr.toml``, ``doxtr_theme_aubergine``,
 
    # Build everything cleanly, bundle downloads + artifacts.json, and verify all outputs
    doxtr build --clean --verify
+
+   # Build an isolated curated slice excerpt -> build/slices/diagrams-primer/
+   doxtr build --slice diagrams-primer --clean --verify
 
    # Build HTML with live light/dark CSS tokens and smart search index
    doxtr build html

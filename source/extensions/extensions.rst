@@ -17,6 +17,7 @@ interactive configuration examples, CLI orchestration, and live directives.
    :maxdepth: 4
 
    cli/cli
+   slice/slice
    xlink/xlink
    data-core/data-core
    roadmap/roadmap
