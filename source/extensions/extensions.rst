@@ -27,6 +27,7 @@ interactive configuration examples, CLI orchestration, and live directives.
    pdf-theming/pdf-theming
    diagrams/diagrams
    music/music
+   prez/prez
    hugo/hugo
    rag/rag
    asciidoc/asciidoc

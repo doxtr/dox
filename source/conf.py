@@ -10,8 +10,8 @@ project = 'Doxtr Documentation'
 copyright = '2026, Doxtr Doc'
 author = 'Doxtr Doc'
 
-version = '0.4.0'
-release = '0.4.0'
+version = '0.5.0'
+release = '0.5.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -36,6 +36,7 @@ extensions = [
     'doxtr_doto',
     'doxtr_hugo',
     'doxtr_music',
+    'doxtr_prez',
     'sphinx_needs',
 ]
 
@@ -256,3 +257,16 @@ doxtr_secops_period_calendars = {
     "secops-sprint": {"file": "extensions/secops/files/pi_sprints.csv", "section": "Sprint"},
 }
 # --- END doxtr-secops CONFIGURATION ---
+
+#######################################
+#      doxtr-prez configuration       #
+#######################################
+
+doxtr_prez_transition = "slide"
+doxtr_prez_transition_speed = "default"
+doxtr_prez_background_transition = "fade"
+doxtr_prez_aspect_ratio = "16:9"
+doxtr_prez_export_beamer_pdf = True
+doxtr_prez_pdf_embed_mode = "frames"
+doxtr_prez_youtube_privacy_enhanced = True
+# --- END doxtr-prez CONFIGURATION ---

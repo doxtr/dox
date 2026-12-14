@@ -1,0 +1,6 @@
+flowchart LR
+    RST[Sphinx Doctree] --> Cascade[3-Level Transition Cascade]
+    Cascade --> HTML[Reveal.js v5 Inline + Fullscreen]
+    Cascade --> PDF[LuaLaTeX Beamer Deck]
+    Cascade --> EPUB[Zero-JS EPUB3 Cards]
+    Cascade --> Conf[Confluence Article / Panels]

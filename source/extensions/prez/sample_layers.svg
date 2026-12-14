@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <rect x="0" y="0" width="800" height="400" rx="16" fill="#18122b" />
+  <g id="layer-base">
+    <g id="edge-gateway">
+      <rect x="48" y="130" width="180" height="110" rx="12" fill="#2d2252" stroke="#9d7be8" stroke-width="3" />
+      <text x="138" y="178" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold">Edge Gateway</text>
+      <text x="138" y="204" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">TLS + JWT Verify</text>
+    </g>
+    <g id="service-router">
+      <rect x="310" y="130" width="180" height="110" rx="12" fill="#2d2252" stroke="#38bdf8" stroke-width="3" />
+      <text x="400" y="178" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold">Service Router</text>
+      <text x="400" y="204" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">Canary Traffic Split</text>
+    </g>
+    <g id="core-worker">
+      <rect x="572" y="130" width="180" height="110" rx="12" fill="#2d2252" stroke="#34d399" stroke-width="3" />
+      <text x="662" y="178" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold">Core Worker</text>
+      <text x="662" y="204" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">Event Processor</text>
+    </g>
+    <line x1="228" y1="185" x2="310" y2="185" stroke="#cbd5e1" stroke-width="3" />
+    <line x1="490" y1="185" x2="572" y2="185" stroke="#cbd5e1" stroke-width="3" />
+  </g>
+  <g id="layer-telemetry">
+    <g id="metrics-bus">
+      <rect x="190" y="285" width="420" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
+      <text x="400" y="317" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="16" font-weight="bold">OpenTelemetry Metrics &amp; Trace Bus</text>
+      <text x="400" y="340" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="13">p99: 11.4 ms • Zero Dropped Spans</text>
+    </g>
+    <line x1="138" y1="240" x2="260" y2="285" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" />
+    <line x1="400" y1="240" x2="400" y2="285" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" />
+    <line x1="662" y1="240" x2="540" y2="285" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" />
+  </g>
+</svg>

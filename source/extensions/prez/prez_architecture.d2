@@ -1,0 +1,58 @@
+direction: right
+
+author: "Author RST / MyST"
+doxtr_prez: "doxtr-prez Compiler" {
+  link: layers.pipeline
+}
+outputs: "Multi-Format Outputs" {
+  link: layers.targets
+}
+author -> doxtr_prez -> outputs
+
+layers: {
+  pipeline: "Compiler Pipeline" {
+    direction: right
+    ast: "Slide AST & 3-Level Cascade"
+    theme: "Doxtr Theme Bridge"
+    diagrams: "Diagram Zoom Engine" {
+      link: layers.zoom_engine
+    }
+    ast -> theme -> diagrams
+
+    layers: {
+      zoom_engine: "Zoom & Crop Engine" {
+        direction: right
+        d2_svg: "D2 Board Manifest"
+        bbox: "Shape BBox & Camera ROI"
+        trim: "Beamer PDF Crop"
+        d2_svg -> bbox -> trim
+      }
+    }
+  }
+
+  targets: "Output Targets" {
+    direction: right
+    html: "Reveal.js v5 HTML"
+    beamer: "LuaLaTeX Beamer PDF"
+    epub: "Zero-JS EPUB3"
+    conf: "Confluence Article"
+  }
+}
+
+scenarios: {
+  pdf_export: {
+    outputs.style.stroke: "#f59e0b"
+    outputs.style.stroke-width: 3
+    doxtr_prez -> beamer_pdf: "LuaLaTeX Pass"
+    beamer_pdf: "Stand-alone & Frames PDF"
+  }
+}
+
+steps: {
+  parse: {
+    author -> doxtr_prez: "1. Parse Directives & Cascade"
+  }
+  render: {
+    doxtr_prez -> outputs: "2. Emit HTML / PDF / EPUB3 / Confluence"
+  }
+}

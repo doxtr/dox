@@ -1,0 +1,16 @@
+digraph prez_outputs {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#2A1F4D", fontcolor="#F8FAFC", color="#9D7BE8"];
+  edge [color="#64748B"];
+
+  deck [label="presentation / deck"];
+  reveal [label="Reveal.js HTML"];
+  beamer [label="LuaLaTeX Beamer PDF"];
+  epub [label="EPUB3 Static Cards"];
+  conf [label="Confluence Storage"];
+
+  deck -> reveal;
+  deck -> beamer;
+  deck -> epub;
+  deck -> conf;
+}

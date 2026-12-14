@@ -11,7 +11,8 @@ and **Core** themes), visual diagram pipelines (D2 multi-board, Draw.io,
 PlantUML), structured tables, roadmaps, and security remediation tracking
 (``doxtr-data-core``, ``doxtr-smart-table``, ``doxtr-roadmap``,
 ``doxtr-secops``), synced task management (``doxtr-doto``), cross-linking
-(``doxtr-xlink``), sheet-music engraving (``doxtr-music``), Hugo, AsciiDoc, and
+(``doxtr-xlink``), sheet-music engraving (``doxtr-music``), embedded and Beamer
+presentations (``doxtr-prez``), Hugo, AsciiDoc, and
 Confluence exporters, curated document/section slicing (``doxtr-slice``),
 fail-closed RAG indexing, a project orchestration CLI (``doxtr-cli``), and
 containerised builds in ``doxtr/reactor``.
@@ -60,7 +61,7 @@ containerised builds in ``doxtr/reactor``.
 
 .. rubric:: Quick Start
 
-Inside the ``doxtr/reactor:0.1.23`` container, use ``doxtr-cli`` (driven by
+Inside the ``doxtr/reactor:0.1.24`` container, use ``doxtr-cli`` (driven by
 :file:`doxtr.toml`) to build, verify, bundle, and serve the HTML site, dual
 light/dark PDFs, and EPUB3 editions from any Doxtr project:
 

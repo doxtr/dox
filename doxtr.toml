@@ -1,6 +1,6 @@
 [project]
 name = "dox"
-version = "0.4.0"
+version = "0.5.0"
 source_dir = "source"
 build_dir = "build"
 latex_name = "doxtr"
@@ -35,6 +35,7 @@ required_html_pages = [
   "mastery/mastery.html",
   "extensions/cli/cli.html",
   "extensions/slice/slice.html",
+  "extensions/prez/prez.html",
 ]
 check_html_fonts = true
 check_epub_xml = true

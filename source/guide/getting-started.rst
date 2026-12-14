@@ -36,7 +36,9 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
      ``sphinx-diagrams``, and ``doxtr-xlink`` (cross-referenced link vaults,
      regex tag patterns, BibTeX generation, and VS Code snippet export).
    - **Publishing**: ``doxtr-music`` (ChordPro, MusicXML, ABC notation, and
-     transposition across HTML/PDF/EPUB).
+     transposition across HTML/PDF/EPUB) and ``doxtr-prez`` (embedded Reveal.js
+     HTML presentations with fullscreen deep-linking, interactive diagram
+     layer-zoom, LuaLaTeX Beamer PDFs, EPUB3 cards, and Confluence flattening).
 3. **Slicing, Exporters, CLI & AI Tooling**: Extract curated HTML/PDF/EPUB3
    excerpts or standalone Sphinx projects (``doxtr-slice``,
    :doc:`../extensions/slice/slice`), export documentation trees to Hugo
@@ -44,7 +46,7 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
    (``sphinxcontrib-confluencebuilder``), or fail-closed dual-store ChromaDB RAG
    indices (``doxtr-rag``), and orchestrate release/test/preview/serve/slice
    pipelines with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
-4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.23``): Pre-packages Python,
+4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.24``): Pre-packages Python,
    Sphinx 9, full TeX Live with LuaLaTeX, Ubuntu/Lato/Spectral/IBM Plex fonts,
    PlantUML, D2, Draw.io + Xvfb, Hugo, Pandoc, Chromium, and Node.js in a single
    reproducible image.
@@ -52,12 +54,12 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
 Installation & Container Workflow
 =================================
 
-Run builds directly inside the ``doxtr/reactor:0.1.23`` container or locally in
+Run builds directly inside the ``doxtr/reactor:0.1.24`` container or locally in
 a Python virtual environment:
 
 .. code-block:: bash
 
-   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.23'
+   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.24'
    pip install doxtr-theme-aubergine doxtr-html-layout-atlas \
        doxtr-pdf-layout-atlas doxtr-epub-layout-atlas doxtr-cli
 
