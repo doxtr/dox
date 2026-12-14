@@ -37,9 +37,12 @@ When to use each directive
    * - Directive / Role
      - Primary Use Case
      - When to Choose It
+   * - ``.. secops-active-findings::``
+     - Finding-centric active work dashboard grouped by ``Type + KEV`` (or ``status``, ``priority``, ``severity``, ``pi``)
+     - Seeing which CVEs, Security Advisories (``secadv``), Risks, Bug Bounties, and Incidents teams are still working on, with live progress bars and client-side regrouping.
    * - ``.. secops-filter-bar::``
      - Offline cascading SAFe pill filter bar (``file://``-safe)
-     - Top of VS, ART, or Team portal pages so leadership can slice Value Stream → ART → Team → Target → Priority → State → PI in one click.
+     - Top of VS, ART, or Team portal pages so leadership can slice Value Stream → ART → Team → Target → Category → KEV → Priority → Severity → Work Status → State → PI in one click.
    * - ``.. secops-app-health::``
      - Side-by-side Application Health Summary Strip
      - Comparing all targets/applications owned by a team or ART (Max Score, Active Incidents, SLA Breaches, P0/P1 counts) across HTML, PDF, EPUB, and Confluence.
@@ -50,7 +53,7 @@ When to use each directive
      - Executive KPIs + Open/Closed & Time-to-Fix charts
      - Top of a security posture page, team scorecard, or quarterly review to show open/closed ratios, overdue counts, KEV backlog, and mean/median TTF.
    * - ``.. secops-view::``
-     - Unified configurable view (``:view: table | matrix | summary | timeline | top-actions | app-health``)
+     - Unified configurable view (``:view: table | matrix | summary | timeline | top-actions | app-health | active-findings``)
      - Single canonical directive when switching rendering modes dynamically or scripting documentation templates.
    * - ``.. secops-table::``
      - Detailed finding-by-target audit table

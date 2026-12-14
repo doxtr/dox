@@ -1,11 +1,11 @@
 Views, filtering, grouping, and sorting
 ****************************************
 
-All directives (``.. secops-view::``, ``.. secops-table::``,
-``.. secops-matrix::``, ``.. secops-summary::``, ``.. secops-timeline::``,
-``.. secops-top-actions::``, ``.. secops-app-health::``, and
-``.. secops-filter-bar::``) share the same SAFe filtering, grouping, and
-sorting pipeline.
+All directives (``.. secops-active-findings::``, ``.. secops-view::``,
+``.. secops-table::``, ``.. secops-matrix::``, ``.. secops-summary::``,
+``.. secops-timeline::``, ``.. secops-top-actions::``,
+``.. secops-app-health::``, and ``.. secops-filter-bar::``) share the same
+SAFe filtering, grouping, and sorting pipeline.
 
 Open critical & high triage queue
 =================================
@@ -80,15 +80,22 @@ while keeping personal/homelab assets separate:
 Executive views & offline SAFe pill filtering
 ---------------------------------------------
 
-Combine ``.. secops-filter-bar::``, ``.. secops-app-health::``, and
-``.. secops-top-actions::`` for a 100% offline, ``file://``-compatible VS/ART
-triage portal:
+Combine ``.. secops-filter-bar::``, ``.. secops-active-findings::``,
+``.. secops-app-health::``, and ``.. secops-top-actions::`` for a 100%
+offline, ``file://``-compatible VS/ART triage portal:
 
 .. code-block:: rst
 
-   .. secops-filter-bar:: Filter by SAFe Hierarchy
-      :facets: vs,art,team,target,priority,state,pi
+   .. secops-filter-bar:: Filter by SAFe Hierarchy & Category
+      :facets: vs,art,team,target,category,kev,priority,severity,status,state,pi
       :scope: enterprise
+
+   .. secops-active-findings:: Ongoing Security Work (Type + KEV)
+      :team: !Homelab
+      :group-by: type-kev
+      :type: cve,secadv,risk
+      :scope: enterprise
+      :today: 2026-10-20
 
    .. secops-app-health:: Application Health Summary
       :team: !Homelab
@@ -101,9 +108,24 @@ triage portal:
       :scope: enterprise
       :today: 2026-10-20
 
-.. secops-filter-bar:: Filter by SAFe Hierarchy
-   :facets: vs,art,team,target,priority,state,pi
+.. secops-filter-bar:: Filter by SAFe Hierarchy & Category
+   :facets: vs,art,team,target,category,kev,priority,severity,status,state,pi
    :scope: enterprise
+
+Active Findings Dashboard (``Type + KEV`` grouping)
+---------------------------------------------------
+
+``.. secops-active-findings::`` aggregates exposures per finding (CVE,
+Security Advisory / ``secadv``, Risk, Bug Bounty, Incident) so teams and
+leadership immediately see what is still being worked on, grouped by
+``type-kev`` (e.g. ``CVE (KEV)`` before non-KEV ``CVE``) with closed-target
+progress bars, active work status, and client-side regrouping pills:
+
+.. secops-active-findings:: Ongoing Security Work (Type + KEV)
+   :team: !Homelab
+   :group-by: type-kev
+   :scope: enterprise
+   :today: 2026-10-20
 
 .. secops-app-health:: Application Health Summary
    :team: !Homelab

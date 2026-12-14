@@ -160,3 +160,4 @@ commands:
 - ``make secops-export ART=Payments-ART`` → generates scoped ``.xlsx`` files in ``outbox/``.
 - ``make secops-ingest`` (or ``make secops-tui``) → validates & merges returned ``inbox/*.xlsx`` files into Git-diffable sharded CSVs.
 - ``make secops-build`` → compiles 100% self-contained offline HTML (``file://`` cascading SAFe pill filters) and PDF reports.
+- ``doxtr-secops status --group-by type-kev`` → prints terminal **Application Health**, **What Each Team Must Do First**, and **Active Security Findings** (``Type + KEV``) tables.

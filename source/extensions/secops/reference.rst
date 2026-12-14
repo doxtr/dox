@@ -10,6 +10,8 @@ Directives
 
    * - Directive
      - Description
+   * - ``.. secops-active-findings:: [title]``
+     - Finding-centric active work dashboard (shorthand for ``:view: active-findings``; defaults to ``:group-by: type-kev``).
    * - ``.. secops-view:: [title]``
      - Primary unified directive; selects rendering mode via ``:view:``.
    * - ``.. secops-table:: [title]``
@@ -46,7 +48,7 @@ Directive options
      - path(s) / glob(s)
      - Override individual tables (``:remediations:`` accepts comma-separated paths or globs).
    * - ``:view:``
-     - ``table`` (default), ``matrix``, ``summary``, ``timeline``, ``top-actions``, ``app-health``
+     - ``table`` (default), ``matrix``, ``summary``, ``timeline``, ``top-actions``, ``app-health``, ``active-findings`` (``findings``, ``active``)
      - Choose output visualization for ``.. secops-view::``.
    * - ``:renderer:``
      - ``auto`` (default), ``plantuml``, ``svg``
@@ -58,8 +60,8 @@ Directive options
      - ``true`` (default) | ``false``
      - Draw PI/sprint bands on timelines.
    * - ``:type:``
-     - ``cve``, ``advisory``, ``bug_bounty``, ``risk``, ``incident``
-     - Comma-separated filter (supports ``!negation``).
+     - ``cve``, ``advisory`` (alias ``secadv``), ``bug_bounty``, ``risk``, ``incident``
+     - Comma-separated filter (supports aliases and ``!negation``).
    * - ``:state:``
      - ``open``, ``closed``, or explicit status
      - Filter by open/closed bucket or exact status (supports ``!negation``).
@@ -97,17 +99,17 @@ Directive options
      - restricted Python expression
      - Sandboxed AST filter via ``doxtr-data-core`` (e.g. ``cvss_score >= 8.0 and state == 'open'``).
    * - ``:group-by:``
-     - ``none``, ``team``, ``value-stream``, ``art``, ``priority``, ``exposure``, ``internet-facing``, ``criticality``, ``data-classification``, ``target``, ``item``, ``severity``, ``pi``, ``env``, ``type``
-     - Group tables, summary metrics, or timeline sections (defaults to ``team`` for summary and top-actions, ``none`` for table).
+     - ``none``, ``type-kev`` (``cve-kev``, ``category``), ``kev``, ``status``, ``team``, ``value-stream``, ``art``, ``priority``, ``exposure``, ``internet-facing``, ``criticality``, ``data-classification``, ``target``, ``item``, ``severity``, ``pi``, ``env``, ``type``
+     - Group dashboards, tables, summary metrics, or timeline sections (defaults to ``type-kev`` for ``active-findings``, ``team`` for summary and top-actions, ``none`` for table).
    * - ``:sort:``
      - comma-separated fields
      - Prefix ``-`` or suffix ``:desc`` for descending (e.g. ``-priority,-score,raised_at``; supports ``priority``, ``score``, ``internet-facing``, ``exposure``, ``criticality``, ``severity``, ``cvss``, ``epss``, ``kev``, ``age``). Default sorts open findings by ``priority_score`` descending and elevates internet-facing targets.
    * - ``:columns:``
      - comma-separated column names
-     - Customize visible columns (``Item``, ``Priority``, ``Score``, ``Priority Drivers``, ``Signals``, ``Title``, ``Type``, ``Severity``, ``Target``, ``Target ID``, ``Exposure``, ``Internet``, ``Criticality``, ``Team``, ``Value Stream``, ``ART``, ``Env``, ``Data Class``, ``Auth``, ``Compliance``, ``Component``, ``State``, ``Status``, ``Raised``, ``Started``, ``Resolved``, ``TTF (d)``, ``Active (d)``, ``Age (d)``, ``Planned / Due``, ``Planned PI``, ``Planned Sprint``, ``Due Date``, ``Ticket``, ``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``Exploit``, ``Control``, ``Reachability``, ``CWE``, ``Reported By``, ``Current Ver``, ``Fixed Ver``, ``Notes``).
+     - Customize visible columns (``Item``, ``Category``, ``Priority``, ``Score``, ``Priority Drivers``, ``Signals``, ``Title``, ``Type``, ``Severity``, ``Target``, ``Target ID``, ``Exposure``, ``Internet``, ``Criticality``, ``Team``, ``Value Stream``, ``ART``, ``Env``, ``Data Class``, ``Auth``, ``Compliance``, ``Component``, ``State``, ``Status``, ``Raised``, ``Started``, ``Resolved``, ``TTF (d)``, ``Active (d)``, ``Age (d)``, ``Planned / Due``, ``Planned PI``, ``Planned Sprint``, ``Due Date``, ``Ticket``, ``CVEs``, ``CVSS``, ``EPSS``, ``KEV``, ``Exploit``, ``Control``, ``Reachability``, ``CWE``, ``Reported By``, ``Current Ver``, ``Fixed Ver``, ``Notes``).
    * - ``:top-n:``, ``:facets:``, ``:scope:``
      - integer / CSV / scope ID
-     - Top items per team for ``top-actions`` (default ``3``), facet list for filter bars (``vs,art,team,target,priority,state,pi``), and sync scope ID (default ``default``).
+     - Top items per team for ``top-actions`` (default ``3``), facet list for filter bars (``vs,art,team,target,category,kev,priority,severity,status,state,pi,sprint,type``), and sync scope ID (default ``default``).
    * - ``:caption:``, ``:class:``
      - string / CSS classes
      - Docutils table/figure caption and custom CSS classes.
