@@ -3,6 +3,8 @@
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import os
+
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
@@ -10,8 +12,8 @@ project = 'Doxtr Documentation'
 copyright = '2026, Doxtr Doc'
 author = 'Doxtr Doc'
 
-version = '0.5.1'
-release = '0.5.1'
+version = '0.5.3'
+release = '0.5.3'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -156,7 +158,21 @@ needs_types = [
         "prefix": "_DR",  # prefix for auto-generated IDs
         "style": "rectangle",  # style for the type in diagrams
         "color": "#BFD8D2",  # color for the type in diagrams
-    }
+    },
+    {
+        "directive": "req",
+        "title": "Requirement",
+        "prefix": "REQ-",
+        "style": "node",
+        "color": "#99CCFF",
+    },
+    {
+        "directive": "spec",
+        "title": "Specification",
+        "prefix": "SPEC-",
+        "style": "node",
+        "color": "#FEDCD2",
+    },
 ]
 needs_id_regex = r'^[a-zA-Z0-9_-]+$'  # IDs can only contain letters, numbers, underscores, and hyphens
 
@@ -182,11 +198,35 @@ needs_fields = {
             "type": "string",
         },
         "nullable": True
+    },
+    "duration": {
+        "description": "Estimated task duration in days (used by needgantt)",
+        "schema": {
+            "type": "integer",
+        },
+        "nullable": True
+    },
+    "completion": {
+        "description": "Completion percentage 0-100 (used by needgantt)",
+        "schema": {
+            "type": "integer",
+        },
+        "nullable": True
     }
 }
 
 # This is a custom setting that integrates with the xlink extension, and allows you to specify which xlink fields should be processed by the xlink extension. This is necessary because the xlink extension needs to know which fields contain xlink references, so it can process them correctly.
 xlink_needs_string_link_options = ['xlink', 'documentation']
+
+#################################
+#    PlantUML configuration     #
+#################################
+
+if os.path.isfile("/usr/share/plantuml/plantuml.jar"):
+    plantuml = "java -Djava.awt.headless=true -jar /usr/share/plantuml/plantuml.jar"
+plantuml_output_format = "svg"
+plantuml_latex_output_format = "png"
+# --- END PlantUML CONFIGURATION ---
 
 #################################
 #     Draw.io configuration     #

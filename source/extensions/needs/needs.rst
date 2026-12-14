@@ -36,7 +36,21 @@ file. Here is a basic configuration used in this project:
          "prefix": "_DR",  # prefix for auto-generated IDs
          "style": "rectangle", # style for the type in diagrams
          "color": "#BFD8D2", # color for the type in diagrams
-      }
+      },
+      {
+         "directive": "req",
+         "title": "Requirement",
+         "prefix": "REQ-",
+         "style": "node",
+         "color": "#99CCFF",
+      },
+      {
+         "directive": "spec",
+         "title": "Specification",
+         "prefix": "SPEC-",
+         "style": "node",
+         "color": "#FEDCD2",
+      },
    ]
    needs_id_regex = r'^[a-zA-Z0-9_-]+$'  # IDs can only contain letters, numbers, underscores, and hyphens
 
@@ -62,7 +76,21 @@ file. Here is a basic configuration used in this project:
                "type": "string",
          },
          "nullable": True
-      }
+      },
+      "duration": {
+         "description": "Estimated task duration in days (used by needgantt)",
+         "schema": {
+               "type": "integer",
+         },
+         "nullable": True
+      },
+      "completion": {
+         "description": "Completion percentage 0-100 (used by needgantt)",
+         "schema": {
+               "type": "integer",
+         },
+         "nullable": True
+      },
    }
 
    # Integrates sphinx-needs fields with doxtr-xlink
@@ -84,6 +112,10 @@ using ``doxtr_theme_core.resolve_container_colors``:
   ``doxtr-pdf-layout-atlas`` resolve ``needs`` dictionaries via ``dd:``
   expressions (including ``dd:primary:contrast:fg:page``) for crisp light and
   dark need boxes.
+- **Diagrams & Charts (``doxtr-image-theme``)**: ``.. needflow::``,
+  ``.. needgantt::``, ``.. needbar::``, and ``.. needpie::`` automatically
+  generate transparent backgrounds and WCAG-checked light/dark variants in
+  HTML, EPUB3, and PDF that switch automatically when toggling light/dark mode.
 
 Usage
 =====
@@ -119,3 +151,122 @@ If you try to use a field that is not configured as a xlink field, you will get 
    .. note:: This must fail, as 'python-docs' is not configured as a xlink field.
 
    :xlink:`python-docs`
+
+Diagrams and Charts (``needflow``, ``needgantt``, ``needbar``)
+==============================================================
+
+``sphinx-needs`` includes directives to visualize relationships, delivery
+schedules, and aggregate statistics directly from documented needs. With
+``doxtr-image-theme`` active, each diagram and chart renders with a transparent
+background and generates paired light/dark assets that automatically follow the
+active theme mode.
+
+The examples below track a compact four-item pipeline tagged ``diagram-demo``:
+
+.. req:: Parse Pipeline Metadata Schema
+   :id: REQ-DOC-01
+   :status: implemented
+   :tags: diagram-demo
+   :duration: 4
+   :completion: 100
+
+   Extract structured identifiers, links, durations, and completion fields for
+   downstream flow and Gantt rendering.
+
+.. spec:: Generate Dual-Mode Diagram Assets
+   :id: SPEC-DOC-02
+   :status: implemented
+   :tags: diagram-demo
+   :links: REQ-DOC-01
+   :duration: 6
+   :completion: 100
+
+   Emit transparent SVG charts in HTML/EPUB and adapted PNG/PDF figures in
+   LaTeX for light and dark palettes.
+
+.. dr:: Enlist WCAG Contrast Tokens for Needs Diagrams
+   :id: DR-DOC-03
+   :status: in_progress
+   :tags: diagram-demo
+   :links: SPEC-DOC-02
+   :duration: 5
+   :completion: 70
+
+   Derive accessible foreground, stroke, and node fill pairs from the active
+   theme reference background.
+
+.. spec:: Verify Runtime Theme Mode Switching
+   :id: SPEC-DOC-04
+   :status: open
+   :tags: diagram-demo
+   :links: DR-DOC-03
+   :duration: 4
+   :completion: 20
+
+   Confirm light and dark SVG containers swap seamlessly when toggling the
+   documentation color scheme.
+
+Flow Diagrams (``needflow``)
+----------------------------
+
+Use ``.. needflow::`` to draw interactive dependency graphs across needs:
+
+.. code-block:: rst
+
+   .. needflow:: Documentation Pipeline Flow
+      :tags: diagram-demo
+      :show_legend:
+
+.. needflow:: Documentation Pipeline Flow
+   :tags: diagram-demo
+   :show_legend:
+
+Gantt Schedules (``needgantt``)
+-------------------------------
+
+Use ``.. needgantt::`` to visualize scheduled durations, completion progress,
+and sequential dependencies driven by ``:starts_after_links:``:
+
+.. code-block:: rst
+
+   .. needgantt:: Documentation Pipeline Schedule
+      :tags: diagram-demo
+      :start_date: 2026-06-01
+      :starts_after_links: links
+      :show_legend:
+
+.. needgantt:: Documentation Pipeline Schedule
+   :tags: diagram-demo
+   :start_date: 2026-06-01
+   :starts_after_links: links
+   :show_legend:
+
+Bar Charts (``needbar``)
+------------------------
+
+Use ``.. needbar::`` to summarize counts across needs filters as stacked or
+grouped Matplotlib charts:
+
+.. code-block:: rst
+
+   .. needbar:: Pipeline Needs by Type and Status
+      :tags: diagram-demo
+      :separator: ;
+      :xlabels: Requirement, Specification, Decision Record
+      :ylabels: Active, Completed
+      :legend:
+      :stacked:
+
+      type == 'req' and status in ['open', 'in_progress']; type == 'spec' and status in ['open', 'in_progress']; type == 'dr' and status in ['open', 'in_progress']
+      type == 'req' and status == 'implemented'; type == 'spec' and status == 'implemented'; type == 'dr' and status == 'implemented'
+
+.. needbar:: Pipeline Needs by Type and Status
+   :tags: diagram-demo
+   :separator: ;
+   :xlabels: Requirement, Specification, Decision Record
+   :ylabels: Active, Completed
+   :legend:
+   :stacked:
+
+   type == 'req' and status in ['open', 'in_progress']; type == 'spec' and status in ['open', 'in_progress']; type == 'dr' and status in ['open', 'in_progress']
+   type == 'req' and status == 'implemented'; type == 'spec' and status == 'implemented'; type == 'dr' and status == 'implemented'
