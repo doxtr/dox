@@ -64,13 +64,13 @@ Two Minimal Setup Paths
 
    * - Dimension
      - Option 1: Container Mode
-     - Option 2: One-Step Bundled Installer
+     - Option 2: Smart One-Step Bundled Installer
    * - Best for
-     - Users already running Podman or Docker with ``doxtr/reactor``
-     - Desktop users wanting a single standalone install archive
+     - Users running VS Code ``.devcontainer`` or Podman/Docker with ``doxtr/reactor``
+     - Desktop users wanting interactive auto-detect + standalone install
    * - Host Python required?
-     - **No** (``doxtr-xlink-host`` runs inside ``doxtr/reactor``)
-     - Isolated venv under user data dir (no system Python pollution)
+     - **No** (``doxtr-xlink-host`` runs inside ``doxtr/reactor`` / Dev Container)
+     - Reuses detected Python/``uv`` or installs isolated Python 3.12 automatically
    * - Browser setup
      - Deterministic local ID (``jfijnbjlnnbgkcfaegpofhelmgecomkp``) or Store ID
      - Bundled unpacked files or 1-click Browser Store External Extension

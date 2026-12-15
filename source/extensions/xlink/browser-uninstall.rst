@@ -21,7 +21,8 @@ directories completely intact.
 
 Removes all browser Native Messaging manifests, External Extension store
 pointers/registry keys, container or local launcher scripts, the isolated Python
-venv (if created), and extracted extension copies:
+venv (including any bootstrapped ``uv`` / Python 3.12 runtime), and extracted
+extension copies:
 
 .. code-block:: bash
 

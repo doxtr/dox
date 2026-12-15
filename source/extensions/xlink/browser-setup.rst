@@ -4,92 +4,124 @@
 Setting Up the Browser Extension
 *************************************
 
-Choose **Option 1** if you already use Podman or Docker with ``doxtr/reactor``
-to build documentation, or **Option 2** if you prefer a standalone one-step
-installer. Local Chromium builds use deterministic Extension ID
-``jfijnbjlnnbgkcfaegpofhelmgecomkp`` and Firefox uses ``xlink@doxtr.dev``, so no
-manual ID copy/paste is needed.
+Run the smart cross-platform installer (``install.sh`` on macOS/Linux,
+``install.ps1`` on Windows) to probe your machine for running **VS Code Dev
+Containers**, running ``doxtr/reactor`` containers, **Podman/Docker**,
+**``uv``**, and **Python 3.10+**, ask which detected runtime you prefer, and
+automatically provision any missing dependencies into user space (no ``sudo``
+or administrator rights needed).
 
-Option 1: Container Mode (Podman / Docker + ``doxtr/reactor``)
-==============================================================
+Local Chromium builds use deterministic Extension ID
+``jfijnbjlnnbgkcfaegpofhelmgecomkp`` and Firefox uses ``xlink@doxtr.dev``, so no
+manual ID copy/paste is needed in either setup option.
+
+Option 1: Container Mode (VS Code ``.devcontainer`` or Podman / Docker)
+=======================================================================
 
 In Container Mode, ``doxtr-xlink-host`` runs inside your ``doxtr/reactor``
 container and communicates with your host browser over standard input/output —
 **zero Python installation is required on your host machine**.
 
-Attach to a Running ``doxtr/reactor`` Container (``exec -i``)
--------------------------------------------------------------
+VS Code Dev Container (``doxtr/reactor`` ``.devcontainer``)
+-----------------------------------------------------------
 
-1. Install ``doxtr-xlink-host`` inside your running ``doxtr/reactor`` container
-   (or build from the included ``container/Dockerfile`` & ``container/compose.yml``):
+If you already open your documentation repository inside a **VS Code
+``.devcontainer``** running ``doxtr/reactor``:
+
+1. Add ``DOXTR_XLINK_CONTAINER_MODE``, ``DOXTR_XLINK_WORKSPACE_DEFAULT``, and
+   ``postCreateCommand`` to your repository's ``.devcontainer/devcontainer.json``
+   (a full template is provided in ``container/devcontainer.example.json``):
+
+   .. code-block:: json
+
+      {
+        "name": "Doxtr Documentation & XLink Companion",
+        "image": "docker.io/doxtr/reactor:0.1.27",
+        "forwardPorts": [8018],
+        "containerEnv": {
+          "HTTP_SERVER_PORT": "8018",
+          "TZ": "Europe/Berlin",
+          "DOXTR_XLINK_CONTAINER_MODE": "1",
+          "DOXTR_XLINK_WORKSPACE_DEFAULT": "/workspaces/docs/source/xlinks"
+        },
+        "postCreateCommand": "pip install --no-cache-dir doxtr-xlink-host",
+        "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/docs,type=bind",
+        "workspaceFolder": "/workspaces/docs"
+      }
+
+2. With your workspace open in VS Code, run the installer on your **host**:
 
    .. code-block:: bash
 
-      # Example using container/compose.yml
-      XLINK_WORKSPACE=~/git/my-docs/source/xlinks docker compose -f container/compose.yml up -d --build
-
-      # Or inside an already-running container
-      podman exec -u 0 <container-name> pip install doxtr-xlink-host
-
-2. Register all desktop browsers to pipe Native Messaging into the container:
-
-   .. code-block:: bash
-
-      # macOS / Linux (auto-discovers running doxtr/reactor container; use --runtime docker for Docker)
-      ./installers/install-unix.sh --mode container --runtime podman --container-strategy exec
+      # macOS / Linux (interactive: detects running Dev Container & asks to attach,
+      # or specify --devcontainer-folder directly so the binding survives rebuilds)
+      ./install.sh
+      ./install.sh --mode container --devcontainer-folder ~/git/my-docs
 
    .. code-block:: powershell
 
       # Windows PowerShell
-      .\installers\install-windows.ps1 -Mode container -Runtime podman -ContainerStrategy exec
+      .\install.ps1
+      .\install.ps1 -Mode container -DevcontainerFolder C:\repos\my-docs
 
-Launch On-Demand Ephemeral ``doxtr/reactor`` Containers (``run --rm -i``)
--------------------------------------------------------------------------
+   If ``doxtr-xlink-host`` is missing inside the running Dev Container, the
+   installer offers to copy the bundled wheel and install it into ``/opt/venv``
+   right away, and wires browsers to match the container by its
+   ``devcontainer.local_folder`` label across future rebuilds.
 
-If you do not keep a container running, let the browser start a clean
-``doxtr/reactor`` container on demand with your local folder mounted:
+Standalone Podman / Docker (``exec -i`` or Ephemeral ``run --rm -i``)
+---------------------------------------------------------------------
+
+For standalone Podman or Docker workflows outside VS Code:
 
 .. code-block:: bash
 
-   # macOS / Linux
-   ./installers/install-unix.sh \
-     --mode container \
-     --runtime podman \
-     --container-strategy run \
-     --image doxtr/reactor:0.1.27 \
-     --workspace ~/git/my-docs/source/xlinks
+   # Optional: start the bundled compose service with your .xlink directory mounted
+   XLINK_WORKSPACE=~/git/my-docs/source/xlinks docker compose -f container/compose.yml up -d --build
+
+   # Attach desktop browsers to an already-running doxtr/reactor container
+   ./install.sh --mode container --runtime podman --container-strategy exec
+
+   # Or start an ephemeral --rm -i container on demand (auto-builds derived image if needed)
+   ./install.sh --mode container --runtime podman --container-strategy run --image doxtr/reactor:0.1.27 --workspace ~/git/my-docs/source/xlinks
 
 .. code-block:: powershell
 
-   # Windows PowerShell
-   .\installers\install-windows.ps1 `
-     -Mode container `
-     -Runtime podman `
-     -ContainerStrategy run `
-     -Image doxtr/reactor:0.1.27 `
-     -Workspace C:\repos\my-docs\source\xlinks
+   # Windows PowerShell equivalents
+   .\install.ps1 -Mode container -Runtime podman -ContainerStrategy exec
+   .\install.ps1 -Mode container -Runtime podman -ContainerStrategy run -Image doxtr/reactor:0.1.27 -Workspace C:\repos\my-docs\source\xlinks
 
 In **Extension Settings -> 1. Workspace & Setup**, the status badge displays
 ``Connected (v0.1.0 • Container)``, ``DOXTR_XLINK_WORKSPACE_DEFAULT`` auto-selects
-``/workspace`` in ``run`` mode, and clicking **Browse Folder...** opens the
-built-in **Container / Directory Browser** inside your browser.
+the mounted directory, and clicking **Browse Folder...** opens the built-in
+**Container / Directory Browser** inside your browser.
 
-Option 2: One-Step Bundled Installer & Browser Stores
-=====================================================
+Option 2: Smart One-Step Bundled Installer & Browser Stores
+===========================================================
 
 Download and extract the single release archive
 (``doxtr-xlink-installer-<version>-unix.tar.gz`` on macOS/Linux or
-``doxtr-xlink-installer-<version>-windows.zip`` on Windows) and run one command:
+``doxtr-xlink-installer-<version>-windows.zip`` on Windows) and run:
 
 .. code-block:: bash
 
-   # macOS / Linux (isolated venv + deterministic ID + prebuilt extensions)
-   ./install.sh --mode standalone --workspace ~/docs/source/xlinks
+   # Interactive smart setup (detects Dev Containers, Podman/Docker, uv, Python 3.10+,
+   # asks which runtime to reuse, or installs isolated Python 3.12 + dependencies cleanly)
+   ./install.sh
+
+   # Non-interactive standalone setup (isolated venv + deterministic ID + prebuilt extensions)
+   ./install.sh --mode standalone --yes --workspace ~/docs/source/xlinks
 
 .. code-block:: powershell
 
    # Windows PowerShell
-   .\install.ps1 -Mode standalone -Workspace C:\path\to\xlinks
+   .\install.ps1
+   .\install.ps1 -Mode standalone -Yes -Workspace C:\path\to\xlinks
+
+If no compatible host Python (3.10+) or ``venv`` tool is installed, the
+installer confirms and provisions an isolated ``uv`` binary plus a private
+**Python 3.12** runtime inside the extension install directory (zero ``sudo`` or
+system Python changes; use ``--no-install-deps`` to opt out).
 
 Installing the Extension into Your Browser
 ------------------------------------------
@@ -121,7 +153,7 @@ Where Native Host Manifests Are Stored
 **Linux**:
 
 - Chromium Native Messaging: ``~/.config/<browser>/NativeMessagingHosts/com.doxtr.xlink_host.json``
-- Chromium External Extensions: ``~/.config/<browser>/External Extensions/<STORE_ID>.json``
+- Chromium Store External Extensions: ``~/.config/<browser>/External Extensions/<STORE_ID>.json``
 - Firefox: ``~/.mozilla/native-messaging-hosts/com.doxtr.xlink_host.json``
 
 **Windows**:
