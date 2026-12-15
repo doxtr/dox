@@ -1,0 +1,30 @@
+direction: right
+
+browser: Browser Extension (MV3) {
+  popup: "Popup UI\n(Manual File or AI Queue)"
+  omnibox: "URL-Bar Omnibox ('xl')\nInstant Bookmark Search"
+  dashboard: "Search & AI Review\nDashboard"
+  sync: "Two-Way Bookmarks Bar\nSync ('XLinks/')"
+}
+
+host: Local Companion (doxtr-xlink-host) {
+  rpc: "Native Messaging\nStdio JSON Server"
+  io: "Lossless .xlink &\n.xlink/*.rsti I/O"
+  ai: "Pluggable AI Classifier\n(CLI Agent or LLM API)"
+}
+
+disk: User-Selected Local Folder {
+  files: "*.xlink Files\n(# xlink-section-name:)"
+  meta: ".xlink/*.rsti\nFolder Metadata"
+  queue: "to-classify.txt\n& xlink-taxonomy.yaml"
+}
+
+browser.popup -> host.rpc: "Save / Queue"
+browser.dashboard -> host.rpc: "Search / Preview / Apply"
+browser.sync <-> host.rpc: "Loop-safe 2-way diff"
+browser.omnibox -> browser.sync: "Reads cached index"
+host.rpc -> host.io
+host.rpc -> host.ai
+host.io <-> disk.files
+host.io <-> disk.meta
+host.ai <-> disk.queue

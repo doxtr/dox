@@ -36,6 +36,10 @@ required_html_pages = [
   "extensions/cli/cli.html",
   "extensions/slice/slice.html",
   "extensions/prez/prez.html",
+  "extensions/xlink/browser-extension.html",
+  "extensions/xlink/browser-setup.html",
+  "extensions/xlink/browser-use-cases.html",
+  "extensions/xlink/browser-uninstall.html",
 ]
 check_html_fonts = true
 check_epub_xml = true

@@ -146,3 +146,16 @@ You can still embed an inline search box directly in any document using the
    .. xlink-search::
       :title: Quick Bookmark Lookup
       :tags: rst, diagramming
+
+Browser Extension & Native Companion
+====================================
+
+Use the cross-browser **Doxtr XLink Browser Extension** (Chrome, Brave, Edge,
+Vivaldi, Chromium, Firefox) to save bookmarks manually or queue them for AI
+classification, keep your Bookmarks Bar synchronized two-way with ``.xlink``
+files on disk, and search bookmarks from the URL bar using ``xl``.
+
+.. toctree::
+   :maxdepth: 2
+
+   browser-extension
