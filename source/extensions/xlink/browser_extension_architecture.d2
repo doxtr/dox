@@ -7,7 +7,12 @@ browser: Browser Extension (MV3) {
   sync: "Two-Way Bookmarks Bar\nSync ('XLinks/')"
 }
 
-host: Local Companion (doxtr-xlink-host) {
+bridge: Setup Mode Bridge {
+  opt1: "Option 1: Container Mode\npodman/docker exec -i / run -i\n(doxtr/reactor)"
+  opt2: "Option 2: Bundled Installer\nIsolated venv + Store/Local ID\n(macOS / Linux / Windows)"
+}
+
+host: Companion (doxtr-xlink-host) {
   rpc: "Native Messaging\nStdio JSON Server"
   io: "Lossless .xlink &\n.xlink/*.rsti I/O"
   ai: "Pluggable AI Classifier\n(CLI Agent or LLM API)"
@@ -19,10 +24,12 @@ disk: User-Selected Local Folder {
   queue: "to-classify.txt\n& xlink-taxonomy.yaml"
 }
 
-browser.popup -> host.rpc: "Save / Queue"
-browser.dashboard -> host.rpc: "Search / Preview / Apply"
-browser.sync <-> host.rpc: "Loop-safe 2-way diff"
+browser.popup -> bridge: "Stdio Native Messaging"
+browser.dashboard -> bridge
+browser.sync <-> bridge: "Loop-safe 2-way diff"
 browser.omnibox -> browser.sync: "Reads cached index"
+bridge.opt1 -> host.rpc
+bridge.opt2 -> host.rpc
 host.rpc -> host.io
 host.rpc -> host.ai
 host.io <-> disk.files

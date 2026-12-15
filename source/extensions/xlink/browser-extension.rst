@@ -10,11 +10,11 @@ Chromium, Arc, and Firefox** on **macOS, Linux, and Windows**.
 
 Instead of scattering links across isolated browser profiles, every saved page
 or right-clicked link lands directly inside plain-text ``.xlink`` files (or an
-AI classification queue) in any folder you pick on your local filesystem — such
-as a Git-managed Sphinx ``docs/source/xlinks/`` repository.
+AI classification queue) in any folder you pick — such as a Git-managed Sphinx
+``docs/source/xlinks/`` repository.
 
 .. d2:: browser_extension_architecture.d2
-   :caption: End-to-end architecture connecting the MV3 browser extension, the local Native Messaging companion (doxtr-xlink-host), and your .xlink files on disk.
+   :caption: End-to-end architecture supporting both Container Mode (Podman/Docker + doxtr/reactor) and the One-Step Bundled Installer.
 
 What the Extension Does
 =======================
@@ -32,7 +32,8 @@ What the Extension Does
        Auto-Classification Mode** (append to ``to-classify.txt`` with page
        descriptions, text selections, and hints).
    * - User-Chosen Storage Folder
-     - Pick any local or Git-managed directory using a native OS folder picker.
+     - Pick any local or container-mounted directory via the native OS folder
+       picker or the built-in in-browser Container Directory Browser.
    * - Section & Folder Naming
      - Create new ``.xlink`` files and subfolders and customize
        ``# xlink-section-name:``, ``# xlink-section-description:``, and
@@ -54,13 +55,27 @@ What the Extension Does
        bookmarks using ``tag:``, ``-tag:``, ``!tag:``, ``inurl:``, ``-inurl:``,
        and ``file:`` filters.
 
-.. note::
+Two Minimal Setup Paths
+=======================
 
-   **Why a local companion is required**: Firefox does not expose the Web File
-   System Access API for local directories, and Chromium browsers drop
-   directory permissions on restart. The lightweight ``doxtr-xlink-host``
-   companion communicates over standard browser **Native Messaging** (stdio
-   JSON) without opening network ports or requiring any cloud account.
+.. list-table:: Choosing Your Setup Option
+   :header-rows: 1
+   :widths: 26 37 37
+
+   * - Dimension
+     - Option 1: Container Mode
+     - Option 2: One-Step Bundled Installer
+   * - Best for
+     - Users already running Podman or Docker with ``doxtr/reactor``
+     - Desktop users wanting a single standalone install archive
+   * - Host Python required?
+     - **No** (``doxtr-xlink-host`` runs inside ``doxtr/reactor``)
+     - Isolated venv under user data dir (no system Python pollution)
+   * - Browser setup
+     - Deterministic local ID (``jfijnbjlnnbgkcfaegpofhelmgecomkp``) or Store ID
+     - Bundled unpacked files or 1-click Browser Store External Extension
+
+.. note::
 
    **Apple Safari** does not implement the WebExtensions ``bookmarks`` or
    ``omnibox`` APIs and is scheduled for Phase 2.

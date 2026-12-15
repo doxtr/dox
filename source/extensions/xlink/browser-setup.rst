@@ -4,82 +4,129 @@
 Setting Up the Browser Extension
 *************************************
 
-Prerequisites
-=============
+Choose **Option 1** if you already use Podman or Docker with ``doxtr/reactor``
+to build documentation, or **Option 2** if you prefer a standalone one-step
+installer. Local Chromium builds use deterministic Extension ID
+``jfijnbjlnnbgkcfaegpofhelmgecomkp`` and Firefox uses ``xlink@doxtr.dev``, so no
+manual ID copy/paste is needed.
 
-- **Python 3.10+** for the local companion ``doxtr-xlink-host``
-- **Node.js 20+** and **npm** if building from source
-- Desktop browser: **Chrome**, **Brave**, **Edge**, **Vivaldi**, **Chromium**,
-  **Arc**, or **Mozilla Firefox 121+** on macOS, Linux, or Windows
+Option 1: Container Mode (Podman / Docker + ``doxtr/reactor``)
+==============================================================
 
-1. Build & Load the Extension
-=============================
+In Container Mode, ``doxtr-xlink-host`` runs inside your ``doxtr/reactor``
+container and communicates with your host browser over standard input/output —
+**zero Python installation is required on your host machine**.
 
-From the ``doxtr-xlink-extension`` repository:
+Attach to a Running ``doxtr/reactor`` Container (``exec -i``)
+-------------------------------------------------------------
+
+1. Install ``doxtr-xlink-host`` inside your running ``doxtr/reactor`` container
+   (or build from the included ``container/Dockerfile`` & ``container/compose.yml``):
+
+   .. code-block:: bash
+
+      # Example using container/compose.yml
+      XLINK_WORKSPACE=~/git/my-docs/source/xlinks docker compose -f container/compose.yml up -d --build
+
+      # Or inside an already-running container
+      podman exec -u 0 <container-name> pip install doxtr-xlink-host
+
+2. Register all desktop browsers to pipe Native Messaging into the container:
+
+   .. code-block:: bash
+
+      # macOS / Linux (auto-discovers running doxtr/reactor container; use --runtime docker for Docker)
+      ./installers/install-unix.sh --mode container --runtime podman --container-strategy exec
+
+   .. code-block:: powershell
+
+      # Windows PowerShell
+      .\installers\install-windows.ps1 -Mode container -Runtime podman -ContainerStrategy exec
+
+Launch On-Demand Ephemeral ``doxtr/reactor`` Containers (``run --rm -i``)
+-------------------------------------------------------------------------
+
+If you do not keep a container running, let the browser start a clean
+``doxtr/reactor`` container on demand with your local folder mounted:
 
 .. code-block:: bash
 
-   cd extension
-   npm install
-   npm run build
+   # macOS / Linux
+   ./installers/install-unix.sh \
+     --mode container \
+     --runtime podman \
+     --container-strategy run \
+     --image doxtr/reactor:0.1.27 \
+     --workspace ~/git/my-docs/source/xlinks
 
-- **Chrome / Brave / Edge / Vivaldi / Chromium**:
+.. code-block:: powershell
 
-  1. Open ``chrome://extensions`` (or ``brave://extensions``, ``edge://extensions``).
-  2. Enable **Developer mode**.
-  3. Click **Load unpacked** and choose ``extension/dist/chromium/``.
-  4. Copy the displayed 32-character **Extension ID**.
+   # Windows PowerShell
+   .\installers\install-windows.ps1 `
+     -Mode container `
+     -Runtime podman `
+     -ContainerStrategy run `
+     -Image doxtr/reactor:0.1.27 `
+     -Workspace C:\repos\my-docs\source\xlinks
 
-- **Mozilla Firefox (121+)**:
+In **Extension Settings -> 1. Workspace & Setup**, the status badge displays
+``Connected (v0.1.0 • Container)``, ``DOXTR_XLINK_WORKSPACE_DEFAULT`` auto-selects
+``/workspace`` in ``run`` mode, and clicking **Browse Folder...** opens the
+built-in **Container / Directory Browser** inside your browser.
 
-  1. Open ``about:debugging#/runtime/this-firefox``.
-  2. Click **Load Temporary Add-on...** and select ``extension/dist/firefox/manifest.json``.
-  3. Firefox automatically uses the add-on ID ``xlink@doxtr.dev``.
+Option 2: One-Step Bundled Installer & Browser Stores
+=====================================================
 
-2. Install & Register ``doxtr-xlink-host``
-==========================================
+Download and extract the single release archive
+(``doxtr-xlink-installer-<version>-unix.tar.gz`` on macOS/Linux or
+``doxtr-xlink-installer-<version>-windows.zip`` on Windows) and run one command:
 
 .. code-block:: bash
 
-   pip install -e ./host
+   # macOS / Linux (isolated venv + deterministic ID + prebuilt extensions)
+   ./install.sh --mode standalone --workspace ~/docs/source/xlinks
 
-   # Register Chromium browsers (pass --chrome-id once per unpacked ID) + Firefox:
-   doxtr-xlink-host install --chrome-id <YOUR_32_CHAR_EXTENSION_ID>
+.. code-block:: powershell
 
-   # Or register Firefox only:
-   doxtr-xlink-host install --browsers firefox
+   # Windows PowerShell
+   .\install.ps1 -Mode standalone -Workspace C:\path\to\xlinks
 
-   # Verify manifests, launcher wrapper, and Python path:
-   doxtr-xlink-host doctor
+Installing the Extension into Your Browser
+------------------------------------------
 
-3. Select Your Local ``.xlink`` Folder
-======================================
+- **Browser Extension Stores (Chrome Web Store / Edge Add-ons / Firefox AMO)**:
+  When store IDs are published in ``store-config.json`` or passed with
+  ``--store-chrome-id <STORE_ID>``, the installer automatically writes per-user
+  **External Extension** pointers (``external_update_url`` / Windows HKCU
+  keys) so Chrome, Brave, and Edge offer one-click store installation.
+- **Bundled Unpacked Load (No Store Account Needed)**:
 
-1. Open the **Doxtr XLink** extension popup and click **Settings** (or open
-   Options directly).
-2. Under **1. Workspace & Setup**, click **Browse Folder...** (opens the native
-   OS directory chooser) or paste any path such as
-   ``~/repos/my-docs/source/xlinks``.
-3. Click **Save Folder** and then **Test Connection / Doctor**.
-4. Confirm the header status badge displays **Connected**. If the folder lives
-   inside a Git repository, the header also shows the active branch and changed
-   file count.
+  - **Chrome / Brave / Edge / Vivaldi / Chromium**: Open ``chrome://extensions``,
+    enable **Developer mode**, click **Load unpacked**, and pick the printed
+    ``extension/chromium`` directory (it automatically gets ID
+    ``jfijnbjlnnbgkcfaegpofhelmgecomkp``).
+  - **Mozilla Firefox (121+)**: Install from AMO or open
+    ``about:debugging#/runtime/this-firefox`` -> **Load Temporary Add-on...**
+    and pick the printed ``extension/firefox/manifest.json``.
 
 Where Native Host Manifests Are Stored
 --------------------------------------
 
 **macOS**:
 
-- Chromium browsers: ``~/Library/Application Support/<Browser>/NativeMessagingHosts/com.doxtr.xlink_host.json``
+- Chromium Native Messaging: ``~/Library/Application Support/<Browser>/NativeMessagingHosts/com.doxtr.xlink_host.json``
+- Chromium External Extensions: ``~/Library/Application Support/<Browser>/External Extensions/<STORE_ID>.json``
 - Firefox: ``~/Library/Application Support/Mozilla/NativeMessagingHosts/com.doxtr.xlink_host.json``
 
 **Linux**:
 
-- Chromium browsers: ``~/.config/<browser>/NativeMessagingHosts/com.doxtr.xlink_host.json``
+- Chromium Native Messaging: ``~/.config/<browser>/NativeMessagingHosts/com.doxtr.xlink_host.json``
+- Chromium External Extensions: ``~/.config/<browser>/External Extensions/<STORE_ID>.json``
 - Firefox: ``~/.mozilla/native-messaging-hosts/com.doxtr.xlink_host.json``
 
 **Windows**:
 
 - Manifest JSON files: ``%LOCALAPPDATA%\doxtr-xlink-host\manifests\``
-- Chromium HKCU Registry: ``HKCU\Software\<Vendor>\<Browser>\NativeMessagingHosts\com.doxtr.xlink_host``
-- Firefox HKCU Registry: ``HKCU\Software\Mozilla\NativeMessagingHosts\com.doxtr.xlink_host``
+- Chromium Native Messaging Registry: ``HKCU\Software\<Vendor>\<Browser>\NativeMessagingHosts\com.doxtr.xlink_host``
+- Chromium Store Registry: ``HKCU\Software\<Vendor>\<Browser>\Extensions\<STORE_ID>``
+- Firefox Native Messaging Registry: ``HKCU\Software\Mozilla\NativeMessagingHosts\com.doxtr.xlink_host``
