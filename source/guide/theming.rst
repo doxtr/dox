@@ -333,10 +333,17 @@ All Doxtr HTML themes inherit ``doxtr_core`` options in ``conf.py``:
    * - ``show_search_button`` / ``search_shortcut``
      - ``True`` / ``"/"``
      - Enable the Atlas smart search modal trigger and keyboard shortcut (``/`` opens smart search; ``Cmd+/`` or ``Ctrl+/`` opens global XLink search when enabled).
+   * - ``lightbox_max_zoom``
+     - ``800``
+     - Maximum image lightbox zoom percentage (also configurable via ``doxtr_lightbox_max_zoom`` in ``conf.py``; ``100``% upward). Supports zoom-to-fit on open, mouse-wheel zoom in/out, keyboard shortcuts, and drag-to-pan across all HTML layouts.
 
-``doxtr-html-layout-atlas`` also adds image lightbox zoom
-(``doxtr-lightbox.js``), automatic WCAG-checked ``sphinx-needs`` card styling
-(``doxtr-atlas-needs.css``), and light/dark ``doxtr-doto`` synchronization.
+``doxtr-html-layout-core`` provides centralized image lightbox zoom
+(``doxtr-lightbox.js`` with zoom-to-fit, mouse-wheel zoom, and
+``doxtr_lightbox_max_zoom`` / ``lightbox_max_zoom``), wide-media containment,
+and dark-mode transparent embedded SVG handling across all Doxtr HTML layouts,
+while ``doxtr-html-layout-atlas`` adds automatic WCAG-checked ``sphinx-needs``
+card styling (``doxtr-atlas-needs.css``) and light/dark ``doxtr-doto``
+synchronization.
 
 PDF Options (``conf.py``)
 -------------------------
