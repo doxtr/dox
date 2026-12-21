@@ -38,6 +38,14 @@ and EPUB layouts. Setting ``doxtr_autoload_layouts = False`` falls back to the
 Built-In Themes
 ===============
 
+.. note::
+
+   **Configuration Naming Convention:** All user-facing theme-specific
+   ``conf.py`` variables and theme-specific ``html_theme_options`` keys are
+   prefixed with ``doxtr_theme_<theme>_`` (e.g. ``doxtr_theme_hslu_*``,
+   ``doxtr_theme_grid_*``, ``doxtr_theme_lcars_*``) to prevent collisions with
+   other Sphinx extensions.
+
 Aubergine (Default Suite)
 -------------------------
 
@@ -67,8 +75,15 @@ The Grid HTML layout (``doxtr_html_layout_grid`` / ``doxtr_grid``) also embeds a
 playable **Light Cycle Arena** Easter egg: type ``tron`` anywhere on the website
 outside text fields to launch the game modal (and use ``Arrow`` / ``WASD`` keys
 to steer, ``Enter`` to start, and ``Esc`` to exit). Single-key ``t`` continues
-toggling light/dark mode normally without interference. Set
-``html_theme_options = {"enable_tron_easter_egg": False}`` to disable it.
+toggling light/dark mode normally without interference. In
+``html_theme_options``, ``doxtr_theme_grid_intensity`` (``"low"`` /
+``"medium"`` / ``"high"``) adjusts HUD glow intensity and
+``doxtr_theme_grid_enable_tron_easter_egg`` (``True`` / ``False``) toggles the
+Easter egg:
+
+.. code-block:: python
+
+   html_theme_options = {"doxtr_theme_grid_enable_tron_easter_egg": False}
 
 
 LCARS (Star Trek PADD Suite & Red Alert Mode)
@@ -92,10 +107,10 @@ mirrored ``twoside`` running LCARS rails), and EPUB3 (``doxtr-epub-layout-lcars`
    extensions = ["doxtr_theme_lcars"]
 
 In HTML builds using ``doxtr_html_layout_lcars`` / ``doxtr_lcars``,
-``html_theme_options`` supports ``lcars_bezel`` (``True`` / ``False``),
-``lcars_palette`` (``"classic"`` / ``"picard"``), and ``enable_red_alert``
-(``True`` / ``False``). Type ``redalert`` anywhere outside text inputs to toggle
-Starfleet **Red Alert** mode.
+``html_theme_options`` supports ``doxtr_theme_lcars_bezel`` (``True`` / ``False``),
+``doxtr_theme_lcars_palette`` (``"classic"`` / ``"picard"``), and
+``doxtr_theme_lcars_enable_red_alert`` (``True`` / ``False``). Type ``redalert``
+anywhere outside text inputs to toggle Starfleet **Red Alert** mode.
 
 
 HSLU (Academic Scientific Writing Suite)
@@ -112,8 +127,9 @@ eBook**:
 
    # Automatically applies HSLU light/dark palettes + Liberation/IBM Plex Mono across HTML, PDF & EPUB
    extensions = ["doxtr_theme_hslu"]
-   hslu_department = "wirtschaft"  # or technik-architektur, informatik, soziale-arbeit, design-film-kunst, musik
-   hslu_show_logo = True           # Set False for strict logo-free submission
+   doxtr_theme_hslu_department = "wirtschaft"  # or technik-architektur, informatik, soziale-arbeit, design-film-kunst, musik
+   doxtr_theme_hslu_show_logo = True           # Set False for strict logo-free submission
+   html_theme_options = {"doxtr_theme_hslu_show_badge": True}
 
 It bundles static **Liberation Serif**, **Liberation Sans**, and **IBM Plex
 Mono** fonts, custom ``pybtex`` styles (``hslu_apa7``, ``hslu_din``,

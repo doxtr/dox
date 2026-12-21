@@ -36,7 +36,7 @@ If you already open your documentation repository inside a **VS Code
 
       {
         "name": "Doxtr Documentation & XLink Companion",
-        "image": "docker.io/doxtr/reactor:0.1.30",
+        "image": "docker.io/doxtr/reactor:0.1.31",
         "forwardPorts": [8018],
         "containerEnv": {
           "HTTP_SERVER_PORT": "8018",
@@ -83,13 +83,13 @@ For standalone Podman or Docker workflows outside VS Code:
    ./install.sh --mode container --runtime podman --container-strategy exec
 
    # Or start an ephemeral --rm -i container on demand (auto-builds derived image if needed)
-   ./install.sh --mode container --runtime podman --container-strategy run --image doxtr/reactor:0.1.30 --workspace ~/git/my-docs/source/xlinks
+   ./install.sh --mode container --runtime podman --container-strategy run --image doxtr/reactor:0.1.31 --workspace ~/git/my-docs/source/xlinks
 
 .. code-block:: powershell
 
    # Windows PowerShell equivalents
    .\install.ps1 -Mode container -Runtime podman -ContainerStrategy exec
-   .\install.ps1 -Mode container -Runtime podman -ContainerStrategy run -Image doxtr/reactor:0.1.30 -Workspace C:\repos\my-docs\source\xlinks
+   .\install.ps1 -Mode container -Runtime podman -ContainerStrategy run -Image doxtr/reactor:0.1.31 -Workspace C:\repos\my-docs\source\xlinks
 
 In **Extension Settings -> 1. Workspace & Setup**, the status badge displays
 ``Connected (v0.1.0 • Container)``, ``DOXTR_XLINK_WORKSPACE_DEFAULT`` auto-selects
