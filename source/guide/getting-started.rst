@@ -13,7 +13,7 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
 
 1. **Universal Theming & Brand Orchestration** (``doxtr-theme-core``,
    ``doxtr-theme-aubergine``, ``doxtr-theme-grid``, ``doxtr-theme-lcars``,
-   ``doxtr-theme-solarized``): Define light/dark
+   ``doxtr-theme-hslu``, ``doxtr-theme-solarized``): Define light/dark
    semantic palettes, typography, ``.. stylebox::`` callouts, and AI authoring
    guidance in one central ``ThemeSpec`` and render HTML, LuaLaTeX PDF, and
    EPUB3 consistently. Setting ``html_theme = "doxtr_atlas"`` auto-loads
@@ -46,7 +46,7 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
    (``sphinxcontrib-confluencebuilder``), or fail-closed dual-store ChromaDB RAG
    indices (``doxtr-rag``), and orchestrate release/test/preview/serve/slice
    pipelines with ``doxtr-cli`` (:doc:`../extensions/cli/cli`).
-4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.29``): Pre-packages Python,
+4. **Doxtr Reactor Container** (``doxtr/reactor:0.1.30``): Pre-packages Python,
    Sphinx 9, full TeX Live with LuaLaTeX, Ubuntu/Lato/Spectral/IBM Plex fonts,
    PlantUML, D2, Draw.io + Xvfb, Hugo, Pandoc, Chromium, and Node.js in a single
    reproducible image.
@@ -54,12 +54,12 @@ Doxtr layers four capabilities cleanly over standard Sphinx:
 Installation & Container Workflow
 =================================
 
-Run builds directly inside the ``doxtr/reactor:0.1.29`` container or locally in
+Run builds directly inside the ``doxtr/reactor:0.1.30`` container or locally in
 a Python virtual environment:
 
 .. code-block:: bash
 
-   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.29'
+   alias dx='podman run --rm -it -v "$(pwd):/workspaces" doxtr/reactor:0.1.30'
    pip install doxtr-theme-aubergine doxtr-html-layout-atlas \
        doxtr-pdf-layout-atlas doxtr-epub-layout-atlas doxtr-cli
 

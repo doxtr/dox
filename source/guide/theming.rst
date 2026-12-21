@@ -98,6 +98,32 @@ In HTML builds using ``doxtr_html_layout_lcars`` / ``doxtr_lcars``,
 Starfleet **Red Alert** mode.
 
 
+HSLU (Academic Scientific Writing Suite)
+----------------------------------------
+
+``doxtr-theme-hslu`` implements the formal academic writing guidelines of
+Hochschule Luzern (HSLU) across HTML5 (``doxtr-html-layout-hslu`` /
+``doxtr_hslu``), LuaLaTeX PDF (``doxtr-pdf-layout-hslu``), and EPUB3
+(``doxtr-epub-layout-hslu`` / ``doxtr_epub_hslu``), covering both the Wirtschaft
+**Eulenskript (Ausgabe 2023)** and the **HSLU Technik & Architektur Bibliothek
+eBook**:
+
+.. code-block:: python
+
+   # Automatically applies HSLU light/dark palettes + Liberation/IBM Plex Mono across HTML, PDF & EPUB
+   extensions = ["doxtr_theme_hslu"]
+   hslu_department = "wirtschaft"  # or technik-architektur, informatik, soziale-arbeit, design-film-kunst, musik
+   hslu_show_logo = True           # Set False for strict logo-free submission
+
+It bundles static **Liberation Serif**, **Liberation Sans**, and **IBM Plex
+Mono** fonts, custom ``pybtex`` styles (``hslu_apa7``, ``hslu_din``,
+``hslu_ieee``), and academic directives (``hslu-titlepage``, ``hslu-toc``,
+``hslu-frontmatter``, ``hslu-mainmatter``, ``hslu-backmatter``,
+``hslu-source``, ``hslu-interviews``, ``hslu-abbreviations``, and
+``hslu-declaration``). See the full Swiss High German reference handbook at
+`doxtr/doxience <https://github.com/doxtr/doxience>`_.
+
+
 Solarized (Color & Typography Showcase)
 ---------------------------------------
 

@@ -1,6 +1,6 @@
 [project]
 name = "dox"
-version = "0.5.6"
+version = "0.5.7"
 source_dir = "source"
 build_dir = "build"
 latex_name = "doxtr"
